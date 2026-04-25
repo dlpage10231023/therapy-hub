@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaleidoscope Kids — Book Print Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ══ RESET & BASE ══ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:linear-gradient(135deg,#2D1B69 0%,#1a0f3d 45%,#0d1f3c 100%);
+  min-height:100vh;
+  color:#fff;
+}
+
+/* ══ STARS ══ */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.star{position:absolute;border-radius:50%;background:#E0C8FF;opacity:.35;}
+
+/* ══ LAYOUT ══ */
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;position:relative;z-index:1;}
+
+/* ══ HEADER ══ */
+.header{text-align:center;margin-bottom:40px;animation:fadeUp .6s ease;}
+.header-icon{font-size:52px;display:block;animation:float 4s ease-in-out infinite;margin-bottom:8px;}
+.header h1{
+  font-family:'Baloo 2',sans-serif;
+  font-size:clamp(26px,5vw,44px);
+  font-weight:800;
+  background:linear-gradient(135deg,#F4C860,#E07B39,#F4C860);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shimmer 3s linear infinite;
+  margin-bottom:6px;
+}
+.header p{color:#C8A0F0;font-size:14px;letter-spacing:1px;text-transform:uppercase;}
+.divider{width:72px;height:3px;background:linear-gradient(90deg,#E07B39,#F4C860);border-radius:2px;margin:14px auto 0;}
+
+/* ══ CARD ══ */
+.card{
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;
+  padding:28px 32px;
+  margin-bottom:20px;
+  animation:fadeUp .5s ease;
+}
+.card-title{
+  font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:#F4C860;margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+
+/* ══ JSON INPUT ══ */
+.json-area{
+  width:100%;min-height:180px;
+  background:rgba(0,0,0,.25);
+  border:1.5px solid rgba(224,123,57,.35);
+  border-radius:14px;
+  padding:16px;
+  color:#E0C8FF;
+  font-family:'Courier New',monospace;
+  font-size:12.5px;
+  line-height:1.6;
+  resize:vertical;
+  transition:border-color .2s;
+  outline:none;
+}
+.json-area:focus{border-color:#F4C860;}
+.json-area::placeholder{color:#5040a0;}
+
+/* ══ PALETTE SWATCHES ══ */
+.palettes{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.pal-btn{
+  width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.18);
+  cursor:pointer;transition:all .2s;flex-shrink:0;outline:none;
+}
+.pal-btn.active{outline:3px solid #F4C860;outline-offset:3px;transform:scale(1.12);}
+.pal-btn:hover{transform:scale(1.1);}
+.pal-label{color:#9070B0;font-size:12px;margin-top:8px;}
+.pal-label span{color:#E0C8FF;font-weight:700;}
+
+/* ══ FORMAT GRID ══ */
+.formats{display:flex;gap:10px;flex-wrap:wrap;}
+.fmt-btn{
+  flex:1;min-width:100px;padding:12px 10px;
+  border-radius:12px;border:1.5px solid rgba(224,123,57,.3);
+  background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s;text-align:center;
+  color:#E0C8FF;
+}
+.fmt-btn:hover{border-color:#E07B39;transform:translateY(-2px);}
+.fmt-btn.active{border-color:#F4C860;background:rgba(244,200,96,.12);}
+.fmt-btn .fmt-name{font-size:13px;font-weight:800;color:#F4C860;margin-bottom:3px;}
+.fmt-btn .fmt-desc{font-size:11px;color:#7060a0;}
+
+/* ══ COLORING TOGGLE ══ */
+.toggle-row{
+  display:flex;align-items:center;gap:14px;cursor:pointer;padding:14px 18px;
+  border-radius:12px;border:1.5px solid rgba(224,123,57,.25);
+  background:rgba(255,255,255,.03);transition:all .2s;
+}
+.toggle-row:hover{border-color:#E07B39;}
+.toggle-row.on{border-color:#F4C860;background:rgba(244,200,96,.1);}
+.toggle-box{
+  width:22px;height:22px;border-radius:6px;border:2px solid #F4C860;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;transition:all .2s;flex-shrink:0;
+}
+.toggle-box.on{background:#F4C860;}
+.toggle-check{color:#1a0f3d;font-size:14px;font-weight:900;}
+.toggle-label{font-size:14px;font-weight:700;color:#F4C860;margin-bottom:2px;}
+.toggle-sub{font-size:12px;color:#7060a0;}
+
+/* ══ IMAGE UPLOAD ══ */
+.img-upload-zone{
+  border:2px dashed rgba(224,123,57,.4);border-radius:14px;padding:28px;text-align:center;
+  cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);
+}
+.img-upload-zone:hover{border-color:#F4C860;background:rgba(244,200,96,.05);}
+.img-preview{width:100%;max-height:160px;object-fit:cover;border-radius:10px;display:block;margin-top:10px;}
+.img-remove{margin-top:8px;font-size:12px;color:#9070B0;cursor:pointer;text-decoration:underline;}
+
+/* ══ LOAD SAMPLE ══ */
+.sample-btn{
+  font-size:12px;color:#9070B0;cursor:pointer;text-decoration:underline;
+  background:none;border:none;font-family:inherit;padding:0;
+}
+.sample-btn:hover{color:#E0C8FF;}
+
+/* ══ GENERATE BUTTON ══ */
+.gen-btn{
+  width:100%;padding:18px;
+  background:linear-gradient(135deg,#E07B39 0%,#F4C860 50%,#E07B39 100%);
+  background-size:200% auto;
+  border:none;border-radius:14px;
+  color:#1a0f3d;font-weight:900;font-size:18px;
+  cursor:pointer;transition:all .3s;
+  box-shadow:0 6px 28px rgba(224,123,57,.45);
+  animation:pulse 2.5s ease-in-out infinite;
+  font-family:'Baloo 2',sans-serif;
+  letter-spacing:.3px;
+}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(224,123,57,.55);}
+.gen-btn:disabled{opacity:.5;cursor:not-allowed;animation:none;}
+
+/* ══ ERROR / SUCCESS BANNER ══ */
+.banner{
+  padding:12px 18px;border-radius:12px;font-size:13px;margin-bottom:16px;
+  display:none;align-items:center;gap:10px;
+}
+.banner.error{background:rgba(200,50,50,.15);border:1px solid rgba(200,50,50,.4);color:#FF9090;display:flex;}
+.banner.success{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#6EE7B7;display:flex;}
+
+/* ══ PREVIEW PANEL ══ */
+.preview-panel{display:none;animation:fadeUp .5s ease;}
+.preview-panel.show{display:block;}
+.preview-header{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+  padding:20px 28px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(244,200,96,.2);
+  border-radius:20px;margin-bottom:16px;
+}
+.preview-title{font-size:22px;font-weight:900;color:#F4C860;font-family:'Baloo 2',sans-serif;}
+.preview-tagline{font-size:14px;color:#C8A0F0;font-style:italic;margin-top:4px;}
+.preview-meta{font-size:12px;color:#7060a0;}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.badge{padding:5px 14px;border-radius:50px;font-size:11px;font-weight:800;border:1px solid rgba(255,255,255,.15);}
+
+/* ══ EXPORT BUTTONS ══ */
+.export-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.exp-btn{
+  flex:1;min-width:150px;padding:15px 18px;
+  border-radius:14px;font-weight:800;font-size:14px;
+  cursor:pointer;border:none;transition:all .2s;font-family:'Nunito',sans-serif;
+}
+.exp-btn:hover{transform:translateY(-2px);}
+.exp-btn-primary{color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25);}
+.exp-btn-ebook{background:linear-gradient(135deg,#E07B39,#F4C860);color:#1a0f3d;box-shadow:0 4px 18px rgba(224,123,57,.4);}
+.exp-btn-txt{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15)!important;color:#C8A0F0;}
+.exp-btn-reset{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1)!important;color:#7060a0;}
+
+/* ══ STORY PREVIEW ACCORDION ══ */
+.acc-section{
+  background:rgba(255,255,255,.035);border-radius:14px;margin-bottom:10px;
+  border:1px solid rgba(255,255,255,.07);overflow:hidden;
+}
+.acc-head{
+  padding:14px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;font-weight:800;color:#E0C8FF;letter-spacing:.5px;
+  transition:background .2s;
+}
+.acc-head:hover{background:rgba(255,255,255,.04);}
+.acc-body{display:none;padding:0 20px 16px;}
+.acc-body.open{display:block;}
+.acc-arrow{transition:transform .2s;font-size:10px;color:#7060a0;}
+.acc-arrow.open{transform:rotate(180deg);}
+
+.chapter-preview{
+  background:rgba(0,0,0,.15);border-radius:10px;padding:14px 16px;margin-bottom:8px;
+  border-left:3px solid;
+}
+.ch-num{font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.ch-title{font-size:14px;font-weight:700;color:#F4C860;margin-bottom:8px;}
+.ch-content{font-size:13px;color:#B0A0D0;line-height:1.7;}
+
+/* ══ ANIMATIONS ══ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+    <span class="header-icon">📚✨</span>
+    <h1>Book Print Studio</h1>
+    <p>Kaleidoscope Kids Books • Rooted In Hope Therapy</p>
+    <div class="divider"></div>
+  </div>
+
+  <!-- ── ERROR / SUCCESS ── -->
+  <div class="banner error" id="errBanner"><span>❌</span><span id="errMsg"></span></div>
+  <div class="banner success" id="okBanner"><span>✅</span><span id="okMsg"></span></div>
+
+  <!-- ══ INPUT PANEL ══ -->
+  <div id="inputPanel">
+
+    <!-- JSON Input -->
+    <div class="card">
+      <div class="card-title">📋 Story Summary JSON
+        <button class="sample-btn" onclick="loadSample()">Load sample story</button>
+      </div>
+      <textarea class="json-area" id="jsonInput"
+        placeholder='Paste your story JSON here — e.g. {"title":"...", "tagline":"...", "characters":[...], "chapters":[...], "hiddenObjects":[...], "discussionQuestions":[...], "coloringScenes":[...], "therapeuticNote":"...", "vocabularyWords":[...]}'
+      ></textarea>
+      <p style="color:#5040a0;font-size:11px;margin-top:8px;">
+        Expected keys: title · tagline · characters · chapters · hiddenObjects · discussionQuestions · coloringScenes · therapeuticNote · vocabularyWords
+      </p>
+    </div>
+
+    <!-- Cover Image Upload -->
+    <div class="card">
+      <div class="card-title">🖼️ Cover Illustration (optional)</div>
+      <div class="img-upload-zone" id="imgZone" onclick="document.getElementById('imgFile').click()"
+        ondrop="handleDrop(event)" ondragover="event.preventDefault()">
+        <div id="imgPlaceholder">
+          <div style="font-size:36px;margin-bottom:8px;">🖼️</div>
+          <p style="color:#C8A0F0;font-size:14px;font-weight:700;">Drop image or click to upload</p>
+          <p style="color:#5040a0;font-size:12px;margin-top:4px;">JPEG, PNG, WebP, GIF</p>
+        </div>
+        <img id="imgPreview" class="img-preview" style="display:none;" alt="cover">
+      </div>
+      <p class="img-remove" id="imgRemove" style="display:none;" onclick="removeImage()">✕ Remove image</p>
+      <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="handleImgFile(event)">
+    </div>
+
+    <!-- Color Palette -->
+    <div class="card">
+      <div class="card-title">🎨 Book Color Palette</div>
+      <div class="palettes" id="palettes"></div>
+      <p class="pal-label" id="palLabel">Selected: <span id="palName">Candy</span></p>
+    </div>
+
+    <!-- Book Format -->
+    <div class="card">
+      <div class="card-title">📄 Page Format</div>
+      <div class="formats" id="formats"></div>
+    </div>
+
+    <!-- Coloring toggle -->
+    <div class="card" style="padding:20px 24px;">
+      <div class="toggle-row" id="colorToggle" onclick="toggleColoring()">
+        <div class="toggle-box" id="toggleBox"><span class="toggle-check" id="toggleCheck" style="display:none;">✓</span></div>
+        <div>
+          <div class="toggle-label">🎨 Include Coloring Book Pages</div>
+          <div class="toggle-sub">Adds a draw-your-own-scene page for each coloring scene in the JSON</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generate Button -->
+    <button class="gen-btn" id="genBtn" onclick="buildPreview()">
+      ✨ Generate Print-Ready Book
+    </button>
+
+  </div><!-- /inputPanel -->
+
+  <!-- ══ PREVIEW PANEL ══ -->
+  <div class="preview-panel" id="previewPanel">
+
+    <!-- Story header -->
+    <div class="preview-header" id="previewHeader"></div>
+
+    <!-- Accordion: Chapters -->
+    <div class="acc-section">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        📖 Story Chapters <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body" id="chaptersAcc"></div>
+    </div>
+
+    <!-- Accordion: Activities -->
+    <div class="acc-section">
+      <div class="acc-head" onclick="toggleAcc(this)">
+        🔍 Activities, Vocabulary &amp; Therapeutic Note <span class="acc-arrow">▼</span>
+      </div>
+      <div class="acc-body" id="activitiesAcc"></div>
+    </div>
+
+    <!-- Export buttons -->
+    <div class="export-row">
+      <button class="exp-btn exp-btn-primary" id="printBtn" onclick="printBook()" style="flex:2;min-width:200px;">
+        🖨️ Print / Save PDF
+      </button>
+      <button class="exp-btn exp-btn-ebook" onclick="downloadEbook()">
+        📥 Download Ebook (.html)
+      </button>
+      <button class="exp-btn exp-btn-txt" onclick="downloadTxt()">
+        ⬇️ Plain .txt
+      </button>
+    </div>
+    <div class="export-row" style="margin-top:10px;">
+      <button class="exp-btn exp-btn-reset" onclick="resetAll()">← Edit / New Story</button>
+    </div>
+
+    <p style="font-size:11px;color:#4A3060;text-align:center;margin-top:20px;">
+      In the print dialog: set <strong>Background graphics ✓</strong> · Margins: None · Scale: 100%
+    </p>
+  </div><!-- /previewPanel -->
+
+  <!-- Footer -->
+  <p style="text-align:center;color:#2a1a50;font-size:11px;margin-top:40px;">
+    Kaleidoscope Kids Books™ · Rooted In Hope Therapy, PLLC · © Doreatha Page
+  </p>
+
+</div><!-- /wrap -->
+
+<script>
+/* ═══════════════════════════════════════════
+   PALETTES & FORMATS
+═══════════════════════════════════════════ */
+const PALETTES = [
+  { id:'candy',    name:'🍬 Candy',    primary:'#7C3AED', secondary:'#EC4899', accent:'#F59E0B', light:'#FAF5FF',
+    cover:'linear-gradient(135deg,#7C3AED 0%,#EC4899 60%,#F59E0B 100%)',
+    ch:['#7C3AED','#EC4899','#F59E0B','#10B981','#3B82F6','#EF4444','#8B5CF6','#F97316'],
+    bg:['#FAF5FF','#FFF0F9','#FFFBEB','#F0FDF4','#EFF6FF'] },
+  { id:'ocean',    name:'🌊 Ocean',    primary:'#0369A1', secondary:'#0891B2', accent:'#F59E0B', light:'#F0F9FF',
+    cover:'linear-gradient(135deg,#0369A1 0%,#06B6D4 55%,#67E8F9 100%)',
+    ch:['#0369A1','#0891B2','#0E7490','#0284C7','#0EA5E9','#38BDF8','#06B6D4','#22D3EE'],
+    bg:['#F0F9FF','#E0F2FE','#ECFEFF','#F0FDFF','#E0F2FE'] },
+  { id:'forest',   name:'🌿 Forest',   primary:'#166534', secondary:'#15803D', accent:'#CA8A04', light:'#F0FDF4',
+    cover:'linear-gradient(135deg,#166534 0%,#16A34A 55%,#86EFAC 100%)',
+    ch:['#166534','#15803D','#16A34A','#4ADE80','#CA8A04','#B45309','#065F46','#047857'],
+    bg:['#F0FDF4','#DCFCE7','#ECFDF5','#F7FEE7','#FEFCE8'] },
+  { id:'sunshine', name:'☀️ Sunshine', primary:'#B45309', secondary:'#D97706', accent:'#DC2626', light:'#FFFBEB',
+    cover:'linear-gradient(135deg,#F59E0B 0%,#EF4444 50%,#EC4899 100%)',
+    ch:['#B45309','#D97706','#DC2626','#DB2777','#7C3AED','#2563EB','#059669','#EA580C'],
+    bg:['#FFFBEB','#FEF3C7','#FFF7ED','#FEF2F2','#FDF4FF'] },
+  { id:'sunset',   name:'🌅 Sunset',   primary:'#9D174D', secondary:'#C026D3', accent:'#F59E0B', light:'#FDF4FF',
+    cover:'linear-gradient(135deg,#9D174D 0%,#C026D3 50%,#F59E0B 100%)',
+    ch:['#9D174D','#BE185D','#DB2777','#C026D3','#A21CAF','#7E22CE','#6D28D9','#4F46E5'],
+    bg:['#FDF4FF','#FDF2F8','#FFF0FB','#F5F3FF','#EDE9FE'] },
+  { id:'rainbow',  name:'🌈 Rainbow',  primary:'#DC2626', secondary:'#2563EB', accent:'#16A34A', light:'#FAFAFA',
+    cover:'linear-gradient(135deg,#EF4444 0%,#F59E0B 20%,#EAB308 35%,#22C55E 50%,#3B82F6 70%,#8B5CF6 85%,#EC4899 100%)',
+    ch:['#DC2626','#EA580C','#CA8A04','#16A34A','#0369A1','#7C3AED','#DB2777','#059669'],
+    bg:['#FFF5F5','#FFF7ED','#FEFCE8','#F0FDF4','#F0F9FF','#F5F3FF','#FDF4FF'] },
+];
+
+const FORMATS = [
+  { id:'letter', name:'📄 US Letter', desc:'8.5" × 11"',  size:'8.5in 11in' },
+  { id:'a4',     name:'📄 A4',        desc:'210mm × 297mm', size:'210mm 297mm' },
+  { id:'square', name:'⬛ Square',    desc:'8" × 8" Picture Book', size:'8in 8in' },
+];
+
+const DECOR = ['🌟','🦋','🌈','🎈','🌸','🦁','🌊','🌿','⭐','🎨'];
+const CHAR_AVATARS = ['🌟','🦋','🐾','🌈','🎈','🌸','🦁','⭐','🎨','🌊'];
+const CHAR_COLORS  = ['#7C3AED','#0369A1','#059669','#DC2626','#D97706','#DB2777','#0891B2','#7E22CE'];
+
+/* ═══ STATE ═══ */
+let selPalette = 'candy';
+let selFormat  = 'letter';
+let coloringOn = false;
+let imgBase64  = null;
+let imgMime    = 'image/jpeg';
+let storyData  = null;
+
+/* ═══ INIT ═══ */
+window.addEventListener('DOMContentLoaded', () => {
+  buildStars();
+  buildPalettes();
+  buildFormats();
+});
+
+function buildStars(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<22;i++){
+    const d = document.createElement('div');
+    d.className='star';
+    const s = (i%3===0)?6:4;
+    d.style.cssText = `width:${s}px;height:${s}px;top:${(i*17+5)%100}%;left:${(i*23+9)%100}%;
+      background:${i%4===0?'#F4C860':'#E0C8FF'};
+      animation:fadeUp ${2+(i%3)}s ease-in-out ${(i*.3)%3}s infinite alternate;`;
+    c.appendChild(d);
+  }
+}
+
+function buildPalettes(){
+  const wrap = document.getElementById('palettes');
+  PALETTES.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'pal-btn' + (p.id===selPalette?' active':'');
+    b.style.background = p.cover;
+    b.title = p.name;
+    b.onclick = () => {
+      selPalette = p.id;
+      document.querySelectorAll('.pal-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById('palName').textContent = p.name;
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function buildFormats(){
+  const wrap = document.getElementById('formats');
+  FORMATS.forEach(f => {
+    const d = document.createElement('div');
+    d.className = 'fmt-btn' + (f.id===selFormat?' active':'');
+    d.innerHTML = `<div class="fmt-name">${f.name}</div><div class="fmt-desc">${f.desc}</div>`;
+    d.onclick = () => {
+      selFormat = f.id;
+      document.querySelectorAll('.fmt-btn').forEach(x=>x.classList.remove('active'));
+      d.classList.add('active');
+    };
+    wrap.appendChild(d);
+  });
+}
+
+function toggleColoring(){
+  coloringOn = !coloringOn;
+  const row  = document.getElementById('colorToggle');
+  const box  = document.getElementById('toggleBox');
+  const chk  = document.getElementById('toggleCheck');
+  row.classList.toggle('on',coloringOn);
+  box.classList.toggle('on',coloringOn);
+  chk.style.display = coloringOn ? 'block':'none';
+}
+
+/* ═══ IMAGE HANDLING ═══ */
+function handleDrop(e){
+  e.preventDefault();
+  const f = e.dataTransfer?.files[0];
+  if(f) loadImageFile(f);
+}
+function handleImgFile(e){ const f=e.target.files[0]; if(f) loadImageFile(f); }
+function loadImageFile(file){
+  const mime = file.type||'image/jpeg';
+  imgMime = ['image/jpeg','image/png','image/gif','image/webp'].includes(mime)?mime:'image/jpeg';
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imgBase64 = ev.target.result.split(',')[1];
+    document.getElementById('imgPreview').src = ev.target.result;
+    document.getElementById('imgPreview').style.display = 'block';
+    document.getElementById('imgPlaceholder').style.display = 'none';
+    document.getElementById('imgRemove').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+function removeImage(){
+  imgBase64=null; imgMime='image/jpeg';
+  document.getElementById('imgPreview').style.display='none';
+  document.getElementById('imgPlaceholder').style.display='block';
+  document.getElementById('imgRemove').style.display='none';
+  document.getElementById('imgFile').value='';
+}
+
+/* ═══ PARSE & VALIDATE ═══ */
+function parseJSON(){
+  const raw = document.getElementById('jsonInput').value.trim();
+  if(!raw){ showErr('Please paste your story JSON above.'); return null; }
+  let obj;
+  try{ obj = JSON.parse(raw); }
+  catch(_){
+    const m = raw.match(/{[\s\S]*}/);
+    if(m){ try{ obj=JSON.parse(m[0]); }catch(e){ showErr('Invalid JSON. Check for missing quotes or commas.'); return null; } }
+    else{ showErr('Could not find a JSON object in the text. Make sure it starts with { and ends with }.'); return null; }
+  }
+  const required = ['title','chapters'];
+  for(const k of required){
+    if(!obj[k]){ showErr(`Missing required field: "${k}"`); return null; }
+  }
+  if(!Array.isArray(obj.chapters)||obj.chapters.length===0){ showErr('"chapters" must be a non-empty array.'); return null; }
+  // Ensure optional arrays exist
+  obj.characters       = obj.characters       || [];
+  obj.hiddenObjects    = obj.hiddenObjects    || [];
+  obj.discussionQuestions = obj.discussionQuestions || [];
+  obj.coloringScenes   = obj.coloringScenes   || [];
+  obj.vocabularyWords  = obj.vocabularyWords  || [];
+  obj.tagline          = obj.tagline          || '';
+  obj.therapeuticNote  = obj.therapeuticNote  || '';
+  return obj;
+}
+
+/* ═══ SHOW / HIDE MESSAGES ═══ */
+function showErr(msg){ const b=document.getElementById('errBanner'); b.style.display='flex'; document.getElementById('errMsg').textContent=msg; document.getElementById('okBanner').style.display='none'; }
+function showOk(msg){  const b=document.getElementById('okBanner');  b.style.display='flex'; document.getElementById('okMsg').textContent=msg;  document.getElementById('errBanner').style.display='none'; }
+function clearMsgs(){ document.getElementById('errBanner').style.display='none'; document.getElementById('okBanner').style.display='none'; }
+
+/* ═══ BUILD PREVIEW ═══ */
+function buildPreview(){
+  clearMsgs();
+  const s = parseJSON();
+  if(!s) return;
+  storyData = s;
+  const pal = PALETTES.find(p=>p.id===selPalette);
+  const fmt = FORMATS.find(f=>f.id===selFormat);
+
+  // Render header
+  document.getElementById('previewHeader').innerHTML = `
+    <div style="flex:1;">
+      <div class="preview-title">${esc(s.title)}</div>
+      <div class="preview-tagline">${esc(s.tagline)}</div>
+      <div class="preview-meta">by Doreatha Page · Kaleidoscope Kids Books · Rooted In Hope Therapy, PLLC</div>
+      <div class="badges">
+        <span class="badge" style="background:${pal.cover};color:#fff;">${pal.name}</span>
+        <span class="badge" style="background:rgba(255,255,255,.08);">${fmt.name}</span>
+        <span class="badge" style="background:rgba(255,255,255,.08);">${s.chapters.length} Chapters</span>
+        ${coloringOn&&s.coloringScenes.length?`<span class="badge" style="background:rgba(255,255,255,.08);">🎨 Coloring Pages</span>`:''}
+      </div>
+    </div>
+    ${imgBase64?`<img src="data:${imgMime};base64,${imgBase64}" style="width:90px;height:90px;object-fit:cover;border-radius:12px;border:3px solid rgba(244,200,96,.35);">` : ''}
+  `;
+
+  // Render chapters accordion
+  document.getElementById('chaptersAcc').innerHTML = s.chapters.map((ch,i)=>`
+    <div class="chapter-preview" style="border-color:${pal.ch[i%pal.ch.length]};">
+      <div class="ch-num" style="color:${pal.ch[i%pal.ch.length]};">Chapter ${i+1}</div>
+      <div class="ch-title">${esc(ch.title)}</div>
+      <div class="ch-content">${esc(ch.content).substring(0,200)}${ch.content.length>200?'…':''}</div>
+    </div>
+  `).join('');
+
+  // Render activities accordion
+  document.getElementById('activitiesAcc').innerHTML = `
+    ${s.hiddenObjects.length?`<p style="font-size:12px;font-weight:800;color:#F4C860;letter-spacing:1px;margin:12px 0 8px;">🔍 FIND IT (${s.hiddenObjects.length} objects)</p>
+    ${s.hiddenObjects.map(o=>`<p style="font-size:13px;color:#C8A0F0;margin-bottom:4px;">☐ ${esc(o)}</p>`).join('')}`:''}
+    ${s.discussionQuestions.length?`<p style="font-size:12px;font-weight:800;color:#F4C860;letter-spacing:1px;margin:16px 0 8px;">💬 DISCUSSION (${s.discussionQuestions.length} questions)</p>
+    ${s.discussionQuestions.map((q,i)=>`<p style="font-size:13px;color:#C8A0F0;margin-bottom:6px;">${i+1}. ${esc(q)}</p>`).join('')}`:''}
+    ${s.vocabularyWords.length?`<p style="font-size:12px;font-weight:800;color:#F4C860;letter-spacing:1px;margin:16px 0 8px;">📝 VOCABULARY (${s.vocabularyWords.length} words)</p>
+    ${s.vocabularyWords.map(v=>`<p style="font-size:13px;color:#C8A0F0;margin-bottom:4px;"><strong style="color:#E07B39;">${esc(v.word)}</strong> — ${esc(v.definition)}</p>`).join('')}`:''}
+    ${s.therapeuticNote?`<p style="font-size:12px;font-weight:800;color:#F4C860;letter-spacing:1px;margin:16px 0 8px;">🌿 THERAPEUTIC NOTE</p>
+    <p style="font-size:13px;color:#C8A0F0;font-style:italic;line-height:1.6;">${esc(s.therapeuticNote).substring(0,300)}…</p>`:''}
+  `;
+
+  // Style print button with palette color
+  document.getElementById('printBtn').style.background = `linear-gradient(135deg,${pal.primary},${pal.secondary})`;
+
+  // Show preview, hide input
+  document.getElementById('inputPanel').style.display  = 'none';
+  document.getElementById('previewPanel').classList.add('show');
+  showOk(`Book ready! "${s.title}" — ${s.chapters.length} chapters, ${fmt.name} format, ${pal.name} palette.`);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetAll(){
+  document.getElementById('inputPanel').style.display  = 'block';
+  document.getElementById('previewPanel').classList.remove('show');
+  clearMsgs();
+  storyData = null;
+}
+
+/* ═══ ACCORDION ═══ */
+function toggleAcc(head){
+  const body = head.nextElementSibling;
+  const arr  = head.querySelector('.acc-arrow');
+  body.classList.toggle('open');
+  arr.classList.toggle('open');
+}
+
+/* ═══════════════════════════════════════════
+   BUILD BOOK HTML
+═══════════════════════════════════════════ */
+function buildBookHTML(){
+  const s   = storyData;
+  const pal = PALETTES.find(p=>p.id===selPalette);
+  const fmt = FORMATS.find(f=>f.id===selFormat);
+  const imgSrc = imgBase64 ? `data:${imgMime};base64,${imgBase64}` : '';
+
+  /* -- TOC -- */
+  const tocRows = s.chapters.map((ch,i)=>`
+    <div style="display:flex;align-items:center;margin-bottom:14px;gap:10px;">
+      <span style="background:${pal.ch[i%pal.ch.length]};color:#fff;border-radius:50%;width:30px;height:30px;
+        display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex-shrink:0;font-family:'Nunito',sans-serif;">${i+1}</span>
+      <span style="flex:1;border-bottom:2px dotted ${pal.primary}33;min-height:22px;"></span>
+      <span style="color:${pal.primary};font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;">${h(ch.title)}</span>
+    </div>`).join('');
+
+  /* -- Characters -- */
+  const charsHTML = s.characters.map((c,i)=>`
+    <div style="display:flex;align-items:flex-start;gap:18px;padding:18px 22px;border-radius:18px;
+      background:${pal.bg[i%pal.bg.length]};border:2px solid ${CHAR_COLORS[i%CHAR_COLORS.length]}33;margin-bottom:16px;page-break-inside:avoid;">
+      <div style="width:52px;height:52px;border-radius:50%;background:${CHAR_COLORS[i%CHAR_COLORS.length]};
+        display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${CHAR_AVATARS[i%CHAR_AVATARS.length]}</div>
+      <div>
+        <p style="margin:0 0 5px;font-size:18px;font-weight:900;color:${CHAR_COLORS[i%CHAR_COLORS.length]};font-family:'Nunito',sans-serif;">${h(c.name)}</p>
+        <p style="margin:0;font-size:14px;color:#444;line-height:1.65;">${h(c.description)}</p>
+      </div>
+    </div>`).join('');
+
+  /* -- Chapters -- */
+  const chaptersHTML = s.chapters.map((ch,i)=>{
+    const cc = pal.ch[i%pal.ch.length];
+    const bg = pal.bg[i%pal.bg.length];
+    return `
+    <div style="page-break-before:always;padding:64px 64px 56px;min-height:100vh;background:${bg};
+      box-sizing:border-box;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:12px;background:${cc};"></div>
+      <div style="position:absolute;bottom:36px;right:36px;font-size:130px;opacity:.055;line-height:1;pointer-events:none;user-select:none;">${DECOR[i%DECOR.length]}</div>
+      <div style="display:inline-flex;align-items:center;background:${cc};color:#fff;padding:7px 22px;border-radius:50px;
+        font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;font-family:'Nunito',sans-serif;">Chapter ${i+1}</div>
+      <h2 style="font-family:'Baloo 2','Nunito',sans-serif;font-size:34px;font-weight:800;color:${cc};
+        line-height:1.2;margin:0 0 28px;max-width:88%;">${h(ch.title)}</h2>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
+        <div style="flex:1;height:3px;background:linear-gradient(90deg,${cc},${cc}22);border-radius:2px;"></div>
+        <span style="font-size:20px;">${DECOR[i%DECOR.length]}</span>
+        <div style="width:44px;height:3px;background:${cc}44;border-radius:2px;"></div>
+      </div>
+      <p style="font-family:'Lora',Georgia,serif;font-size:16.5px;line-height:2.05;color:#2A2A2A;text-indent:2.2em;">${h(ch.content)}</p>
+      <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:12px;
+        font-family:'Nunito',sans-serif;font-weight:700;color:${cc}88;">${i+4}</div>
+    </div>`; }).join('');
+
+  /* -- Hidden Objects -- */
+  const hiddenHTML = s.hiddenObjects.map((o,i)=>`
+    <div style="display:flex;align-items:center;gap:14px;padding:11px 16px;border-radius:12px;
+      background:${pal.bg[i%pal.bg.length]};margin-bottom:10px;border:1.5px solid ${pal.primary}18;">
+      <div style="width:24px;height:24px;border:2.5px solid ${pal.primary};border-radius:6px;flex-shrink:0;"></div>
+      <span style="font-size:14px;color:#333;font-weight:600;">${h(o)}</span>
+    </div>`).join('');
+
+  /* -- Questions -- */
+  const questHTML = s.discussionQuestions.map((q,i)=>`
+    <div style="display:flex;gap:16px;align-items:flex-start;padding:13px 18px;border-radius:14px;
+      background:${pal.bg[i%pal.bg.length]};margin-bottom:12px;border-left:4px solid ${pal.ch[i%pal.ch.length]};">
+      <span style="background:${pal.ch[i%pal.ch.length]};color:#fff;width:28px;height:28px;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;font-family:'Nunito',sans-serif;">${i+1}</span>
+      <p style="margin:0;font-size:14px;color:#333;line-height:1.65;">${h(q)}</p>
+    </div>`).join('');
+
+  /* -- Vocabulary -- */
+  const vocabHTML = s.vocabularyWords.map((v,i)=>`
+    <div style="padding:14px 18px;border-radius:14px;background:${pal.bg[i%pal.bg.length]};
+      border:2px solid ${pal.ch[i%pal.ch.length]}44;margin-bottom:10px;">
+      <span style="font-size:17px;font-weight:900;color:${pal.ch[i%pal.ch.length]};font-family:'Nunito',sans-serif;">${h(v.word)}</span>
+      <span style="font-size:13px;color:#555;"> — ${h(v.definition)}</span>
+    </div>`).join('');
+
+  /* -- Coloring pages -- */
+  const colorHTML = (coloringOn && s.coloringScenes.length)
+    ? s.coloringScenes.map((scene,i)=>{
+        const cc = pal.ch[i%pal.ch.length];
+        return `
+        <div style="page-break-before:always;padding:64px 64px 56px;min-height:100vh;background:#FAFAFA;
+          box-sizing:border-box;position:relative;">
+          <div style="position:absolute;top:0;left:0;right:0;height:12px;background:${cc};"></div>
+          <div style="text-align:center;margin-bottom:28px;">
+            <span style="background:${cc};color:#fff;padding:7px 28px;border-radius:50px;
+              font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-family:'Nunito',sans-serif;">🎨 Coloring Page ${i+1}</span>
+          </div>
+          <h3 style="font-family:'Baloo 2','Nunito',sans-serif;text-align:center;font-size:22px;font-weight:800;color:${cc};margin:0 0 10px;">${h(scene)}</h3>
+          <p style="text-align:center;font-size:13px;color:#aaa;margin:0 0 28px;font-style:italic;">Use your favorite colors to bring this scene to life! ✏️🎨</p>
+          <div style="border:3px dashed ${cc}88;border-radius:22px;height:440px;display:flex;align-items:center;
+            justify-content:center;background:#fff;margin:0 auto;max-width:540px;">
+            <div style="text-align:center;color:${cc}44;">
+              <div style="font-size:60px;margin-bottom:14px;">✏️</div>
+              <p style="font-size:16px;font-style:italic;">Draw and color your scene here!</p>
+            </div>
+          </div>
+          <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;
+            font-size:12px;font-family:'Nunito',sans-serif;font-weight:700;color:${cc}77;">Kaleidoscope Kids Books™ • Color Me!</div>
+        </div>`; }).join('')
+    : '';
+
+  /* -- Back cover -- */
+  const backCover = `
+    <div style="page-break-before:always;min-height:100vh;background:${pal.cover};
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:64px 56px;box-sizing:border-box;text-align:center;position:relative;overflow:hidden;">
+      <div style="position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.06);top:-120px;right:-90px;"></div>
+      <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);bottom:-70px;left:-70px;"></div>
+      <div style="font-size:52px;margin-bottom:22px;">📚 ✨ 🌈</div>
+      <div style="background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.3);border-radius:50px;
+        padding:9px 30px;font-size:13px;color:#fff;letter-spacing:2px;text-transform:uppercase;
+        margin-bottom:28px;font-family:'Nunito',sans-serif;font-weight:800;">Kaleidoscope Kids Books™</div>
+      <h2 style="font-family:'Baloo 2','Nunito',sans-serif;font-size:40px;color:#fff;font-weight:900;margin:0 0 14px;line-height:1.2;">${h(s.title)}</h2>
+      <div style="width:64px;height:4px;background:rgba(255,255,255,.5);border-radius:2px;margin:0 auto 20px;"></div>
+      <p style="color:rgba(255,255,255,.88);font-size:18px;font-style:italic;margin:0 0 36px;max-width:440px;line-height:1.65;">"${h(s.tagline)}"</p>
+      ${s.therapeuticNote?`
+      <div style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:22px;
+        padding:22px 32px;max-width:500px;margin-bottom:32px;">
+        <p style="color:#fff;font-size:15px;line-height:1.8;font-style:italic;">${h(s.therapeuticNote).substring(0,280)}${s.therapeuticNote.length>280?'…':''}</p>
+      </div>` : ''}
+      <p style="color:rgba(255,255,255,.95);font-size:17px;font-weight:700;margin:0 0 5px;font-family:'Nunito',sans-serif;">by Doreatha Page</p>
+      <p style="color:rgba(255,255,255,.65);font-size:13px;">Rooted In Hope Therapy, PLLC</p>
+    </div>`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${h(s.title)} — Kaleidoscope Kids Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    @page{size:${fmt.size};margin:0;}
+    html,body{font-family:'Lora',Georgia,serif;background:#fff;
+      -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+    @media print{body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}}
+    @media screen{body{max-width:860px;margin:0 auto;}}
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div style="min-height:100vh;background:${pal.cover};display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;padding:56px 48px;
+  box-sizing:border-box;position:relative;overflow:hidden;page-break-after:always;">
+  <div style="position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07);top:-130px;right:-110px;"></div>
+  <div style="position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07);bottom:-70px;left:-80px;"></div>
+  <div style="text-align:center;width:100%;">
+    <div style="font-size:36px;margin-bottom:10px;">📚 ✨ 🌟</div>
+    <div style="display:inline-block;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);
+      border-radius:50px;padding:7px 26px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;
+      letter-spacing:2.5px;text-transform:uppercase;color:#fff;margin-bottom:20px;">✨ Kaleidoscope Kids Books</div>
+    <h1 style="font-family:'Baloo 2','Nunito',sans-serif;font-size:62px;font-weight:800;color:#fff;
+      line-height:1.1;margin-bottom:16px;text-shadow:0 4px 16px rgba(0,0,0,.25);">${h(s.title)}</h1>
+    <p style="font-family:'Lora',Georgia,serif;font-size:20px;color:rgba(255,255,255,.9);font-style:italic;">${h(s.tagline)}</p>
+  </div>
+  <div style="display:flex;justify-content:center;margin:16px 0;width:100%;">
+    ${imgSrc
+      ? `<img src="${imgSrc}" style="width:300px;height:300px;object-fit:cover;border-radius:24px;border:6px solid rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(0,0,0,.25);">`
+      : `<div style="width:280px;height:280px;border-radius:22px;background:rgba(255,255,255,.14);border:6px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:90px;">📖</div>`}
+  </div>
+  <div style="text-align:center;width:100%;">
+    <div style="width:72px;height:4px;background:rgba(255,255,255,.55);border-radius:2px;margin:0 auto 16px;"></div>
+    <p style="font-family:'Nunito',sans-serif;font-size:19px;font-weight:700;color:rgba(255,255,255,.95);margin-bottom:6px;">by Doreatha Page</p>
+    <p style="font-family:'Nunito',sans-serif;font-size:13px;color:rgba(255,255,255,.65);">Rooted In Hope Therapy, PLLC</p>
+  </div>
+</div>
+
+<!-- COPYRIGHT -->
+<div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:80px 72px;background:${pal.light};page-break-after:always;text-align:center;">
+  <div style="font-size:52px;margin-bottom:20px;">📚</div>
+  <h3 style="font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:${pal.primary};margin-bottom:24px;">Kaleidoscope Kids Books™</h3>
+  <p style="font-size:13px;color:#666;line-height:1.9;max-width:380px;">
+    Text © Doreatha Page. Published by Rooted In Hope Therapy, PLLC.<br><br>
+    All rights reserved. No part of this publication may be reproduced or transmitted without prior written permission of the publisher.<br><br>
+    This book was created with love for every child who deserves to see themselves in a story.
+  </p>
+  <div style="margin-top:44px;padding:26px 36px;border:2px solid ${pal.primary}33;border-radius:18px;background:#fff;max-width:400px;">
+    <p style="font-size:16px;font-style:italic;color:${pal.primary};line-height:1.7;">
+      "Every child deserves to see themselves in a story that inspires, heals, and uplifts."<br><br>— Doreatha Page
+    </p>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div style="min-height:100vh;padding:72px 80px;background:#fff;page-break-after:always;position:relative;overflow:hidden;">
+  <div style="position:absolute;top:0;left:0;width:10px;height:100%;background:${pal.cover};"></div>
+  <p style="font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:${pal.primary}88;margin-bottom:10px;">Inside This Book</p>
+  <h2 style="font-family:'Baloo 2','Nunito',sans-serif;font-size:40px;font-weight:800;color:${pal.primary};margin-bottom:8px;">Table of Contents</h2>
+  <p style="font-size:15px;color:#999;font-style:italic;margin-bottom:40px;">${h(s.title)}</p>
+  ${tocRows}
+  <div style="margin-top:32px;padding-top:22px;border-top:2px dashed ${pal.primary}22;">
+    ${s.hiddenObjects.length?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;color:${pal.secondary};font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;">🔍 Find It! Activity</div>`:''}
+    ${s.discussionQuestions.length?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;color:${pal.secondary};font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;">💬 Let's Talk Questions</div>`:''}
+    ${s.vocabularyWords.length?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;color:${pal.secondary};font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;">📝 Vocabulary Builder</div>`:''}
+    ${coloringOn&&s.coloringScenes.length?`<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;color:${pal.secondary};font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;">🎨 Coloring Pages (${s.coloringScenes.length} scenes)</div>`:''}
+    ${s.therapeuticNote?`<div style="display:flex;align-items:center;gap:10px;color:${pal.secondary};font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;">🌿 For Parents &amp; Educators</div>`:''}
+  </div>
+</div>
+
+<!-- CHARACTERS -->
+${s.characters.length ? `
+<div style="min-height:100vh;padding:72px 72px;background:${pal.light};page-break-after:always;position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:12px;background:${pal.cover};"></div>
+  <div style="margin-bottom:36px;margin-top:16px;">
+    <p style="font-family:'Nunito',sans-serif;font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:${pal.primary}88;margin-bottom:8px;">Meet the Characters</p>
+    <h2 style="font-family:'Baloo 2','Nunito',sans-serif;font-size:38px;font-weight:800;color:${pal.primary};margin-bottom:8px;">✨ Who's in the Story?</h2>
+    <div style="width:64px;height:4px;background:${pal.cover};border-radius:2px;"></div>
+  </div>
+  ${charsHTML}
+  ${imgSrc?`<div style="margin-top:28px;border-radius:16px;overflow:hidden;border:3px solid ${pal.primary}33;max-height:200px;display:flex;justify-content:center;background:#fff;">
+    <img src="${imgSrc}" style="width:100%;height:200px;object-fit:cover;display:block;"></div>`:''}
+</div>` : ''}
+
+<!-- CHAPTERS -->
+${chaptersHTML}
+
+<!-- ACTIVITIES -->
+<div style="padding:64px 64px;background:#fff;page-break-before:always;">
+
+  ${s.hiddenObjects.length?`
+  <div style="margin-bottom:44px;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid ${pal.primary}22;">
+      <div style="width:48px;height:48px;border-radius:14px;background:${pal.primary};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🔍</div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;color:${pal.primary};">Find It!</div>
+        <div style="font-size:13px;color:#999;margin-top:2px;">Look for these hidden objects in the story illustrations</div>
+      </div>
+    </div>
+    ${hiddenHTML}
+  </div>` : ''}
+
+  ${s.discussionQuestions.length?`
+  <div style="margin-bottom:44px;page-break-inside:avoid;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid ${pal.secondary}22;">
+      <div style="width:48px;height:48px;border-radius:14px;background:${pal.secondary};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">💬</div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;color:${pal.secondary};">Let's Talk!</div>
+        <div style="font-size:13px;color:#999;margin-top:2px;">Discussion questions for families and classrooms</div>
+      </div>
+    </div>
+    ${questHTML}
+  </div>` : ''}
+
+  ${s.vocabularyWords.length?`
+  <div style="margin-bottom:44px;page-break-inside:avoid;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:14px;border-bottom:3px solid ${pal.accent}22;">
+      <div style="width:48px;height:48px;border-radius:14px;background:${pal.accent};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📝</div>
+      <div>
+        <div style="font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;color:${pal.accent};">Vocabulary Builder</div>
+        <div style="font-size:13px;color:#999;margin-top:2px;">Words to learn and explore</div>
+      </div>
+    </div>
+    ${vocabHTML}
+  </div>` : ''}
+
+  ${s.therapeuticNote?`
+  <div style="background:linear-gradient(135deg,${pal.light},#fff);border-left:6px solid ${pal.primary};
+    border-radius:0 18px 18px 0;padding:26px 32px;page-break-inside:avoid;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <span style="font-size:22px;">🌿</span>
+      <span style="font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:${pal.primary};text-transform:uppercase;letter-spacing:1px;">For Parents &amp; Educators</span>
+    </div>
+    <p style="font-size:14px;color:#444;line-height:1.85;font-style:italic;">${h(s.therapeuticNote)}</p>
+  </div>` : ''}
+
+  <div style="text-align:center;margin-top:48px;padding-top:22px;border-top:1px solid #eee;color:#bbb;font-size:12px;font-family:'Nunito',sans-serif;">
+    Kaleidoscope Kids Books™ · Rooted In Hope Therapy, PLLC · © Doreatha Page
+  </div>
+</div>
+
+<!-- COLORING PAGES -->
+${colorHTML}
+
+<!-- BACK COVER -->
+${backCover}
+
+</body></html>`;
+}
+
+/* ═══ EXPORT FUNCTIONS ═══ */
+function printBook(){
+  if(!storyData){ showErr('No story loaded yet.'); return; }
+  const html = buildBookHTML();
+  const win  = window.open('','_blank');
+  if(!win){ alert('Please allow popups to print the book.'); return; }
+  win.document.write(html);
+  win.document.close();
+  setTimeout(()=>{ win.focus(); win.print(); }, 900);
+}
+
+function downloadEbook(){
+  if(!storyData){ showErr('No story loaded yet.'); return; }
+  const html  = buildBookHTML();
+  const blob  = new Blob([html],{type:'text/html;charset=utf-8'});
+  const url   = URL.createObjectURL(blob);
+  const a     = document.createElement('a');
+  a.href      = url;
+  a.download  = (storyData.title||'My_Story').replace(/\s+/g,'_')+'_Ebook.html';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },200);
+  showOk('Ebook HTML downloaded! Open in any browser to view.');
+}
+
+function downloadTxt(){
+  if(!storyData){ showErr('No story loaded yet.'); return; }
+  const s = storyData;
+  let t  = `${s.title}\n${s.tagline}\nby Doreatha Page\nRooted In Hope Therapy, PLLC | Kaleidoscope Kids Books\n\n`;
+  t += `CHARACTERS\n${s.characters.map(c=>`• ${c.name}: ${c.description}`).join('\n')}\n\n`;
+  s.chapters.forEach((ch,i)=>{ t += `Chapter ${i+1}: ${ch.title}\n\n${ch.content}\n\n`; });
+  t += `\n🔍 FIND IT!\n${s.hiddenObjects.map(o=>`☐ ${o}`).join('\n')}\n\n`;
+  t += `💬 DISCUSSION QUESTIONS\n${s.discussionQuestions.map((q,i)=>`${i+1}. ${q}`).join('\n')}\n\n`;
+  t += `📝 VOCABULARY\n${s.vocabularyWords.map(v=>`• ${v.word}: ${v.definition}`).join('\n')}\n\n`;
+  t += `🌿 FOR PARENTS & EDUCATORS\n${s.therapeuticNote}`;
+  const blob  = new Blob([t],{type:'text/plain'});
+  const url   = URL.createObjectURL(blob);
+  const a     = document.createElement('a');
+  a.href      = url;
+  a.download  = (s.title||'My_Story').replace(/\s+/g,'_')+'.txt';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); },200);
+}
+
+/* ═══ SAMPLE STORY ═══ */
+function loadSample(){
+  const sample = {
+    "title": "The Rainbow Bridge",
+    "tagline": "A story about finding the courage to make a new friend — even when it feels scary.",
+    "characters": [
+      {"name":"Luna","description":"A seven-year-old girl with curly brown hair who loves to sketch everything she sees. She is kind and creative, but worries about what others will think of her."},
+      {"name":"Milo","description":"A cheerful boy who just moved next door. He wears a bright yellow raincoat and has a gap-toothed smile. Milo loves rain puddles and paper boats."},
+      {"name":"Rainbow","description":"A magical, talking rainbow that appears after every rain shower. Rainbow speaks in soft colors — red for courage, blue for calm, yellow for joy."},
+      {"name":"Biscuit","description":"Luna's fluffy golden dog who always knows when someone needs a hug. He was the first to welcome Milo."}
+    ],
+    "chapters": [
+      {"title":"The New Morning","content":"Luna pressed her nose against the cold glass of her bedroom window and watched the rain come down in silver curtains. A big yellow moving truck sat outside the house next door. Luna's sketchbook was open on her lap, and she began to draw the truck, the rain, and the tiny figure jumping from puddle to puddle in a bright yellow raincoat. 'Biscuit,' she whispered, 'someone new is here.' Biscuit's tail thumped against the cushion. Making friends felt like crossing a very wide puddle — you were never sure if you'd make it to the other side without getting your socks wet."},
+      {"title":"The Puddle No One Would Cross","content":"By afternoon, the rain had stopped. Luna went outside with her sketchbook. At the end of the garden path, a huge, shimmering puddle had appeared — perfectly round, like a mirror dropped from the sky. On the other side stood the boy from the yellow raincoat. He was staring at her. Luna stared back. Neither of them moved. Biscuit whined softly and sat between them, looking from one child to the other. 'I'm Milo,' the boy said at last. His gap-toothed smile appeared like a small sun. 'I just moved in.' Luna opened her mouth, then closed it. The words felt stuck somewhere between her heart and her lips."},
+      {"title":"Milo's Umbrella","content":"Milo reached into his backpack and pulled out a bright orange umbrella with a rainbow stripe at the tip. Without saying a word, he opened it and walked across the puddle — the umbrella balanced perfectly like a tightrope walker's pole. When he reached Luna's side, Milo held the umbrella out to her. 'Your turn,' he said simply. Biscuit licked her hand encouragingly. She took the umbrella. The handle was warm from his hand. She held it out the same way he had, and — one careful step at a time — she walked across. When her foot touched the other side, something warm bloomed in her chest, like the first page of a brand-new sketchbook."},
+      {"title":"Colors in the Rain","content":"Just as they reached the other side together, something extraordinary happened. A voice — soft as rain on leaves — drifted from above. Luna and Milo looked up. A rainbow stretched from one rooftop to the other. 'Hello, Luna. Hello, Milo,' the rainbow said. Its colors rippled gently. 'Red is for the courage it took to hold out the umbrella. Blue is for the calm you found when you were afraid. Yellow is for the joy that is just beginning.' Luna grabbed her sketchbook and began to draw as fast as she could. Milo leaned over to watch. 'You draw really well,' he said. Luna felt the warm feeling in her chest grow bigger. 'Thank you,' she said — and this time, the words came out perfectly."},
+      {"title":"The Bridge They Built Together","content":"The next rainy afternoon, Milo knocked on Luna's door with a box of watercolor paints. Together, sitting on her porch while Biscuit dozed between them, they painted. Milo's painting was wild and splashy — big sweeps of blue and yellow. Luna's was careful and detailed. When they held their paintings side by side, something magical happened: together, they looked like one perfect picture. 'It's the bridge,' Luna said softly, pointing. Their paintings, placed together, formed a rainbow bridge stretching across the page. 'I think that's what friends do,' Milo said thoughtfully. 'They make something together that neither one could make alone.'"},
+      {"title":"A Rainbow Has Room for Everyone","content":"By the end of the week, Luna and Milo had filled three pages of the sketchbook together. They had drawn Biscuit in four different silly hats. They discovered that Milo knew fourteen knock-knock jokes and Luna could whistle with two fingers. On Friday evening, the rainbow appeared one last time. 'You found it,' it said gently. 'What did we find?' Luna asked. The rainbow's colors shimmered warmly. 'That the scariest part of friendship is the beginning — the moment before you take the first step. After that, you walk together.' Luna smiled at Milo. Milo smiled back. Above them, the rainbow stretched wide and bright — seven colors, each one different, each one beautiful, all of them together making something no single color could ever make alone."}
+    ],
+    "hiddenObjects": [
+      "A tiny paper boat floating in the big puddle",
+      "Biscuit's red collar with a golden tag",
+      "Luna's sketchbook with a moon drawn on the cover",
+      "The orange umbrella with a rainbow stripe at the tip",
+      "Twelve watercolor paints in a row",
+      "A moving truck with a sunflower painted on its side"
+    ],
+    "discussionQuestions": [
+      "Luna felt nervous about talking to Milo at first. Can you think of a time when you felt nervous meeting someone new? What helped you feel better?",
+      "Milo shared his umbrella without being asked. What is one small act of kindness you could do for someone new at school or in your neighborhood?",
+      "The rainbow said red stands for courage. What does courage feel like in your body? Where do you feel it?",
+      "Luna and Milo's paintings looked better together than apart. What are you good at that could help a friend?",
+      "The rainbow said 'a rainbow has room for everyone.' How can you make room for someone who feels left out?"
+    ],
+    "coloringScenes": [
+      "Luna watching from her bedroom window while Milo jumps in puddles in his yellow raincoat",
+      "Luna and Milo crossing the big shimmering puddle together using the orange umbrella",
+      "The magical rainbow bridge stretching from rooftop to rooftop above Luna and Milo"
+    ],
+    "therapeuticNote": "This story supports children navigating the social-emotional challenges of forming new friendships — especially during times of transition such as moving, starting a new school year, or joining a new group. As you read together, validate your child's feelings about new social situations. Ask open-ended questions rather than offering reassurance. Notice and name small acts of courage in everyday life — they are the seeds from which lifelong friendship skills grow.",
+    "vocabularyWords": [
+      {"word":"courage","definition":"The strength to do something even when you feel scared or unsure."},
+      {"word":"extraordinary","definition":"Very unusual and surprising; much better or greater than normal."},
+      {"word":"shimmering","definition":"Shining with a soft, trembling light that seems to move."},
+      {"word":"encouragingly","definition":"In a way that gives someone confidence and makes them feel they can do something."},
+      {"word":"thoughtfully","definition":"In a careful, considerate way that shows you have thought about someone's feelings."}
+    ]
+  };
+  document.getElementById('jsonInput').value = JSON.stringify(sample, null, 2);
+  showOk('Sample story loaded! Scroll up to review, then click Generate.');
+}
+
+/* ═══ HELPER ═══ */
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function h(s){ return esc(s); }
+</script>
+</body>
+</html>

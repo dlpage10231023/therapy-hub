@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Builds Hub | Rooted In Hope Therapy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terra:       #C4724A;
+    --terra-light: #E8A882;
+    --terra-dark:  #8B4A2E;
+    --sage:        #6B8F71;
+    --sage-light:  #9DB8A2;
+    --sage-dark:   #3D5C42;
+    --cream:       #FAF6EF;
+    --warm-white:  #FDF9F4;
+    --charcoal:    #2C2418;
+    --mid:         #7A6952;
+    --gold:        #C99B4B;
+    --gold-light:  #F0D898;
+    --soft-border: rgba(196,114,74,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, rgba(196,114,74,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, rgba(107,143,113,0.09) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(201,155,75,0.04) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--soft-border);
+    background: rgba(250,246,239,0.90);
+    backdrop-filter: blur(14px);
+  }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 16px rgba(196,114,74,0.28);
+  }
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--charcoal); line-height: 1.1;
+  }
+  .logo-text span {
+    font-size: 11px; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .header-badge {
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    color: white; padding: 5px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+  }
+  #build-count {
+    font-size: 12px; color: var(--mid);
+    background: rgba(196,114,74,0.08);
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--soft-border);
+  }
+
+  /* ── MAIN ── */
+  main {
+    position: relative; z-index: 1;
+    max-width: 1200px; margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── HERO ── */
+  .hero { margin-bottom: 36px; }
+  .hero-label {
+    font-size: 11px; font-weight: 600; color: var(--terra);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;
+  }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--charcoal);
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  .hero h2 em { font-style: italic; color: var(--terra); }
+  .hero p {
+    font-size: 15px; color: var(--mid); line-height: 1.65;
+    max-width: 600px;
+  }
+
+  /* ── HOW TO USE ── */
+  .how-to-use {
+    background: var(--warm-white);
+    border: 1px solid var(--soft-border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 40px;
+    display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+  }
+  .how-to-use .icon { font-size: 22px; margin-top: 2px; }
+  .how-to-use h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700; color: var(--charcoal); margin-bottom: 6px;
+  }
+  .how-to-use ol { list-style: none; counter-reset: steps; display: flex; flex-direction: column; gap: 5px; }
+  .how-to-use ol li {
+    counter-increment: steps; font-size: 13px; color: var(--mid);
+    display: flex; gap: 8px; align-items: baseline; line-height: 1.5;
+  }
+  .how-to-use ol li::before {
+    content: counter(steps);
+    background: var(--gold-light); color: var(--terra-dark);
+    font-size: 10px; font-weight: 600;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex; gap: 8px; margin-bottom: 32px;
+    flex-wrap: wrap; align-items: center;
+  }
+  .filter-label { font-size: 12px; color: var(--mid); font-weight: 500; margin-right: 4px; }
+  .filter-btn {
+    padding: 6px 16px; border-radius: 20px;
+    border: 1.5px solid var(--soft-border);
+    background: var(--warm-white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500; color: var(--mid);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--terra); color: var(--terra); background: rgba(196,114,74,0.05); }
+  .filter-btn.active { background: var(--terra); border-color: var(--terra); color: white; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 22px;
+    margin-bottom: 52px;
+  }
+
+  /* ── BUILD CARD ── */
+  .build-card {
+    background: var(--warm-white);
+    border: 1.5px solid var(--soft-border);
+    border-radius: 18px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+  .build-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(44,36,24,0.12);
+    border-color: rgba(196,114,74,0.32);
+  }
+
+  /* ── PREVIEW IMAGE AREA ── */
+  .card-preview {
+    width: 100%;
+    height: 185px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--soft-border);
+  }
+
+  /* Accent bar at top of preview */
+  .card-preview::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; z-index: 3;
+  }
+  .game     .card-preview::before { background: linear-gradient(to right, var(--terra), var(--terra-light)); }
+  .workbook .card-preview::before { background: linear-gradient(to right, var(--sage), var(--sage-light)); }
+  .system   .card-preview::before { background: linear-gradient(to right, var(--gold), var(--gold-light)); }
+  .tool     .card-preview::before { background: linear-gradient(to right, #7B68C8, #A99FD8); }
+
+  /* Actual screenshot image */
+  .card-preview img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* Placeholder when no screenshot yet */
+  .preview-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; position: relative;
+  }
+  .game     .preview-placeholder { background: linear-gradient(145deg, rgba(196,114,74,0.10), rgba(139,74,46,0.06)); }
+  .workbook .preview-placeholder { background: linear-gradient(145deg, rgba(107,143,113,0.10), rgba(61,92,66,0.06)); }
+  .system   .preview-placeholder { background: linear-gradient(145deg, rgba(201,155,75,0.10), rgba(154,113,26,0.06)); }
+  .tool     .preview-placeholder { background: linear-gradient(145deg, rgba(123,104,200,0.10), rgba(74,58,140,0.06)); }
+
+  .ph-icon  { font-size: 42px; opacity: 0.5; }
+  .ph-label { font-size: 12px; font-weight: 500; color: var(--mid); opacity: 0.75; text-align: center; padding: 0 20px; line-height: 1.4; }
+  .ph-add {
+    position: absolute; bottom: 10px; right: 12px;
+    font-size: 10px; color: var(--mid); opacity: 0.55;
+    background: rgba(255,255,255,0.75); padding: 3px 9px;
+    border-radius: 6px; font-weight: 500;
+    border: 1px solid var(--soft-border);
+  }
+
+  /* ── CARD BODY ── */
+  .card-body { padding: 18px 20px; display: flex; flex-direction: column; flex: 1; }
+
+  .card-top {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 8px; margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--charcoal); line-height: 1.3;
+  }
+  .card-badge {
+    font-size: 10px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.07em; padding: 4px 10px; border-radius: 10px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .game     .card-badge { background: rgba(196,114,74,0.12); color: var(--terra-dark); }
+  .workbook .card-badge { background: rgba(107,143,113,0.12); color: var(--sage-dark); }
+  .system   .card-badge { background: rgba(201,155,75,0.15); color: #7A5E1A; }
+  .tool     .card-badge { background: rgba(123,104,200,0.12); color: #4A3A8C; }
+
+  .card-desc {
+    font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px;
+  }
+
+  .card-usage {
+    background: var(--cream); border: 1px solid var(--soft-border);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 16px; flex-grow: 1;
+  }
+  .card-usage-label {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--terra); margin-bottom: 6px;
+  }
+  .card-usage ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .card-usage ul li {
+    font-size: 12px; color: var(--mid);
+    display: flex; gap: 7px; align-items: baseline; line-height: 1.5;
+  }
+  .card-usage ul li::before { content: '›'; color: var(--terra-light); font-size: 14px; line-height: 1; flex-shrink: 0; }
+
+  .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  .status-pill {
+    font-size: 11px; font-weight: 500; padding: 4px 10px;
+    border-radius: 10px; display: flex; align-items: center; gap: 5px;
+  }
+  .status-complete { background: rgba(107,143,113,0.12); color: var(--sage-dark); }
+  .status-progress { background: rgba(201,155,75,0.15); color: #7A5E1A; }
+  .status-draft    { background: rgba(122,105,82,0.10); color: var(--mid); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .status-complete .status-dot { background: var(--sage); }
+  .status-progress .status-dot { background: var(--gold); }
+  .status-draft    .status-dot { background: var(--mid); }
+
+  .open-btn {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+    color: white; font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    padding: 8px 18px; border-radius: 10px;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .open-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(196,114,74,0.35); }
+  .open-btn.sage-btn   { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); }
+  .open-btn.sage-btn:hover { box-shadow: 0 4px 14px rgba(107,143,113,0.35); }
+  .open-btn.gold-btn   { background: linear-gradient(135deg, var(--gold), #9B721A); }
+  .open-btn.gold-btn:hover { box-shadow: 0 4px 14px rgba(201,155,75,0.35); }
+  .open-btn.purple-btn { background: linear-gradient(135deg, #7B68C8, #4A3A8C); }
+
+  /* ── ADD PLACEHOLDER CARD ── */
+  .add-card {
+    background: transparent;
+    border: 2px dashed rgba(196,114,74,0.22);
+    border-radius: 18px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 12px; min-height: 340px;
+  }
+  .add-card-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: rgba(196,114,74,0.08);
+    border: 1.5px dashed rgba(196,114,74,0.3);
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .add-card h4 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--mid); text-align: center; }
+  .add-card p  { font-size: 12px; color: rgba(122,105,82,0.55); text-align: center; line-height: 1.6; max-width: 200px; }
+
+  .build-card.hidden { display: none; }
+
+  /* ── INSTRUCTIONS ── */
+  .add-instructions {
+    background: var(--warm-white); border: 1px solid var(--soft-border);
+    border-radius: 16px; padding: 28px 32px;
+  }
+  .add-instructions h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--charcoal); margin-bottom: 6px;
+  }
+  .add-instructions > p { font-size: 13px; color: var(--mid); margin-bottom: 24px; line-height: 1.6; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .step { background: var(--cream); border: 1px solid var(--soft-border); border-radius: 12px; padding: 16px; }
+  .step-num {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--terra), var(--terra-dark));
+    color: white; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; margin-bottom: 10px;
+  }
+  .step h4 { font-size: 13px; font-weight: 600; color: var(--charcoal); margin-bottom: 5px; }
+  .step p  { font-size: 12px; color: var(--mid); line-height: 1.55; }
+  .step code {
+    font-family: monospace; background: rgba(196,114,74,0.1);
+    color: var(--terra-dark); padding: 1px 5px; border-radius: 4px; font-size: 11px;
+  }
+
+  .screenshot-tip {
+    background: rgba(107,143,113,0.07); border: 1px solid rgba(107,143,113,0.2);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 24px;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .screenshot-tip .tip-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .screenshot-tip h5 { font-size: 13px; font-weight: 600; color: var(--sage-dark); margin-bottom: 4px; }
+  .screenshot-tip p  { font-size: 12px; color: var(--mid); line-height: 1.55; }
+  .screenshot-tip code {
+    font-family: monospace; background: rgba(107,143,113,0.12);
+    color: var(--sage-dark); padding: 1px 5px; border-radius: 4px; font-size: 11px;
+  }
+
+  .template-block { background: rgba(44,36,24,0.03); border: 1px solid var(--soft-border); border-radius: 12px; padding: 18px 20px; }
+  .template-block-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--terra); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .template-block pre {
+    font-family: 'Courier New', monospace; font-size: 11.5px; color: var(--charcoal);
+    background: var(--warm-white); border: 1px solid var(--soft-border);
+    border-radius: 8px; padding: 14px 16px;
+    overflow-x: auto; line-height: 1.6; white-space: pre-wrap;
+  }
+
+  footer {
+    position: relative; z-index: 1; text-align: center;
+    padding: 24px 40px 32px;
+    border-top: 1px solid var(--soft-border);
+    font-size: 12px; color: rgba(122,105,82,0.5);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <h1>Rooted In Hope Therapy</h1>
+      <span>Builds Hub</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="build-count">— builds</span>
+    <span class="header-badge">My Tools &amp; Resources</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="hero-label">Your Creative Workspace</div>
+    <h2>All your builds, <em>in one place.</em></h2>
+    <p>Every tool, game, workbook, and system — with a visual screenshot preview so you always know exactly which one is which at a glance.</p>
+  </div>
+
+  <div class="how-to-use">
+    <div class="icon">💡</div>
+    <div>
+      <h4>How to use this hub</h4>
+      <ol>
+        <li>Keep this file and all your build HTML files together in your <strong>Rooted In Hope Builds</strong> folder.</li>
+        <li>Each card shows a screenshot of the tool — once you add a preview image, you can instantly tell your builds apart.</li>
+        <li>Click <strong>Open</strong> on any card to launch that tool directly in your browser.</li>
+        <li>When Claude creates a new build, save it to this folder and add a card using the template at the bottom of this page.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Show:</span>
+    <button class="filter-btn active" onclick="filterCards(this,'all')">All Builds</button>
+    <button class="filter-btn" onclick="filterCards(this,'game')">🎮 Games</button>
+    <button class="filter-btn" onclick="filterCards(this,'workbook')">📖 Workbooks</button>
+    <button class="filter-btn" onclick="filterCards(this,'system')">⚙️ Systems</button>
+    <button class="filter-btn" onclick="filterCards(this,'tool')">🛠 Tools</button>
+  </div>
+
+  <!--
+  ═══════════════════════════════════════════════════════════════════════
+  YOUR BUILDS
+  Add a new card block below for each build. Categories: game | workbook | system | tool
+  For screenshot images: save a .png file in this same folder and set src="yourfile.png"
+  ═══════════════════════════════════════════════════════════════════════
+  -->
+
+  <div class="cards-grid" id="cards-grid">
+
+
+    <!-- ══════════════════════════════════════
+         CARD: Therapeutic Game Generator
+    ══════════════════════════════════════ -->
+    <div class="build-card game" data-category="game">
+      <div class="card-preview">
+
+        <!-- OPTION A — placeholder shown until you add a screenshot -->
+        <div class="preview-placeholder">
+          <div class="ph-icon">🎲</div>
+          <div class="ph-label">Therapeutic Game Generator</div>
+          <div class="ph-add">+ Add screenshot</div>
+        </div>
+
+        <!-- OPTION B — once you have a screenshot saved in this folder,
+             DELETE the OPTION A block above and UNCOMMENT this line,
+             replacing the filename with your actual screenshot file name:
+        <img src="preview-game-generator.png" alt="Therapeutic Game Generator preview">
+        -->
+
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-title">Therapeutic Game Generator</div>
+          <span class="card-badge">Game</span>
+        </div>
+        <div class="card-desc">
+          Generates customized therapeutic games on demand. Choose game type, client population, and therapeutic goals to produce a complete, ready-to-use game.
+        </div>
+        <div class="card-usage">
+          <div class="card-usage-label">⚡ How to use</div>
+          <ul>
+            <li>Select a game template — board game, card game, movement game, etc.</li>
+            <li>Set your target population and therapeutic goals</li>
+            <li>Customize difficulty, group size, and session length</li>
+            <li>Generate — print or use digitally in session</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="status-pill status-complete">
+            <div class="status-dot"></div> Complete
+          </div>
+          <a class="open-btn" href="therapeutic-game-generator (1).html" target="_blank">Open ↗</a>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══ ADD MORE CARDS ABOVE THIS LINE ══ -->
+
+    <div class="add-card" id="add-card-placeholder">
+      <div class="add-card-icon">＋</div>
+      <h4>Your next build goes here</h4>
+      <p>Each time Claude creates something new, save the file here and add a card below.</p>
+    </div>
+
+  </div><!-- end .cards-grid -->
+
+
+  <!-- ── HOW TO ADD A NEW BUILD ── -->
+  <div class="add-instructions">
+    <h3>Adding a New Build</h3>
+    <p>Follow these steps each time Claude creates a new tool, game, workbook, or system for you.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Save the file</h4>
+        <p>Download your new build HTML and save it into your <strong>Rooted In Hope Builds</strong> folder alongside this hub file.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Take a screenshot</h4>
+        <p>Open the build in your browser. Use <code>Cmd+Shift+4</code> (Mac) or <code>Win+Shift+S</code> (Windows) to screenshot it. Save the image in this same folder — name it something like <code>preview-tool-name.png</code>.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Open this file to edit</h4>
+        <p>Right-click <code>Rooted_In_Hope_Builds_Hub.html</code> → Open With → TextEdit (Mac) or Notepad (Windows). Copy the card template below and paste it above the empty placeholder card.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Fill in &amp; link up</h4>
+        <p>Update the title, description, usage steps, and status. Set <code>href</code> to your build's filename. Swap the placeholder for the <code>&lt;img&gt;</code> line with your screenshot filename. Save and refresh.</p>
+      </div>
+    </div>
+
+    <div class="screenshot-tip">
+      <div class="tip-icon">📸</div>
+      <div>
+        <h5>How the image preview works</h5>
+        <p>Each card has two labeled options in the code: <strong>OPTION A</strong> is the branded placeholder shown until you add a real screenshot, and <strong>OPTION B</strong> is a single <code>&lt;img&gt;</code> tag pointing to your screenshot file. Once you have a screenshot saved in this folder, delete the OPTION A block, uncomment the OPTION B line, and update the filename — the card will then show your actual screenshot so you can instantly recognize the tool.</p>
+      </div>
+    </div>
+
+    <div class="template-block">
+      <div class="template-block-label">📋 Copy this card template</div>
+      <pre>&lt;!-- ══ CARD: [Your Build Name] ══ --&gt;
+&lt;div class="build-card game" data-category="game"&gt;
+  &lt;div class="card-preview"&gt;
+
+    &lt;!-- OPTION A: Placeholder (until you have a screenshot) --&gt;
+    &lt;div class="preview-placeholder"&gt;
+      &lt;div class="ph-icon"&gt;🎲&lt;/div&gt;
+      &lt;div class="ph-label"&gt;Your Build Name&lt;/div&gt;
+      &lt;div class="ph-add"&gt;+ Add screenshot&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- OPTION B: Real screenshot — delete OPTION A and uncomment this:
+    &lt;img src="preview-your-build.png" alt="Your Build Name"&gt;
+    --&gt;
+
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="card-top"&gt;
+      &lt;div class="card-title"&gt;Your Build Name&lt;/div&gt;
+      &lt;span class="card-badge"&gt;Game&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="card-desc"&gt;
+      One or two sentences describing what this build is and who it's for.
+    &lt;/div&gt;
+    &lt;div class="card-usage"&gt;
+      &lt;div class="card-usage-label"&gt;⚡ How to use&lt;/div&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Step or use case 1&lt;/li&gt;
+        &lt;li&gt;Step or use case 2&lt;/li&gt;
+        &lt;li&gt;Step or use case 3&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="card-footer"&gt;
+      &lt;div class="status-pill status-complete"&gt;
+        &lt;div class="status-dot"&gt;&lt;/div&gt; Complete
+      &lt;/div&gt;
+      &lt;a class="open-btn" href="your-filename.html" target="_blank"&gt;Open ↗&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Badge options: game | workbook | system | tool --&gt;
+&lt;!-- Button color options: (default terra) | sage-btn | gold-btn | purple-btn --&gt;
+&lt;!-- Status options: status-complete | status-progress | status-draft --&gt;</pre>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>Rooted In Hope Therapy &nbsp;·&nbsp; Builds Hub &nbsp;·&nbsp; Personal Use Only</footer>
+
+<script>
+  function updateCount() {
+    const cards = document.querySelectorAll('#cards-grid .build-card:not(.add-card)');
+    document.getElementById('build-count').textContent =
+      cards.length + (cards.length === 1 ? ' build' : ' builds');
+  }
+
+  function filterCards(btn, category) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#cards-grid .build-card').forEach(card => {
+      if (card.id === 'add-card-placeholder') { card.classList.remove('hidden'); return; }
+      card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+    });
+  }
+
+  updateCount();
+</script>
+
+</body>
+</html>

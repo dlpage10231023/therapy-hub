@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<!--
+============================================================
+DOCUMENT GENERATOR - MONETIZATION SETUP
+============================================================
+
+TO CUSTOMIZE THIS TOOL:
+
+1. PAYMENT LINK (line ~520):
+   Find: href="https://doreatha.carrd.co"
+   Replace with your Gumroad, PayPal, or Stripe link
+
+2. PRICE (line ~515):
+   Find: <div class="price">$7</div>
+   Change $7 to your price
+
+3. ACCESS CODES (line ~600):
+   Find: const validCodes = ['ROOTEDINHOPE', 'PEAKSEASON2026', 'DOCUMENT2026'];
+   Add or change codes that customers receive after purchase
+
+4. BRANDING:
+   - Header title (line ~470)
+   - Colors in :root CSS section (line ~10)
+
+============================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Generator - Rooted In Hope Therapy</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --navy: #1a365d;
+            --teal: #2d8b8b;
+            --teal-light: #dcf2f2;
+            --gray-light: #f8f9fa;
+            --gray-medium: #6c757d;
+            --gray-dark: #343a40;
+            --gold: #d9a441;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gray-light);
+            color: var(--gray-dark);
+        }
+        
+        .no-print { }
+        
+        @media print {
+            .no-print, .sidebar, .header, .synopsis, .delete-btn { 
+                display: none !important; 
+            }
+            
+            body { 
+                background: white; 
+                padding: 0;
+                margin: 0;
+            }
+            
+            .workspace {
+                display: block;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .preview-container { 
+                box-shadow: none !important; 
+                margin: 0 !important;
+                padding: 0.5in !important;
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            
+            .section-wrapper {
+                padding-right: 0 !important;
+            }
+        }
+        
+        @page {
+            margin: 0.5in;
+        }
+        
+        .header {
+            background: var(--navy);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 { font-size: 1.3rem; }
+        
+        .synopsis {
+            background: var(--teal-light);
+            border-left: 4px solid var(--teal);
+            padding: 15px 20px;
+            margin: 0;
+        }
+        
+        .synopsis strong { color: var(--navy); }
+        
+        .workspace {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar h3 {
+            color: var(--navy);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--teal);
+        }
+        
+        .form-group { margin-bottom: 12px; }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 0.85rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        
+        .btn-teal { background: var(--teal); color: white; }
+        .btn-teal:hover { background: #247070; }
+        .btn-navy { background: var(--navy); color: white; }
+        .btn-navy:hover { background: #152a4a; }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-gold:hover { background: #c4933a; }
+        .btn-red { background: #dc3545; color: white; }
+        
+        .section-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        
+        .section-btn {
+            padding: 8px 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+        
+        .section-btn:hover { border-color: var(--teal); background: var(--teal-light); }
+        .section-btn.active { border-color: var(--teal); background: var(--teal); color: white; }
+        
+        /* Preview/Print Styles */
+        .preview-container {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 8.5in;
+            min-height: 11in;
+            padding: 0.75in;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .doc-title {
+            font-size: 28pt;
+            color: var(--navy);
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .doc-subtitle {
+            font-size: 14pt;
+            color: var(--gray-medium);
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .doc-edition {
+            font-size: 10pt;
+            color: var(--teal);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        
+        .chapter-title {
+            font-size: 18pt;
+            color: var(--navy);
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            margin: 25px 0 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--teal);
+        }
+        
+        .section-title {
+            font-size: 14pt;
+            color: var(--navy);
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            margin: 20px 0 10px;
+        }
+        
+        .subsection-title {
+            font-size: 12pt;
+            color: var(--teal);
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+        
+        .paragraph {
+            font-size: 11pt;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .quickwin-box {
+            background: var(--teal-light);
+            border-left: 4px solid var(--gold);
+            padding: 12px 15px;
+            margin: 15px 0;
+        }
+        
+        .quickwin-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 10pt;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        
+        .maingoal-box {
+            background: var(--gray-light);
+            border-left: 4px solid var(--teal);
+            padding: 12px 15px;
+            margin: 15px 0;
+        }
+        
+        .maingoal-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 10pt;
+            color: var(--navy);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .checkpoint-box {
+            background: var(--teal-light);
+            border: 1px solid var(--teal);
+            padding: 12px 15px;
+            margin: 15px 0;
+        }
+        
+        .checkpoint-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        
+        .taskgroup-box {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            margin: 12px 0;
+        }
+        
+        .taskgroup-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+        
+        .bonus-box {
+            background: var(--gray-light);
+            padding: 12px 15px;
+            margin: 15px 0;
+        }
+        
+        .bonus-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 10pt;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+        }
+        
+        .callout-box {
+            background: var(--teal-light);
+            border: 1px solid var(--teal);
+            padding: 12px 15px;
+            margin: 15px 0;
+        }
+        
+        .callout-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        
+        .notes-box {
+            border: 1px solid var(--gray-medium);
+            padding: 12px 15px 40px;
+            margin: 15px 0;
+        }
+        
+        .notes-box .box-title {
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+            font-weight: bold;
+            font-size: 11pt;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        
+        .notes-lines {
+            border-bottom: 1px solid #ccc;
+            height: 25px;
+            margin-bottom: 0;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .checklist li {
+            padding: 5px 0 5px 28px;
+            position: relative;
+            font-size: 11pt;
+        }
+        
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 5px;
+            color: var(--gray-dark);
+        }
+        
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+        }
+        
+        .styled-table th {
+            background: var(--navy);
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-family: 'Segoe UI', Helvetica, sans-serif;
+        }
+        
+        .styled-table td {
+            padding: 8px 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .styled-table tr:nth-child(even) {
+            background: var(--gray-light);
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .section-wrapper {
+            position: relative;
+            padding-right: 30px;
+        }
+        
+        .section-wrapper .delete-btn {
+            opacity: 0.3;
+            transition: opacity 0.2s;
+        }
+        
+        .section-wrapper:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        /* Paywall Modal */
+        .paywall-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .paywall-modal {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .paywall-modal h2 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+        
+        .paywall-modal p {
+            color: var(--gray-medium);
+            margin-bottom: 20px;
+        }
+        
+        .paywall-modal .price {
+            font-size: 2rem;
+            color: var(--teal);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .paywall-modal .buy-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        
+        .paywall-modal .buy-btn:hover {
+            background: #c4933a;
+        }
+        
+        .paywall-modal .divider {
+            margin: 20px 0;
+            color: var(--gray-medium);
+            font-size: 0.9rem;
+        }
+        
+        .paywall-modal input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+            margin-right: 10px;
+        }
+        
+        .paywall-modal .unlock-btn {
+            padding: 10px 20px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .paywall-modal .close-btn {
+            display: block;
+            margin-top: 20px;
+            color: var(--gray-medium);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .unlock-status {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print">
+        <div class="header">
+            <h1>📄 Document Generator</h1>
+            <span>Rooted In Hope Therapy</span>
+        </div>
+        
+        <div class="synopsis">
+            <strong>How it works:</strong> Enter your document info → Select section type → Paste content → Click "Add" → Repeat → Click "Save as PDF" — done!
+        </div>
+    </div>
+    
+    <div class="workspace">
+        <div class="sidebar no-print">
+            <h3>Document Info</h3>
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="docTitle" placeholder="Document Title" oninput="updateHeader()">
+            </div>
+            <div class="form-group">
+                <label>Subtitle</label>
+                <input type="text" id="docSubtitle" placeholder="Optional subtitle" oninput="updateHeader()">
+            </div>
+            <div class="form-group">
+                <label>Edition</label>
+                <input type="text" id="docEdition" value="2026 Edition" oninput="updateHeader()">
+            </div>
+            
+            <h3 style="margin-top: 15px;">Add Section <span style="font-weight:normal;font-size:0.8rem;color:#999;">(hover for info)</span></h3>
+            <div class="section-btns">
+                <button class="section-btn active" data-type="chapter" onclick="selectType('chapter')" title="Large heading - starts a major section">Chapter</button>
+                <button class="section-btn" data-type="section" onclick="selectType('section')" title="Medium heading - subsection within a chapter">Section</button>
+                <button class="section-btn" data-type="paragraph" onclick="selectType('paragraph')" title="Regular text content">Paragraph</button>
+                <button class="section-btn" data-type="checklist" onclick="selectType('checklist')" title="Checkbox list - enter one item per line">Checklist</button>
+                <button class="section-btn" data-type="quickwin" onclick="selectType('quickwin')" title="Gold-accented tip box - key takeaways">Quick Win</button>
+                <button class="section-btn" data-type="maingoal" onclick="selectType('maingoal')" title="Teal-bordered goal box - section objectives">Main Goal</button>
+                <button class="section-btn" data-type="checkpoint" onclick="selectType('checkpoint')" title="Review box - reflection or progress check">Checkpoint</button>
+                <button class="section-btn" data-type="tasks" onclick="selectType('tasks')" title="Titled task box with checkboxes - one item per line">Task Group</button>
+                <button class="section-btn" data-type="bonus" onclick="selectType('bonus')" title="Gray box for optional extras - one item per line">Bonus Tasks</button>
+                <button class="section-btn" data-type="callout" onclick="selectType('callout')" title="Highlighted box to emphasize important info">Callout</button>
+                <button class="section-btn" data-type="notes" onclick="selectType('notes')" title="Empty lined area for writing/journaling">Notes Box</button>
+                <button class="section-btn" data-type="table" onclick="selectType('table')" title="Data table - use | between columns, first row = header">Table</button>
+            </div>
+            
+            <div class="form-group">
+                <label>Title <span style="font-weight:normal;color:#999;">(optional for some)</span></label>
+                <input type="text" id="sectionTitle" placeholder="Section title">
+            </div>
+            <div class="form-group">
+                <label>Content</label>
+                <textarea id="sectionContent" placeholder="Paste or type content...&#10;&#10;Checklists: one item per line&#10;Tables: use | between columns"></textarea>
+            </div>
+            
+            <button class="btn btn-teal" onclick="addSection()">+ Add Section</button>
+            
+            <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+            
+            <div id="unlockStatus" class="unlock-status">✓ PDF Export Unlocked</div>
+            <button class="btn btn-gold" onclick="savePDF()">💾 Save as PDF</button>
+            <button class="btn btn-red" onclick="clearDoc()">Clear Document</button>
+            
+            <button class="btn" style="background: #6c757d; color: white;" onclick="toggleHelp()">❓ Section Guide</button>
+            
+            <div id="helpBox" style="display:none; background: var(--teal-light); border-radius: 4px; padding: 10px; margin-top: 10px; font-size: 0.8rem;">
+                <strong style="color: var(--navy);">Section Types:</strong>
+                <ul style="margin: 8px 0 0 15px; line-height: 1.8;">
+                    <li><b>Chapter</b> — Large heading, major section</li>
+                    <li><b>Section</b> — Medium heading</li>
+                    <li><b>Paragraph</b> — Regular text</li>
+                    <li><b>Checklist</b> — ☐ Checkbox items (1 per line)</li>
+                    <li><b>Quick Win</b> — Gold tip box ⚡</li>
+                    <li><b>Main Goal</b> — Teal objective box</li>
+                    <li><b>Checkpoint</b> — Review/reflection box</li>
+                    <li><b>Task Group</b> — Titled checkbox list</li>
+                    <li><b>Bonus Tasks</b> — Gray optional items</li>
+                    <li><b>Callout</b> — Highlighted emphasis box</li>
+                    <li><b>Notes Box</b> — Lined writing area</li>
+                    <li><b>Table</b> — Use | between columns</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="preview-container" id="preview">
+            <div class="doc-title" id="previewTitle">Your Document Title</div>
+            <div class="doc-subtitle" id="previewSubtitle"></div>
+            <div class="doc-edition" id="previewEdition">2026 Edition</div>
+            
+            <div id="contentArea">
+                <p style="color: #999; text-align: center; padding: 40px;">Your content will appear here as you add sections...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Paywall Modal -->
+    <div class="paywall-overlay" id="paywall">
+        <div class="paywall-modal">
+            <h2>📄 Save Your Document</h2>
+            <p>You've created a beautiful document! Unlock PDF export to download it.</p>
+            
+            <div class="price">$7</div>
+            <p style="margin-bottom: 5px; font-size: 0.9rem;">One-time purchase • Unlimited exports</p>
+            
+            <!-- ============================================
+                 CUSTOMIZE YOUR PAYMENT LINK HERE:
+                 Replace the URL below with your:
+                 - Gumroad link
+                 - PayPal.me link  
+                 - Stripe payment link
+                 - Or any checkout page
+            ============================================ -->
+            <a href="https://doreatha.carrd.co" target="_blank" class="buy-btn">Buy Now</a>
+            
+            <div class="divider">— or enter your access code —</div>
+            
+            <div>
+                <input type="text" id="accessCode" placeholder="Enter code">
+                <button class="unlock-btn" onclick="checkCode()">Unlock</button>
+            </div>
+            
+            <span class="close-btn" onclick="closePaywall()">Continue editing</span>
+            
+            <p style="margin-top: 20px; font-size: 0.75rem; color: #999;">
+                Rooted In Hope Therapy
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        let currentType = 'chapter';
+        let sections = [];
+        
+        function selectType(type) {
+            currentType = type;
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.type === type);
+            });
+        }
+        
+        function updateHeader() {
+            document.getElementById('previewTitle').textContent = document.getElementById('docTitle').value || 'Your Document Title';
+            document.getElementById('previewSubtitle').textContent = document.getElementById('docSubtitle').value || '';
+            document.getElementById('previewEdition').textContent = document.getElementById('docEdition').value || '';
+        }
+        
+        function addSection() {
+            const title = document.getElementById('sectionTitle').value.trim();
+            const content = document.getElementById('sectionContent').value.trim();
+            
+            if (!title && !content) {
+                alert('Please enter a title or content');
+                return;
+            }
+            
+            sections.push({ type: currentType, title, content });
+            renderSections();
+            
+            document.getElementById('sectionTitle').value = '';
+            document.getElementById('sectionContent').value = '';
+        }
+        
+        function renderSections() {
+            const area = document.getElementById('contentArea');
+            if (sections.length === 0) {
+                area.innerHTML = '<p style="color: #999; text-align: center; padding: 40px;">Your content will appear here as you add sections...</p>';
+                return;
+            }
+            
+            area.innerHTML = sections.map((s, i) => `
+                <div class="section-wrapper" style="position: relative;">
+                    <button class="delete-btn no-print" onclick="deleteSection(${i})" title="Delete this section" style="position: absolute; top: 0; right: 0; background: #dc3545; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 14px; line-height: 1;">×</button>
+                    ${renderSection(s)}
+                </div>
+            `).join('');
+        }
+        
+        function deleteSection(index) {
+            if (confirm('Delete this section?')) {
+                sections.splice(index, 1);
+                renderSections();
+            }
+        }
+        
+        function renderSection(s) {
+            const lines = s.content.split('\n').filter(l => l.trim());
+            
+            switch(s.type) {
+                case 'chapter':
+                    return `<div class="chapter-title">${s.title}</div>${s.content ? `<p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p>` : ''}`;
+                
+                case 'section':
+                    return `<div class="section-title">${s.title}</div>${s.content ? `<p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p>` : ''}`;
+                
+                case 'paragraph':
+                    return `${s.title ? `<div class="subsection-title">${s.title}</div>` : ''}<p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p>`;
+                
+                case 'checklist':
+                    const checkItems = lines.map(l => `<li>${l}</li>`).join('');
+                    return `${s.title ? `<div class="subsection-title">${s.title}</div>` : ''}<ul class="checklist">${checkItems}</ul>`;
+                
+                case 'quickwin':
+                    return `<div class="quickwin-box"><div class="box-title">⚡ QUICK WIN</div><p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p></div>`;
+                
+                case 'maingoal':
+                    return `<div class="maingoal-box"><div class="box-title">MAIN GOAL</div><p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p></div>`;
+                
+                case 'checkpoint':
+                    return `<div class="checkpoint-box"><div class="box-title">✓ ${s.title || 'Checkpoint'}</div><p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p></div>`;
+                
+                case 'tasks':
+                    const taskItems = lines.map(l => `<li>${l}</li>`).join('');
+                    return `<div class="taskgroup-box"><div class="box-title">${s.title || 'Tasks'}</div><ul class="checklist">${taskItems}</ul></div>`;
+                
+                case 'bonus':
+                    const bonusItems = lines.map(l => `<li>${l}</li>`).join('');
+                    return `<div class="bonus-box"><div class="box-title">Bonus Tasks (If You Have Time)</div><ul class="checklist">${bonusItems}</ul></div>`;
+                
+                case 'callout':
+                    return `<div class="callout-box"><div class="box-title">${s.title || 'Note'}</div><p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p></div>`;
+                
+                case 'notes':
+                    return `<div class="notes-box"><div class="box-title">📝 ${s.title || 'Notes'}</div>${s.content ? `<p class="paragraph">${s.content.replace(/\n/g, '<br>')}</p>` : ''}<div class="notes-lines"></div><div class="notes-lines"></div><div class="notes-lines"></div><div class="notes-lines"></div></div>`;
+                
+                case 'table':
+                    const rows = lines.map(l => l.split('|').map(c => c.trim()));
+                    const headerRow = rows[0] ? `<tr>${rows[0].map(c => `<th>${c}</th>`).join('')}</tr>` : '';
+                    const bodyRows = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+                    return `${s.title ? `<div class="subsection-title">${s.title}</div>` : ''}<table class="styled-table"><thead>${headerRow}</thead><tbody>${bodyRows}</tbody></table>`;
+                
+                default:
+                    return `<p class="paragraph">${s.content}</p>`;
+            }
+        }
+        
+        function clearDoc() {
+            if (confirm('Clear entire document?')) {
+                sections = [];
+                renderSections();
+            }
+        }
+        
+        function toggleHelp() {
+            const box = document.getElementById('helpBox');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        let isUnlocked = false;
+        
+        function savePDF() {
+            if (!isUnlocked) {
+                document.getElementById('paywall').style.display = 'flex';
+                return;
+            }
+            
+            const element = document.getElementById('preview');
+            const title = document.getElementById('docTitle').value || 'document';
+            const filename = title.toLowerCase().replace(/\s+/g, '-') + '.pdf';
+            
+            // Hide delete buttons temporarily
+            const deleteBtns = document.querySelectorAll('.delete-btn');
+            deleteBtns.forEach(btn => btn.style.display = 'none');
+            
+            const opt = {
+                margin: 0.5,
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore delete buttons
+                deleteBtns.forEach(btn => btn.style.display = '');
+            });
+        }
+        
+        function closePaywall() {
+            document.getElementById('paywall').style.display = 'none';
+        }
+        
+        function checkCode() {
+            const code = document.getElementById('accessCode').value.trim().toUpperCase();
+            
+            /* ============================================
+               CUSTOMIZE YOUR ACCESS CODES HERE:
+               Add or change codes that unlock the PDF export.
+               Give these codes to customers after payment.
+            ============================================ */
+            const validCodes = ['ROOTEDINHOPE', 'PEAKSEASON2026', 'DOCUMENT2026'];
+            
+            if (validCodes.includes(code)) {
+                isUnlocked = true;
+                document.getElementById('paywall').style.display = 'none';
+                document.getElementById('unlockStatus').style.display = 'block';
+                savePDF();
+            } else {
+                alert('Invalid code. Please purchase to get your access code.');
+            }
+        }
+    </script>
+</body>
+</html>

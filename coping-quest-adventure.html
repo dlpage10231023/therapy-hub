@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coping Quest Adventure</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap');
+
+        :root {
+            --primary-bg: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%); /* Greenish gradient */
+            --secondary-bg: #f0f8ff; /* AliceBlue */
+            --accent-color: #6a5acd; /* SlateBlue */
+            --text-color: #333;
+            --button-bg: #87ceeb; /* SkyBlue */
+            --button-hover-bg: #4682b4; /* SteelBlue */
+            --positive-feedback: #28a745; /* Green */
+            --negative-feedback: #dc3545; /* Red */
+            --info-color: #17a2b8; /* Cyan */
+            --font-family: 'Comfortaa', cursive;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--primary-bg);
+            color: var(--text-color);
+            overflow: hidden;
+            font-size: 16px;
+        }
+
+        .container {
+            background: var(--secondary-bg);
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 90%;
+            width: 700px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+            gap: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 2px solid var(--accent-color);
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.2em;
+            margin: 0;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .score-display {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--info-color);
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 8px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .scenario-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scenario-text {
+            font-size: 1.5em;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option-button {
+            background-color: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            font-family: var(--font-family);
+            outline: none;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .option-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.5s ease-out;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        .option-button:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+        }
+
+        .option-button:hover {
+            background-color: var(--button-hover-bg);
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-box {
+            min-height: 80px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .start-screen, .end-screen {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--secondary-bg);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 20px;
+            animation: fadeIn 1s ease-out;
+            text-align: center;
+        }
+
+        .start-screen p, .end-screen p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            max-width: 80%;
+            margin-bottom: 30px;
+        }
+
+        .start-screen h2, .end-screen h2 {
+            color: var(--accent-color);
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        .start-button, .restart-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            font-family: var(--font-family);
+            outline: none;
+        }
+
+        .start-button:hover, .restart-button:hover {
+            background-color: #5d4aa9;
+            transform: translateY(-5px);
+        }
+        
+        .start-button:active, .restart-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .feedback-positive {
+            color: var(--positive-feedback);
+        }
+
+        .feedback-negative {
+            color: var(--negative-feedback);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+            .container {
+                padding: 20px;
+                min-height: 90vh;
+            }
+            h1 {
+                font-size: 1.8em;
+                text-align: center;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .score-display {
+                font-size: 1.2em;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .header {
+                flex-direction: column;
+            }
+            .scenario-text {
+                font-size: 1.2em;
+            }
+            .option-button {
+                padding: 15px;
+                font-size: 1em;
+            }
+            .start-screen h2, .end-screen h2 {
+                font-size: 2em;
+            }
+            .start-screen p, .end-screen p {
+                font-size: 1.1em;
+            }
+            .start-button, .restart-button {
+                padding: 15px 30px;
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 15px;
+                padding: 15px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .score-display {
+                font-size: 1em;
+                padding: 6px 10px;
+            }
+            .scenario-text {
+                font-size: 1em;
+            }
+            .option-button {
+                padding: 12px;
+                font-size: 0.9em;
+            }
+            .feedback-box {
+                font-size: 0.95em;
+                min-height: 60px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+             .start-screen h2, .end-screen h2 {
+                font-size: 1.8em;
+            }
+            .start-screen p, .end-screen p {
+                font-size: 1em;
+            }
+            .start-button, .restart-button {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="gameContainer">
+        <div class="start-screen" id="startScreen">
+            <h2>✨ Coping Quest Adventure ✨</h2>
+            <p>Welcome, little explorer! Life can sometimes feel like a big adventure with tricky moments. In Coping Quest, you'll learn how to handle those moments with courage and kindness to yourself.</p>
+            <p>Choose the best ways to cope with challenging feelings and you'll earn happy stars! Every choice helps you grow stronger. Ready to find your inner superpower?</p>
+            <button class="start-button" onclick="startGame()">
+                Start My Quest!
+            </button>
+        </div>
+
+        <div class="header" id="gameHeader" style="display: none;">
+            <h1>Coping Quest</h1>
+            <div class="score-display">Stars: <span id="score">0</span></div>
+        </div>
+
+        <div class="main-game-area" id="gameArea" style="display: none;">
+            <div class="scenario-box">
+                <p class="scenario-text" id="scenarioText"></p>
+            </div>
+
+            <div class="options-grid" id="optionsGrid">
+                <!-- Options will be dynamically loaded here -->
+            </div>
+
+            <div class="feedback-box" id="feedbackBox" style="visibility: hidden;">
+                <!-- Feedback will be displayed here -->
+            </div>
+        </div>
+
+        <div class="end-screen" id="endScreen" style="display: none;">
+            <h2>🎉 Quest Complete! 🎉</h2>
+            <p>You did an amazing job, brave adventurer! You earned <span id="finalScore">0</span> stars! Remember, it's okay to have big feelings, and you have so many wonderful ways to help yourself.</p>
+            <p>Every time you choose a healthy coping strategy, you grow stronger and kinder to yourself. Keep practicing these skills, and you'll shine brighter every day!</p>
+            <button class="restart-button" onclick="restartGame()">
+                Play Again!
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const scenarios = [
+            {
+                id: 1,
+                text: "Oh no! You spilled juice all over your drawing right before showing it to your teacher. You feel a big wave of frustration and sadness.",
+                options: [
+                    {
+                        text: "Scream and throw the drawing on the floor.",
+                        isCorrect: false,
+                        feedback: "Oops! Throwing things can make you feel even more upset and doesn't solve the problem. Let's try another way to calm down. 😞"
+                    },
+                    {
+                        text: "Take three deep breaths, tell an adult what happened, and ask for help.",
+                        isCorrect: true,
+                        feedback: "Great choice! Taking deep breaths helps you calm down, and asking for help is super brave and smart. You can do this! ⭐"
+                    },
+                    {
+                        text: "Hide the drawing and pretend it never happened.",
+                        isCorrect: false,
+                        feedback: "It's understandable to want to hide, but talking about what's bothering you feels much better in the long run. 👇"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                text: "Your best friend told you they're playing with someone else today, and you feel left out and a bit lonely.",
+                options: [
+                    {
+                        text: "Get angry and tell your friend you don't want to be their friend anymore.",
+                        isCorrect: false,
+                        feedback: "Feeling angry is okay, but saying mean things can hurt feelings. There are better ways to share how you feel. 😢"
+                    },
+                    {
+                        text: "Find another fun activity to do by yourself or with someone else, like reading a book or building with blocks.",
+                        isCorrect: true,
+                        feedback: "Wonderful idea! Finding something else fun to do helps you feel better and doesn't rely on just one person. You're so resourceful! ⭐"
+                    },
+                    {
+                        text: "Sit by yourself and quietly cry all afternoon.",
+                        isCorrect: false,
+                        feedback: "It's okay to feel sad, but sometimes staying by yourself with big feelings can make them feel even bigger. Sharing or finding a distraction can help. 😔"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                text: "It's bedtime, and you hear a strange noise outside your window. You feel scared.",
+                options: [
+                    {
+                        text: "Pull the covers over your head and try to ignore it, hoping it goes away.",
+                        isCorrect: false,
+                        feedback: "Hiding might feel safe for a moment, but talking about your fears with a grown-up can make them much smaller. 😭"
+                    },
+                    {
+                        text: "Go to your parent or guardian and calmly tell them about the noise and how you're feeling.",
+                        isCorrect: true,
+                        feedback: "Super smart! Sharing your worries with a trusted adult helps you feel safe and understood. They can help you figure things out. ⭐"
+                    },
+                    {
+                        text: "Turn on all the lights and stay awake all night to listen.",
+                        isCorrect: false,
+                        feedback: "Staying up all night will make you very tired tomorrow. A grown-up can help you check it out so you can rest peacefully. 💤"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                text: "You're playing a game, and you keep losing. You feel frustrated and want to quit.",
+                options: [
+                    {
+                        text: "Throw the game controller and say 'I hate this game!'",
+                        isCorrect: false,
+                        feedback: "Getting angry at the game doesn't help you win or feel better. Let's find a way to handle frustration respectfully. 😡"
+                    },
+                    {
+                        text: "Take a short break, grab a drink of water, and then try again or choose a different game.",
+                        isCorrect: true,
+                        feedback: "Excellent idea! Taking a break helps clear your mind, and trying again with a fresh perspective or switching games are both great options. You're showing resilience! ⭐"
+                    },
+                    {
+                        text: "Yell at the other players and blame them for your loss.",
+                        isCorrect: false,
+                        feedback: "Blaming others can make everyone feel bad. It's okay to feel disappointed, but we need to be kind to our friends. 😫"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                text: "You have a big test tomorrow at school, and you're feeling really worried you won't do well.",
+                options: [
+                    {
+                        text: "Stay up very late trying to cram everything and thinking about how scary the test is.",
+                        isCorrect: false,
+                        feedback: "Staying up late can make you more tired and anxious, not less. Rest is important for your brain! 😨"
+                    },
+                    {
+                        text: "Talk to an adult about your worries, study a little bit, and then do something relaxing before bed like reading or listening to calm music.",
+                        isCorrect: true,
+                        feedback: "Super choice! Sharing your worries helps, and a balance of studying and relaxing is the best way to prepare and feel confident. You're so thoughtful! ⭐"
+                    },
+                    {
+                        text: "Tell yourself you're just not smart enough and decide not to try at all.",
+                        isCorrect: false,
+                        feedback: "Oh no, that's not true! Everyone is smart in their own way, and trying your best is what truly matters. Believe in yourself! 🤔"
+                    }
+                ]
+            }
+        ];
+
+        let currentScenarioIndex = 0;
+        let score = 0;
+        let gameStarted = false;
+
+        const startScreen = document.getElementById('startScreen');
+        const gameHeader = document.getElementById('gameHeader');
+        const gameArea = document.getElementById('gameArea');
+        const endScreen = document.getElementById('endScreen');
+        const scenarioText = document.getElementById('scenarioText');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const scoreDisplay = document.getElementById('score');
+        const finalScoreDisplay = document.getElementById('finalScore');
+
+        function startGame() {
+            gameStarted = true;
+            startScreen.style.display = 'none';
+            gameHeader.style.display = 'flex';
+            gameArea.style.display = 'block';
+            currentScenarioIndex = 0;
+            score = 0;
+            scoreDisplay.textContent = score;
+            loadScenario();
+        }
+
+        function loadScenario() {
+            if (currentScenarioIndex < scenarios.length) {
+                const scenario = scenarios[currentScenarioIndex];
+                scenarioText.textContent = scenario.text;
+                optionsGrid.innerHTML = '';
+                feedbackBox.style.visibility = 'hidden';
+                feedbackBox.textContent = '';
+
+                scenario.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.classList.add('option-button');
+                    button.textContent = option.text;
+                    button.onclick = () => chooseOption(option, button);
+                    optionsGrid.appendChild(button);
+                });
+            } else {
+                endGame();
+            }
+        }
+
+        function chooseOption(chosenOption, button) {
+            // Disable all buttons to prevent multiple clicks
+            Array.from(optionsGrid.children).forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = 0.7;
+                btn.style.cursor = 'default';
+            });
+
+            if (chosenOption.isCorrect) {
+                score++;
+                scoreDisplay.textContent = score;
+                feedbackBox.textContent = chosenOption.feedback;
+                feedbackBox.className = 'feedback-box feedback-positive';
+                button.style.backgroundColor = var_positive_feedback; // Temporarily highlight correct
+            } else {
+                feedbackBox.textContent = chosenOption.feedback;
+                feedbackBox.className = 'feedback-box feedback-negative';
+                button.style.backgroundColor = var_negative_feedback; // Temporarily highlight incorrect
+            }
+            feedbackBox.style.visibility = 'visible';
+
+            // Add a small delay before loading the next scenario
+            setTimeout(() => {
+                currentScenarioIndex++;
+                loadScenario();
+            }, 2500); // 2.5 seconds delay
+        }
+
+        function endGame() {
+            gameArea.style.display = 'none';
+            gameHeader.style.display = 'none';
+            endScreen.style.display = 'flex';
+            finalScoreDisplay.textContent = score;
+        }
+
+        function restartGame() {
+            endScreen.style.display = 'none';
+            startGame();
+        }
+
+        // Get CSS variables for dynamic button coloring feedback
+        const style = getComputedStyle(document.body);
+        const var_positive_feedback = style.getPropertyValue('--positive-feedback').trim();
+        const var_negative_feedback = style.getPropertyValue('--negative-feedback').trim();
+
+    </script>
+</body>
+</html>

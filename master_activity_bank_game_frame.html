@@ -1,0 +1,542 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .game-frame {
+    background: #0a0618;
+    font-family: 'Rajdhani', sans-serif;
+    color: #e0d4ff;
+    min-height: 600px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #3d2080;
+  }
+
+  .starfield {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  }
+
+  .star { position: absolute; border-radius: 50%; animation: twinkle 3s infinite alternate; }
+
+  @keyframes twinkle { from { opacity: 0.2; transform: scale(1); } to { opacity: 1; transform: scale(1.4); } }
+  @keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(120,60,255,0.5); } 50% { box-shadow: 0 0 0 10px rgba(120,60,255,0); } }
+  @keyframes scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100vh); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes bar-fill { from { width: 0; } to { width: var(--target-w); } }
+  @keyframes glitch { 0%,100% { clip-path: none; transform: none; } 94% { clip-path: none; transform: none; } 95% { clip-path: inset(20% 0 50% 0); transform: translateX(-4px); } 97% { clip-path: inset(60% 0 10% 0); transform: translateX(4px); } }
+
+  .hud-top {
+    position: relative; z-index: 10;
+    background: linear-gradient(180deg, #110830 0%, rgba(17,8,48,0.8) 100%);
+    border-bottom: 1px solid #3d2080;
+    padding: 10px 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .game-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; font-weight: 900;
+    color: #b87eff;
+    letter-spacing: 1px;
+    animation: glitch 8s infinite;
+    flex: 1;
+  }
+
+  .game-title span { color: #00f5c8; }
+
+  .hud-stat {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #8a7ab0;
+    background: rgba(60,32,128,0.3);
+    border: 0.5px solid #3d2080;
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .hud-stat .val {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; color: #00f5c8;
+    font-weight: 700;
+  }
+
+  .xp-bar-wrap { flex: 1; max-width: 120px; }
+  .xp-label { font-size: 10px; color: #6a5a90; margin-bottom: 3px; letter-spacing: 1px; }
+  .xp-bar { height: 6px; background: #1e1040; border-radius: 3px; overflow: hidden; border: 0.5px solid #3d2080; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #7c3aed, #00f5c8); border-radius: 3px; --target-w: 68%; animation: bar-fill 1.5s ease-out forwards; }
+
+  .main-area {
+    position: relative; z-index: 5;
+    display: grid; grid-template-columns: 180px 1fr 180px;
+    gap: 0; min-height: 460px;
+  }
+
+  .sidebar {
+    background: rgba(11,6,32,0.7);
+    border-right: 1px solid #2a1560;
+    padding: 12px 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+
+  .sidebar-right { border-right: none; border-left: 1px solid #2a1560; }
+
+  .sidebar-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px; letter-spacing: 2px;
+    color: #6a5a90; margin-bottom: 4px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid #2a1560;
+  }
+
+  .domain-btn {
+    background: rgba(60,32,128,0.2);
+    border: 0.5px solid #3d2080;
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 8px;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .domain-btn::before {
+    content: ''; position: absolute;
+    inset: 0; opacity: 0;
+    transition: opacity 0.2s;
+    background: linear-gradient(135deg, rgba(120,60,255,0.15), rgba(0,245,200,0.05));
+  }
+
+  .domain-btn:hover { border-color: #7c3aed; transform: translateX(3px); }
+  .domain-btn:hover::before { opacity: 1; }
+  .domain-btn.active { border-color: #00f5c8; background: rgba(0,245,200,0.08); }
+  .domain-btn.active::before { opacity: 1; background: linear-gradient(135deg, rgba(0,245,200,0.1), rgba(120,60,255,0.05)); }
+
+  .domain-icon {
+    font-size: 16px; width: 28px; height: 28px;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    background: rgba(60,32,128,0.5);
+    border: 0.5px solid #3d2080;
+    flex-shrink: 0;
+  }
+
+  .domain-info { flex: 1; min-width: 0; }
+  .domain-name { font-size: 11px; font-weight: 600; color: #c4b0e8; display: block; }
+  .domain-count { font-size: 9px; color: #6a5a90; }
+
+  .domain-lock { font-size: 10px; color: #4a3870; }
+  .domain-btn.unlocked .domain-lock { color: #00f5c8; }
+
+  .map-center {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start;
+    padding: 16px;
+    position: relative;
+  }
+
+  .zone-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; font-weight: 700;
+    color: #b87eff; letter-spacing: 2px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .hub-ring {
+    position: relative; width: 200px; height: 200px;
+    animation: float 4s ease-in-out infinite;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .hub-ring svg { width: 100%; height: 100%; }
+
+  .info-panel {
+    background: rgba(11,6,32,0.9);
+    border: 1px solid #3d2080;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 320px;
+    transition: all 0.3s;
+  }
+
+  .info-panel-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; color: #00f5c8;
+    letter-spacing: 1px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .info-panel-title .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #00f5c8;
+    animation: pulse-ring 2s infinite;
+  }
+
+  .info-body { font-size: 12px; color: #9880c0; line-height: 1.6; }
+  .info-highlight { color: #e0d4ff; font-weight: 600; }
+
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .tool-tag {
+    font-size: 10px; padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(124,58,237,0.2);
+    border: 0.5px solid #7c3aed;
+    color: #b87eff;
+  }
+
+  .tier-card {
+    background: rgba(20,10,50,0.8);
+    border: 0.5px solid #3d2080;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tier-card:hover { border-color: #7c3aed; }
+  .tier-card.featured { border-color: #00f5c8; }
+  .tier-card.featured::before {
+    content: 'BEST';
+    position: absolute; top: 0; right: 0;
+    background: #00f5c8; color: #0a0618;
+    font-family: 'Orbitron', monospace;
+    font-size: 8px; font-weight: 700;
+    padding: 2px 6px;
+    border-bottom-left-radius: 6px;
+  }
+
+  .tier-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px; color: #b87eff;
+    letter-spacing: 1px; margin-bottom: 4px;
+  }
+
+  .tier-price {
+    font-size: 18px; font-weight: 600; color: #e0d4ff;
+    line-height: 1.1;
+  }
+
+  .tier-price span { font-size: 11px; color: #6a5a90; }
+  .tier-desc { font-size: 10px; color: #6a5a90; margin-top: 4px; }
+
+  .progress-section { margin-top: auto; padding-top: 10px; border-top: 0.5px solid #2a1560; }
+  .progress-label { font-size: 10px; color: #6a5a90; margin-bottom: 4px; letter-spacing: 1px; }
+  .progress-bar { height: 4px; background: #1e1040; border-radius: 2px; margin-bottom: 6px; }
+  .progress-fill { height: 100%; border-radius: 2px; }
+
+  .badge-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .badge {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    border: 0.5px solid;
+  }
+  .badge.earned { background: rgba(0,245,200,0.1); border-color: #00f5c8; }
+  .badge.locked { background: rgba(60,32,128,0.2); border-color: #2a1560; opacity: 0.4; }
+
+  .scanline {
+    position: absolute; inset: 0; pointer-events: none; z-index: 100;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+  }
+
+  .corner-deco {
+    position: absolute; width: 20px; height: 20px;
+    border-color: #7c3aed; border-style: solid; opacity: 0.6;
+  }
+  .corner-tl { top: 6px; left: 6px; border-width: 1.5px 0 0 1.5px; }
+  .corner-tr { top: 6px; right: 6px; border-width: 1.5px 1.5px 0 0; }
+  .corner-bl { bottom: 6px; left: 6px; border-width: 0 0 1.5px 1.5px; }
+  .corner-br { bottom: 6px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+
+  .hud-bottom {
+    position: relative; z-index: 10;
+    background: linear-gradient(0deg, #110830 0%, rgba(17,8,48,0.8) 100%);
+    border-top: 1px solid #3d2080;
+    padding: 8px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; color: #6a5a90;
+  }
+
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #00f5c8; animation: pulse-ring 1.5s infinite; display: inline-block; margin-right: 4px; }
+
+  .btn-action {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    border: none; border-radius: 6px;
+    color: #e0d4ff; font-family: 'Rajdhani', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 5px 12px; cursor: pointer;
+    transition: all 0.2s; margin-left: auto;
+  }
+  .btn-action:hover { background: linear-gradient(135deg, #8b4cf7, #6d28d9); transform: scale(1.03); }
+</style>
+
+<div class="game-frame" id="gf">
+  <div class="scanline"></div>
+  <div class="corner-deco corner-tl"></div>
+  <div class="corner-deco corner-tr"></div>
+  <div class="corner-deco corner-bl"></div>
+  <div class="corner-deco corner-br"></div>
+  <canvas class="starfield" id="stars"></canvas>
+
+  <div class="hud-top">
+    <div class="game-title">MASTER ACTIVITY <span>BANK</span></div>
+    <div class="hud-stat">LVL <span class="val">3</span></div>
+    <div class="hud-stat">XP <span class="val">2,840</span></div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label">PROGRESS</div>
+      <div class="xp-bar"><div class="xp-fill"></div></div>
+    </div>
+    <div class="hud-stat">TOOLS <span class="val">60+</span></div>
+  </div>
+
+  <div class="main-area">
+    <div class="sidebar">
+      <div class="sidebar-title">CLINICAL DOMAINS</div>
+      <button class="domain-btn unlocked active" onclick="selectDomain(0)">
+        <div class="domain-icon">🧠</div>
+        <div class="domain-info">
+          <span class="domain-name">Sensory</span>
+          <span class="domain-count">8 tools</span>
+        </div>
+        <span class="domain-lock">✦</span>
+      </button>
+      <button class="domain-btn unlocked" onclick="selectDomain(1)">
+        <div class="domain-icon">🎨</div>
+        <div class="domain-info">
+          <span class="domain-name">Creative</span>
+          <span class="domain-count">11 tools</span>
+        </div>
+        <span class="domain-lock">✦</span>
+      </button>
+      <button class="domain-btn unlocked" onclick="selectDomain(2)">
+        <div class="domain-icon">🏃</div>
+        <div class="domain-info">
+          <span class="domain-name">Movement</span>
+          <span class="domain-count">7 tools</span>
+        </div>
+        <span class="domain-lock">✦</span>
+      </button>
+      <button class="domain-btn unlocked" onclick="selectDomain(3)">
+        <div class="domain-icon">🛠</div>
+        <div class="domain-info">
+          <span class="domain-name">Skill-Building</span>
+          <span class="domain-count">9 tools</span>
+        </div>
+        <span class="domain-lock">✦</span>
+      </button>
+      <button class="domain-btn" onclick="selectDomain(4)">
+        <div class="domain-icon" style="opacity:0.4">👥</div>
+        <div class="domain-info">
+          <span class="domain-name" style="color:#4a3870">Social</span>
+          <span class="domain-count">6 tools</span>
+        </div>
+        <span class="domain-lock">🔒</span>
+      </button>
+      <button class="domain-btn" onclick="selectDomain(5)">
+        <div class="domain-icon" style="opacity:0.4">📚</div>
+        <div class="domain-info">
+          <span class="domain-name" style="color:#4a3870">Learning</span>
+          <span class="domain-count">7 tools</span>
+        </div>
+        <span class="domain-lock">🔒</span>
+      </button>
+      <button class="domain-btn" onclick="selectDomain(6)">
+        <div class="domain-icon" style="opacity:0.4">⚡</div>
+        <div class="domain-info">
+          <span class="domain-name" style="color:#4a3870">Motivation</span>
+          <span class="domain-count">6 tools</span>
+        </div>
+        <span class="domain-lock">🔒</span>
+      </button>
+      <button class="domain-btn" onclick="selectDomain(7)">
+        <div class="domain-icon" style="opacity:0.4">🔮</div>
+        <div class="domain-info">
+          <span class="domain-name" style="color:#4a3870">Self-Reflection</span>
+          <span class="domain-count">6 tools</span>
+        </div>
+        <span class="domain-lock">🔒</span>
+      </button>
+    </div>
+
+    <div class="map-center">
+      <div class="zone-title">◈ ACTIVE ZONE ◈</div>
+
+      <div class="hub-ring" onclick="pulseHub()">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#2a1560" stroke-width="1"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#3d2080" stroke-width="0.5" stroke-dasharray="4 4"/>
+          <circle cx="100" cy="100" r="52" fill="rgba(60,32,128,0.3)" stroke="#7c3aed" stroke-width="1"/>
+          <circle cx="100" cy="100" r="30" fill="rgba(0,245,200,0.08)" stroke="#00f5c8" stroke-width="1" filter="url(#glow)"/>
+          <text x="100" y="96" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#00f5c8" font-weight="700">HEALING</text>
+          <text x="100" y="110" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#00f5c8" font-weight="700">HUB</text>
+          <circle cx="100" cy="14" r="6" fill="#7c3aed" filter="url(#glow)"/>
+          <circle cx="168" cy="54" r="5" fill="#b87eff"/>
+          <circle cx="168" cy="146" r="6" fill="#7c3aed" filter="url(#glow)"/>
+          <circle cx="100" cy="186" r="5" fill="#b87eff"/>
+          <circle cx="32" cy="146" r="6" fill="#7c3aed" filter="url(#glow)"/>
+          <circle cx="32" cy="54" r="5" fill="#b87eff"/>
+          <text x="100" y="9" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#b87eff">SENSORY</text>
+          <text x="178" y="57" text-anchor="start" font-family="Rajdhani,sans-serif" font-size="8" fill="#b87eff">CREATIVE</text>
+          <text x="175" y="152" text-anchor="start" font-family="Rajdhani,sans-serif" font-size="8" fill="#6a5a90">SKILL</text>
+          <text x="100" y="198" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="8" fill="#6a5a90">SOCIAL</text>
+          <text x="8" y="152" text-anchor="start" font-family="Rajdhani,sans-serif" font-size="8" fill="#6a5a90">MOVE</text>
+          <text x="8" y="57" text-anchor="start" font-family="Rajdhani,sans-serif" font-size="8" fill="#b87eff">LEARNING</text>
+          <line x1="100" y1="20" x2="100" y2="48" stroke="#7c3aed" stroke-width="0.5"/>
+          <line x1="162" y1="58" x2="142" y2="72" stroke="#b87eff" stroke-width="0.5"/>
+          <line x1="162" y1="142" x2="142" y2="128" stroke="#3d2080" stroke-width="0.5"/>
+          <line x1="100" y1="180" x2="100" y2="152" stroke="#3d2080" stroke-width="0.5"/>
+          <line x1="38" y1="142" x2="58" y2="128" stroke="#3d2080" stroke-width="0.5"/>
+          <line x1="38" y1="58" x2="58" y2="72" stroke="#b87eff" stroke-width="0.5"/>
+          <circle id="orb" cx="100" cy="100" r="4" fill="#00f5c8" filter="url(#glow)">
+            <animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+
+      <div class="info-panel" id="infoPanel">
+        <div class="info-panel-title"><span class="dot"></span><span id="panelTitle">SENSORY ZONE ACTIVE</span></div>
+        <div class="info-body" id="panelBody">
+          Grounding exercises, tactile awareness, and sensory regulation tools. Launch <span class="info-highlight">animated breathing</span> sessions and body-scan walkthroughs directly in the browser.
+        </div>
+        <div class="tool-tags" id="panelTags">
+          <span class="tool-tag">Breathing Anim</span>
+          <span class="tool-tag">Body Scan</span>
+          <span class="tool-tag">Grounding 5-4-3-2-1</span>
+          <span class="tool-tag">+5 more</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar sidebar-right">
+      <div class="sidebar-title">LICENSE TIERS</div>
+      <div class="tier-card" onclick="selectTier(this,'individual')">
+        <div class="tier-name">SOLO</div>
+        <div class="tier-price">$29 <span>one-time</span></div>
+        <div class="tier-desc">Solo practitioners & educators</div>
+      </div>
+      <div class="tier-card featured" onclick="selectTier(this,'classroom')">
+        <div class="tier-name">CLASSROOM</div>
+        <div class="tier-price">$49 <span>one-time</span></div>
+        <div class="tier-desc">Up to 5 users in one practice</div>
+      </div>
+      <div class="tier-card" onclick="selectTier(this,'site')">
+        <div class="tier-name">SITE</div>
+        <div class="tier-price">$199 <span>/year</span></div>
+        <div class="tier-desc">Schools & large organizations</div>
+      </div>
+
+      <div style="height: 1px; background: #2a1560; margin: 4px 0;"></div>
+      <div class="sidebar-title" style="margin-top:2px">ACHIEVEMENTS</div>
+
+      <div class="progress-section" style="border:none; padding:0; margin:0;">
+        <div class="progress-label">SENSORY</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:80%; background:linear-gradient(90deg,#7c3aed,#00f5c8);"></div></div>
+        <div class="progress-label">CREATIVE</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:60%; background:linear-gradient(90deg,#b87eff,#7c3aed);"></div></div>
+        <div class="progress-label">MOVEMENT</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:45%; background:linear-gradient(90deg,#00f5c8,#0891b2);"></div></div>
+        <div class="progress-label">SKILL-BUILD</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:30%; background:linear-gradient(90deg,#7c3aed,#b87eff);"></div></div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <div class="sidebar-title">BADGES</div>
+        <div class="badge-row">
+          <div class="badge earned" title="Sensory Master">🧠</div>
+          <div class="badge earned" title="Creative Healer">🎨</div>
+          <div class="badge earned" title="First Session">⭐</div>
+          <div class="badge locked">🏃</div>
+          <div class="badge locked">🔮</div>
+          <div class="badge locked">👑</div>
+        </div>
+      </div>
+
+      <div style="margin-top:auto; padding-top:8px; border-top:0.5px solid #2a1560; font-size:10px; color:#4a3870; line-height:1.5;">
+        <span style="color:#6a5a90">Built by</span><br>
+        <span style="color:#b87eff; font-weight:600;">Doreatha Page, LPC</span><br>
+        <span>Culturally responsive · Clinically grounded</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <span><span class="status-dot"></span>Browser-based · Zero install · All devices</span>
+    <span style="margin-left:12px; color:#4a3870">|</span>
+    <span style="margin-left:12px">Session reports auto-sent via email</span>
+    <button class="btn-action" onclick="launchTool()">▶ LAUNCH TOOL</button>
+  </div>
+</div>
+
+<script>
+const domains = [
+  { name: "SENSORY ZONE", body: "Grounding exercises, tactile awareness, and sensory regulation tools. Launch animated breathing sessions and body-scan walkthroughs directly in the browser.", tags: ["Breathing Anim","Body Scan","Grounding 5-4-3-2-1","+5 more"] },
+  { name: "CREATIVE ZONE", body: "Drawing canvases, expressive art prompts, and color-emotion tools. Unlock collaborative art boards for group sessions.", tags: ["Drawing Canvas","Color Wheel","Art Journaling","+8 more"] },
+  { name: "MOVEMENT ZONE", body: "Mindful movement sequences, yoga-based regulation, and energizer breaks for mind-body integration during sessions.", tags: ["Yoga Flow","Shake It Out","Brain Breaks","+4 more"] },
+  { name: "SKILL-BUILD ZONE", body: "CBT reframing walkthroughs, thought records, and coping skill builders — all interactive, no PDFs needed.", tags: ["CBT Reframe","Thought Record","Coping Cards","+6 more"] },
+  { name: "SOCIAL ZONE 🔒", body: "Unlock with Classroom or Site license. Social skills role-plays, conversation maps, and peer scenario builders.", tags: ["Unlock required"] },
+  { name: "LEARNING ZONE 🔒", body: "Unlock with Classroom or Site license. Psychoeducation modules, condition explainers, and interactive lesson frames.", tags: ["Unlock required"] },
+  { name: "MOTIVATION ZONE 🔒", body: "Unlock with Site license. Goal-tracking dashboards, reward systems, and motivational interviewing tools.", tags: ["Site license"] },
+  { name: "SELF-REFLECTION 🔒", body: "Unlock with Site license. Journaling portals, values clarifiers, and identity exploration activities.", tags: ["Site license"] },
+];
+
+function selectDomain(i) {
+  document.querySelectorAll('.domain-btn').forEach((b,j) => b.classList.toggle('active', j===i));
+  const d = domains[i];
+  document.getElementById('panelTitle').textContent = d.name + ' ACTIVE';
+  document.getElementById('panelBody').innerHTML = d.body;
+  const tags = document.getElementById('panelTags');
+  tags.innerHTML = d.tags.map(t => `<span class="tool-tag">${t}</span>`).join('');
+}
+
+function selectTier(el, tier) {
+  document.querySelectorAll('.tier-card').forEach(c => c.style.borderColor = '');
+  el.style.borderColor = '#00f5c8';
+}
+
+function pulseHub() {
+  const hub = document.querySelector('.hub-ring');
+  hub.style.transform = 'scale(1.05)';
+  setTimeout(() => hub.style.transform = '', 300);
+}
+
+function launchTool() {
+  const panel = document.getElementById('infoPanel');
+  panel.style.borderColor = '#00f5c8';
+  setTimeout(() => panel.style.borderColor = '', 1000);
+}
+
+(function initStars() {
+  const c = document.getElementById('stars');
+  const gf = document.getElementById('gf');
+  c.width = gf.offsetWidth || 700;
+  c.height = gf.offsetHeight || 600;
+  const ctx = c.getContext('2d');
+  for (let i = 0; i < 80; i++) {
+    const x = Math.random() * c.width;
+    const y = Math.random() * c.height;
+    const r = Math.random() * 1.2 + 0.2;
+    const a = Math.random() * 0.5 + 0.1;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${Math.random()>0.5?'180,150,255':'0,245,200'},${a})`;
+    ctx.fill();
+  }
+})();
+</script>

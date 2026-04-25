@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healing Sessions</title>
+  <style>
+    :root {
+      --bg1: #eff6ff;
+      --bg2: #ffffff;
+      --bg3: #ecfdf5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --purple-border: #d8b4fe;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(139, 92, 246, 0.12);
+      --shadow-soft: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      min-height: 100vh;
+    }
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 56px;
+    }
+    .header { text-align: center; margin-bottom: 42px; }
+    .title {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      font-weight: 800;
+      margin: 0 0 12px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .subtitle {
+      max-width: 760px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.7rem;
+      margin: 0 0 18px;
+      font-weight: 700;
+    }
+    .featured-wrap { margin-bottom: 46px; }
+    .featured-card {
+      max-width: 860px;
+      margin: 0 auto;
+      border-radius: 32px;
+      border: 2px solid var(--purple-border);
+      background: linear-gradient(135deg, #faf5ff, #ffffff 45%, #fdf4ff);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .featured-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: var(--purple-dark);
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .featured-title {
+      margin: 0 0 10px;
+      color: #4c1d95;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.12;
+    }
+    .featured-description {
+      margin: 0;
+      color: #4b5563;
+      line-height: 1.75;
+      font-size: 1rem;
+      max-width: 690px;
+    }
+    .featured-icon { font-size: 4rem; line-height: 1; flex-shrink: 0; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 18px;
+    }
+    .meta-box {
+      background: rgba(255,255,255,.82);
+      border: 1px solid #e9d5ff;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .meta-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+    .meta-value { font-size: .96rem; font-weight: 700; color: #1f2937; }
+    .audio-panel {
+      background: #fff;
+      border: 1px solid #ddd6fe;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(139,92,246,0.08);
+    }
+    audio { width: 100%; display: block; border-radius: 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .session-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid #e5e7eb;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+      box-shadow: var(--shadow-soft);
+    }
+    .session-card:hover {
+      transform: translateY(-2px) scale(1.01);
+      border-color: #d8b4fe;
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.14);
+    }
+    .session-card.active {
+      border-color: #a78bfa;
+      background: linear-gradient(135deg, #faf5ff, #ffffff);
+      box-shadow: 0 14px 30px rgba(139, 92, 246, 0.16);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .card-icon { font-size: 2rem; }
+    .card-badge {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: var(--purple-dark);
+    }
+    .card-title { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.35; font-weight: 700; }
+    .card-description {
+      margin: 0 0 16px;
+      color: #6b7280;
+      line-height: 1.65;
+      font-size: .95rem;
+      min-height: 78px;
+    }
+    .card-meta {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: #4b5563;
+      font-size: .92rem;
+    }
+    .pill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green2 { background: #e7fbea; color: #166534; }
+    .pill-hope { background: #dcfce7; color: #166534; }
+    .pill-anxiety { background: #dbeafe; color: #1d4ed8; }
+    .pill-mindfulness { background: #f3e8ff; color: #7e22ce; }
+    .pill-relaxation { background: #cffafe; color: #0f766e; }
+    .pill-compassion { background: #fce7f3; color: #be185d; }
+    .pill-stress { background: #fef3c7; color: #b45309; }
+    .footer {
+      margin-top: 58px;
+      padding-top: 34px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .footer-note {
+      text-align: center;
+      color: #6b7280;
+      max-width: 720px;
+      margin: 0 auto 26px;
+      line-height: 1.7;
+    }
+    .business-card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e9d5ff;
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
+      text-align: center;
+    }
+    .business-card h4 { margin: 0 0 10px; color: #6d28d9; font-size: 1.35rem; }
+    .business-card p { margin: 8px 0; color: #4b5563; }
+    .business-card a { color: #6d28d9; text-decoration: underline; }
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 22px, 1120px); padding-top: 26px; }
+      .featured-top { flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+      .featured-card { padding: 18px; border-radius: 24px; }
+      .session-card { border-radius: 18px; }
+    }
+    @media (max-width: 480px) {
+      .meta-grid { grid-template-columns: 1fr; }
+      .title { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">Healing Sessions</h1>
+      <p class="subtitle">
+        Find peace, hope, and healing through guided audio sessions designed to support your mental wellness journey.
+      </p>
+    </header>
+
+    <section class="featured-wrap" id="featured-section">
+      <h2 class="section-title">Featured Session</h2>
+      <div class="featured-card">
+        <div class="featured-top">
+          <div>
+            <span class="badge">✨ Featured Session</span>
+            <h3 class="featured-title" id="featuredTitle"></h3>
+            <p class="featured-description" id="featuredDescription"></p>
+          </div>
+          <div class="featured-icon" id="featuredIcon"></div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box"><div class="meta-label">Duration</div><div class="meta-value" id="featuredDuration"></div></div>
+          <div class="meta-box"><div class="meta-label">Difficulty</div><div class="meta-value" id="featuredDifficulty"></div></div>
+          <div class="meta-box"><div class="meta-label">Category</div><div class="meta-value" id="featuredCategory"></div></div>
+          <div class="meta-box"><div class="meta-label">Instructor</div><div class="meta-value" id="featuredInstructor"></div></div>
+        </div>
+
+        <div class="audio-panel">
+          <audio id="featuredAudio" controls preload="none">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">All Sessions</h2>
+      <div class="grid" id="sessionGrid"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-note">
+        Take your time, be gentle with yourself, and remember that healing is a journey.
+      </p>
+
+      <div id="businessCard" class="business-card">
+        <h4>Rooted In Hope Therapy</h4>
+        <p>Houston, TX</p>
+        <p>📞 <a href="tel:612-389-0270">612-389-0270</a></p>
+        <p>🌐 <a href="https://RootedInHopeTherapy.com" target="_blank" rel="noreferrer">RootedInHopeTherapy.com</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const sessions = [
+      {
+        id: 1,
+        title: "Hope When Everything Feels Heavy",
+        description: "A guided session to help you reconnect with hope during difficult times.",
+        duration: "1:10",
+        audioUrl: "hope-when-everything-feels-heavy.mp3",
+        category: "Hope & Healing",
+        instructor: "Guided by Vindemiatrix",
+        difficulty: "Beginner",
+        icon: "🌱",
+        categoryClass: "pill-hope"
+      },
+      {
+        id: 2,
+        title: "Breathing Through Anxiety",
+        description: "Gentle breathing exercises to calm your mind and reduce anxiety.",
+        duration: "1:36",
+        audioUrl: "breathing-anxiety.mp3",
+        category: "Anxiety Relief",
+        instructor: "Guided by Vindemiatrix",
+        difficulty: "Beginner",
+        icon: "🫁",
+        categoryClass: "pill-anxiety"
+      },
+      {
+        id: 3,
+        title: "Morning Mindfulness",
+        description: "Start your day with intention and peaceful awareness.",
+        duration: "1:19",
+        audioUrl: "morning-mindfulness.mp3",
+        category: "Mindfulness",
+        instructor: "Guided by Vindemiatrix",
+        difficulty: "Beginner",
+        icon: "🧘‍♀️",
+        categoryClass: "pill-mindfulness"
+      },
+      {
+        id: 4,
+        title: "Body Scan for Deep Relaxation",
+        description: "A progressive body scan to release tension and find deep relaxation.",
+        duration: "10:45",
+        audioUrl: "body-scan-for-deep-relaxation.mp3",
+        category: "Relaxation",
+        instructor: "Guided by Serenity",
+        difficulty: "Intermediate",
+        icon: "🌊",
+        categoryClass: "pill-relaxation"
+      },
+      {
+        id: 5,
+        title: "Loving-Kindness Meditation",
+        description: "Cultivate compassion for yourself and others through loving-kindness practice.",
+        duration: "10:55",
+        audioUrl: "loving-kindness-meditation.mp3",
+        category: "Compassion",
+        instructor: "Guided by Harmony",
+        difficulty: "Intermediate",
+        icon: "💝",
+        categoryClass: "pill-compassion"
+      },
+      {
+        id: 6,
+        title: "Stress Relief Visualization",
+        description: "Escape stress through guided imagery and peaceful visualization.",
+        duration: "10:25",
+        audioUrl: "stress-relief-visualization.mp3",
+        category: "Stress Relief",
+        instructor: "Guided by Tranquil",
+        difficulty: "Beginner",
+        icon: "☀️",
+        categoryClass: "pill-stress"
+      }
+    ];
+
+    let featuredSession = sessions[0];
+
+    const featuredTitle = document.getElementById('featuredTitle');
+    const featuredDescription = document.getElementById('featuredDescription');
+    const featuredIcon = document.getElementById('featuredIcon');
+    const featuredDuration = document.getElementById('featuredDuration');
+    const featuredDifficulty = document.getElementById('featuredDifficulty');
+    const featuredCategory = document.getElementById('featuredCategory');
+    const featuredInstructor = document.getElementById('featuredInstructor');
+    const featuredAudio = document.getElementById('featuredAudio');
+    const sessionGrid = document.getElementById('sessionGrid');
+
+    function renderFeatured(session) {
+      featuredTitle.textContent = session.title;
+      featuredDescription.textContent = session.description;
+      featuredIcon.textContent = session.icon;
+      featuredDuration.textContent = session.duration;
+      featuredDifficulty.textContent = session.difficulty;
+      featuredCategory.textContent = session.category;
+      featuredInstructor.textContent = session.instructor;
+      featuredAudio.src = session.audioUrl;
+      featuredAudio.load();
+    }
+
+    function renderCards() {
+      sessionGrid.innerHTML = '';
+      sessions.forEach((session) => {
+        const isActive = featuredSession.id === session.id;
+        const card = document.createElement('button');
+        card.className = `session-card${isActive ? ' active' : ''}`;
+        card.type = 'button';
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-icon">${session.icon}</span>
+            ${isActive ? '<span class="card-badge">Featured</span>' : ''}
+          </div>
+          <h3 class="card-title">${session.title}</h3>
+          <p class="card-description">${session.description}</p>
+          <div class="card-meta">
+            <div><strong>Duration:</strong> ${session.duration}</div>
+            <div><strong>Level:</strong> ${session.difficulty}</div>
+            <div><strong>Guide:</strong> ${session.instructor}</div>
+          </div>
+          <div class="pill-row">
+            <span class="pill ${session.categoryClass}">${session.icon} ${session.category}</span>
+            <span class="pill pill-green2">Ready to Play</span>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          featuredSession = session;
+          renderFeatured(featuredSession);
+          renderCards();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        sessionGrid.appendChild(card);
+      });
+    }
+
+    renderFeatured(featuredSession);
+    renderCards();
+  </script>
+</body>
+</html>

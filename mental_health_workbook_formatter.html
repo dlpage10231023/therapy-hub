@@ -1,0 +1,1100 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Health Workbook Formatter</title>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    body {
+      overflow: hidden;
+    }
+
+    .wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2c5282 0%, #3d7ba6 100%);
+      color: white;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c5282;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.2s ease;
+      background: white;
+    }
+
+    .form-group select:hover,
+    .form-group input:hover {
+      border-color: #3d7ba6;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: #2c5282;
+      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.1);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232c5282' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    .tone-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .tone-btn {
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: #4a5568;
+    }
+
+    .tone-btn:hover {
+      border-color: #3d7ba6;
+      background: #f0f4f8;
+    }
+
+    .tone-btn.active {
+      background: #2c5282;
+      color: white;
+      border-color: #2c5282;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2c5282 0%, #1e3a5f 100%);
+      color: white;
+      grid-column: 1 / -1;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(44, 82, 130, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #2c5282;
+      border: 2px solid #2c5282;
+    }
+
+    .btn-secondary:hover {
+      background: #f0f4f8;
+    }
+
+    .btn-secondary:active {
+      background: #e6eef5;
+    }
+
+    .sample-section {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .sample-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2c5282;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sample-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .sample-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border: 2px solid transparent;
+    }
+
+    .sample-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      border-color: #2c5282;
+    }
+
+    .sample-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2c5282;
+      margin-bottom: 8px;
+    }
+
+    .sample-card p {
+      font-size: 12px;
+      color: #718096;
+      line-height: 1.4;
+    }
+
+    .output-container {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      max-width: 600px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .output-container.show {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .output-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .output-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #2c5282;
+      margin-bottom: 8px;
+    }
+
+    .output-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      font-size: 12px;
+      color: #718096;
+    }
+
+    .output-meta span {
+      padding: 8px;
+      background: #f7fafc;
+      border-radius: 6px;
+    }
+
+    .output-meta strong {
+      color: #2c5282;
+      display: block;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .workbook-preview {
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2c5282;
+    }
+
+    .workbook-preview h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c5282;
+      margin-bottom: 12px;
+    }
+
+    .page-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .page-item {
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      color: #4a5568;
+    }
+
+    .page-item strong {
+      color: #2c5282;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .export-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .success-message {
+      background: #c6f6d5;
+      border: 1px solid #9ae6b4;
+      color: #22543d;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .error-message {
+      background: #fed7d7;
+      border: 1px solid #fc8181;
+      color: #742a2a;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e0;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a0aec0;
+    }
+  </style>
+ </head>
+ <body>
+  <div class="wrapper">
+   <div class="header">
+    <h1 id="app-title">Mental Health Workbook Formatter</h1>
+    <p id="app-subtitle">Generate Professional Evidence-Based Workbooks</p>
+   </div>
+   <div class="content">
+    <!-- Form Section -->
+    <div class="form-container">
+     <form id="workbookForm">
+      <div class="form-group">
+       <label for="diagnosis">Select Diagnosis</label>
+       <select id="diagnosis" required>
+        <option value="">-- Choose a Diagnosis --</option>
+        <optgroup label="Anxiety Disorders">
+         <option value="GAD">Generalized Anxiety Disorder (GAD)</option>
+         <option value="SAD">Social Anxiety Disorder (SAD)</option>
+         <option value="PD">Panic Disorder</option>
+         <option value="Agoraphobia">Agoraphobia</option>
+         <option value="Phobia">Specific Phobia</option>
+        </optgroup>
+        <optgroup label="Mood Disorders">
+         <option value="MDD">Major Depressive Disorder (MDD)</option>
+         <option value="PDD">Persistent Depressive Disorder (PDD)</option>
+         <option value="Bipolar I">Bipolar I Disorder</option>
+         <option value="Bipolar II">Bipolar II Disorder</option>
+        </optgroup>
+        <optgroup label="Trauma &amp; Stress">
+         <option value="PTSD">Post-Traumatic Stress Disorder (PTSD)</option>
+         <option value="ASD">Acute Stress Disorder (ASD)</option>
+         <option value="Adjustment">Adjustment Disorder</option>
+        </optgroup>
+        <optgroup label="Personality Disorders">
+         <option value="BPD">Borderline Personality Disorder (BPD)</option>
+         <option value="ASPD">Antisocial Personality Disorder (ASPD)</option>
+         <option value="NPD">Narcissistic Personality Disorder (NPD)</option>
+         <option value="AVPD">Avoidant Personality Disorder (AVPD)</option>
+        </optgroup>
+        <optgroup label="Obsessive-Compulsive">
+         <option value="OCD">Obsessive-Compulsive Disorder (OCD)</option>
+         <option value="BDD">Body Dysmorphic Disorder (BDD)</option>
+         <option value="Hoarding">Hoarding Disorder</option>
+         <option value="TDD">Trichotillomania (Hair-Pulling Disorder)</option>
+        </optgroup>
+        <optgroup label="Neurodevelopmental">
+         <option value="ADHD">ADHD</option>
+         <option value="AutismSD">Autism Spectrum Disorder (ASD)</option>
+        </optgroup>
+        <optgroup label="Eating Disorders">
+         <option value="AN">Anorexia Nervosa</option>
+         <option value="BN">Bulimia Nervosa</option>
+         <option value="BED">Binge Eating Disorder (BED)</option>
+        </optgroup>
+        <optgroup label="Sleep Disorders">
+         <option value="Insomnia">Insomnia Disorder</option>
+         <option value="Hypersomnia">Hypersomnia Disorder</option>
+         <option value="Narcolepsy">Narcolepsy</option>
+        </optgroup>
+        <optgroup label="Substance Use">
+         <option value="SUD">Substance Use Disorder</option>
+         <option value="Alcohol">Alcohol Use Disorder</option>
+        </optgroup>
+        <optgroup label="Other">
+         <option value="Psychosis">Psychotic Disorder</option>
+         <option value="Dissociation">Dissociative Disorder</option>
+         <option value="Suicidality">Suicidality Concerns</option>
+        </optgroup>
+       </select>
+      </div>
+      <div class="form-group">
+       <label for="modality">Select Therapy Modality</label>
+       <select id="modality" required>
+        <option value="">-- Choose a Modality --</option>
+        <optgroup label="Behavioral &amp; Cognitive">
+         <option value="CBT">Cognitive Behavioral Therapy (CBT)</option>
+         <option value="REBT">Rational Emotive Behavior Therapy (REBT)</option>
+         <option value="BT">Behavioral Therapy</option>
+         <option value="IPT">Interpersonal Therapy (IPT)</option>
+        </optgroup>
+        <optgroup label="Dialectical &amp; Acceptance">
+         <option value="DBT">Dialectical Behavior Therapy (DBT)</option>
+         <option value="ACT">Acceptance &amp; Commitment Therapy (ACT)</option>
+        </optgroup>
+        <optgroup label="Trauma-Focused">
+         <option value="EMDR">EMDR (Eye Movement Desensitization &amp; Reprocessing)</option>
+         <option value="PE">Prolonged Exposure (PE)</option>
+         <option value="CPT">Cognitive Processing Therapy (CPT)</option>
+        </optgroup>
+        <optgroup label="Humanistic &amp; Experiential">
+         <option value="PCT">Person-Centered Therapy (PCT)</option>
+         <option value="Gestalt">Gestalt Therapy</option>
+         <option value="EFT">Emotionally Focused Therapy (EFT)</option>
+        </optgroup>
+        <optgroup label="Systemic &amp; Relational">
+         <option value="IFS">Internal Family Systems (IFS)</option>
+         <option value="Systems">Family Systems Therapy</option>
+         <option value="MFT">Couples/Marriage &amp; Family Therapy (MFT)</option>
+        </optgroup>
+        <optgroup label="Body &amp; Somatic">
+         <option value="Somatic">Somatic Experiencing</option>
+         <option value="SE">Somatic Psychotherapy</option>
+         <option value="Sensorimotor">Sensorimotor Psychotherapy</option>
+        </optgroup>
+        <optgroup label="Mindfulness &amp; Present-Moment">
+         <option value="Mindfulness">Mindfulness-Based Therapy</option>
+         <option value="MBSR">Mindfulness-Based Stress Reduction (MBSR)</option>
+         <option value="MBCT">Mindfulness-Based Cognitive Therapy (MBCT)</option>
+        </optgroup>
+        <optgroup label="Psychodynamic">
+         <option value="Psychodynamic">Psychodynamic Therapy</option>
+         <option value="IPT2">Interpersonal Process Therapy</option>
+        </optgroup>
+        <optgroup label="Solution-Focused">
+         <option value="SFBT">Solution-Focused Brief Therapy (SFBT)</option>
+        </optgroup>
+        <optgroup label="Other">
+         <option value="Psychoeducation">Psychoeducation</option>
+         <option value="Motivational">Motivational Interviewing (MI)</option>
+        </optgroup>
+       </select>
+      </div>
+      <div class="form-group">
+       <label>Tone &amp; Language</label>
+       <div class="tone-group">
+        <button type="button" class="tone-btn active" data-tone="empowering">Empowering</button>
+        <button type="button" class="tone-btn" data-tone="clinical">Clinical</button>
+        <button type="button" class="tone-btn" data-tone="gentle">Gentle</button>
+        <button type="button" class="tone-btn" data-tone="direct">Direct</button>
+       </div>
+       <input type="hidden" id="tone" value="empowering">
+      </div>
+      <div class="form-group">
+       <label for="providerName">Your Name/Credentials</label>
+       <input type="text" id="providerName" placeholder="Dr. Sarah Johnson, PhD, LPC">
+      </div>
+      <div class="button-group">
+       <button type="submit" class="btn btn-primary">
+        <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+        Generate Workbook
+       </button>
+       <button type="reset" class="btn btn-secondary">
+        <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
+        Clear
+       </button>
+      </div>
+     </form>
+    </div>
+
+    <!-- Sample Workbooks Section -->
+    <div class="sample-section">
+     <div class="sample-title">Quick Start - Sample Workbooks</div>
+     <div class="sample-cards">
+      <div class="sample-card" onclick="generateSample('PTSD', 'EMDR', 'gentle')">
+       <h3>PTSD + EMDR</h3>
+       <p>Trauma-focused workbook with bilateral stimulation exercises</p>
+      </div>
+      <div class="sample-card" onclick="generateSample('GAD', 'CBT', 'empowering')">
+       <h3>GAD + CBT</h3>
+       <p>Anxiety management with thought records</p>
+      </div>
+      <div class="sample-card" onclick="generateSample('BPD', 'DBT', 'clinical')">
+       <h3>BPD + DBT</h3>
+       <p>Emotion regulation and distress tolerance</p>
+      </div>
+      <div class="sample-card" onclick="generateSample('MDD', 'IPT', 'empowering')">
+       <h3>MDD + IPT</h3>
+       <p>Depression with interpersonal focus</p>
+      </div>
+     </div>
+    </div>
+
+    <!-- Output Section -->
+    <div class="output-container" id="outputContainer">
+     <div id="messageContainer"></div>
+     <div class="output-header">
+      <h2>Workbook Generated</h2>
+      <div class="output-meta">
+       <span><strong>Diagnosis:</strong> <span id="outputDiagnosis"></span></span>
+       <span><strong>Modality:</strong> <span id="outputModality"></span></span>
+       <span><strong>Tone:</strong> <span id="outputTone"></span></span>
+       <span><strong>Pages:</strong> <span id="outputPages">40</span></span>
+      </div>
+     </div>
+     <div class="workbook-preview">
+      <h3>📚 Workbook Structure</h3>
+      <div class="page-list">
+       <div class="page-item"><strong>Pages 1-2</strong><br>Diagnosis Overview</div>
+       <div class="page-item"><strong>Pages 3-4</strong><br>Modality Deep Dive</div>
+       <div class="page-item"><strong>Pages 5-11</strong><br>Daily Symptom Tracker</div>
+       <div class="page-item"><strong>Pages 12-19</strong><br>Skills Practice</div>
+       <div class="page-item"><strong>Pages 20-23</strong><br>Cognitive Patterns</div>
+       <div class="page-item"><strong>Pages 24-29</strong><br>Progress Dashboard</div>
+       <div class="page-item"><strong>Pages 30-33</strong><br>Relapse Prevention</div>
+       <div class="page-item"><strong>Pages 34-36</strong><br>Resources &amp; References</div>
+      </div>
+     </div>
+     <div class="workbook-preview" style="border-left-color: #48bb78; margin-top: 16px;">
+      <h3>🖨️ Print Specifications</h3>
+      <div class="page-list">
+       <div class="page-item"><strong>Format:</strong> US Letter (8.5" × 11")</div>
+       <div class="page-item"><strong>Resolution:</strong> 300 DPI</div>
+       <div class="page-item"><strong>Color Mode:</strong> CMYK</div>
+       <div class="page-item"><strong>Margins:</strong> 0.5" all sides</div>
+       <div class="page-item"><strong>Fonts:</strong> Montserrat + Playfair Display</div>
+       <div class="page-item"><strong>Fillable Fields:</strong> 150+</div>
+      </div>
+     </div>
+     <div class="export-buttons">
+      <button class="btn btn-primary" onclick="downloadJSON()" style="grid-column: 1 / -1;">
+       <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+       Download JSON
+      </button>
+      <button class="btn btn-secondary" onclick="downloadPDF()">
+       <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+       Export PDF
+      </button>
+      <button class="btn btn-secondary" onclick="downloadCSV()">
+       <i data-lucide="table" style="width: 16px; height: 16px;"></i>
+       Export CSV
+      </button>
+      <button class="btn btn-secondary" onclick="copyToClipboard()">
+       <i data-lucide="copy" style="width: 16px; height: 16px;"></i>
+       Copy JSON
+      </button>
+     </div>
+    </div>
+
+   </div>
+  </div>
+
+  <script>
+    let currentWorkbook = null;
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Tone button handling
+    document.querySelectorAll('.tone-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tone').value = btn.dataset.tone;
+      });
+    });
+
+    // Form reset clears tone back to default
+    document.getElementById('workbookForm').addEventListener('reset', () => {
+      setTimeout(() => {
+        document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('[data-tone="empowering"]').classList.add('active');
+        document.getElementById('tone').value = 'empowering';
+      }, 0);
+    });
+
+    // Form submission
+    document.getElementById('workbookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      generateWorkbook();
+    });
+
+    function generateWorkbook() {
+      const diagnosis = document.getElementById('diagnosis').value;
+      const modality = document.getElementById('modality').value;
+      const tone = document.getElementById('tone').value;
+      const providerName = document.getElementById('providerName').value;
+
+      if (!diagnosis || !modality) {
+        showMessage('Please select both a diagnosis and therapy modality.', 'error');
+        return;
+      }
+
+      createWorkbook(diagnosis, modality, tone, providerName);
+    }
+
+    function generateSample(diagnosis, modality, tone) {
+      createWorkbook(diagnosis, modality, tone, 'Dr. Mental Health, PhD, LPC');
+    }
+
+    function createWorkbook(diagnosis, modality, tone, providerName) {
+      const workbook = {
+        metadata: {
+          diagnosis: getDiagnosisName(diagnosis),
+          modality: getModalityName(modality),
+          tone: tone.charAt(0).toUpperCase() + tone.slice(1),
+          provider: providerName || 'Healthcare Provider',
+          created: new Date().toISOString(),
+          version: '1.0'
+        },
+        pages: generatePages(diagnosis, modality, tone),
+        print_specs: {
+          format: 'US Letter',
+          dimensions: '8.5" × 11"',
+          margins: '0.5"',
+          dpi: 300,
+          color_mode: 'CMYK',
+          fonts: ['Montserrat', 'Playfair Display']
+        },
+        fillable_fields: 150
+      };
+
+      currentWorkbook = workbook;
+      displayWorkbook(workbook);
+    }
+
+    function generatePages(diagnosis, modality, tone) {
+      const pages = [];
+
+      pages.push({
+        page: 1,
+        type: 'Cover',
+        title: getDiagnosisName(diagnosis) + ' Workbook',
+        subtitle: 'Using ' + getModalityName(modality),
+        content: 'Professional therapeutic workbook for evidence-based treatment.',
+        fillable_fields: 2
+      });
+
+      pages.push({
+        page: 2,
+        type: 'Diagnosis Overview',
+        title: 'Understanding ' + getDiagnosisName(diagnosis),
+        sections: ['Symptoms', 'Triggers', 'Prevalence', 'Impact on Daily Life'],
+        fillable_fields: 8
+      });
+
+      pages.push({
+        page: 3,
+        type: 'Modality Deep Dive',
+        title: 'Evidence Base',
+        content: getModalityName(modality) + ' research foundation and clinical application',
+        fillable_fields: 6
+      });
+
+      pages.push({
+        page: 4,
+        type: 'Modality Deep Dive',
+        title: 'Core Techniques',
+        content: 'Key therapeutic interventions and practice frameworks',
+        fillable_fields: 6
+      });
+
+      const symptomTrackerSkills = [
+        'Breathing & Grounding',
+        'Progressive Muscle Relaxation',
+        'Cognitive Restructuring',
+        'Behavioral Activation',
+        'Emotion Regulation',
+        'Distress Tolerance',
+        'Mindfulness Practice',
+        'Body Scan Meditation'
+      ];
+
+      for (let i = 5; i <= 11; i++) {
+        pages.push({
+          page: i,
+          type: 'Daily Symptom Tracker',
+          week: Math.ceil((i - 4) / 1),
+          fields: ['Date', 'Symptom Severity (0-10)', 'Triggers Identified', 'Coping Strategy Applied', 'Outcome'],
+          fillable_fields: 15
+        });
+      }
+
+      for (let i = 12; i <= 19; i++) {
+        const skillIndex = (i - 12) % symptomTrackerSkills.length;
+        pages.push({
+          page: i,
+          type: 'Skills Practice',
+          technique: symptomTrackerSkills[skillIndex],
+          sections: ['Step-by-Step Instructions', 'Practice Log', 'Reflections', 'Notes'],
+          fillable_fields: 12
+        });
+      }
+
+      for (let i = 20; i <= 23; i++) {
+        pages.push({
+          page: i,
+          type: 'Cognitive Patterns',
+          pattern: 'Pattern ' + (i - 19),
+          content: 'Identifying and challenging cognitive distortions',
+          fillable_fields: 10
+        });
+      }
+
+      for (let i = 24; i <= 29; i++) {
+        pages.push({
+          page: i,
+          type: 'Progress Dashboard',
+          month: 'Month ' + (i - 23),
+          fields: ['Goals', 'Achievements', 'Challenges', 'Next Steps', 'Mood Trend'],
+          fillable_fields: 10
+        });
+      }
+
+      for (let i = 30; i <= 33; i++) {
+        const sections = ['Warning Signs', 'Coping Plan', 'Crisis Resources', 'Support Network'];
+        pages.push({
+          page: i,
+          type: 'Relapse Prevention',
+          section: sections[i - 30],
+          content: 'Maintaining progress and preventing setbacks',
+          fillable_fields: 8
+        });
+      }
+
+      for (let i = 34; i <= 36; i++) {
+        pages.push({
+          page: i,
+          type: 'Resources & References',
+          content: 'Evidence-based resources and crisis support information',
+          fillable_fields: 5
+        });
+      }
+
+      return pages;
+    }
+
+    function displayWorkbook(workbook) {
+      const outputDiv = document.getElementById('outputContainer');
+      document.getElementById('outputDiagnosis').textContent = workbook.metadata.diagnosis;
+      document.getElementById('outputModality').textContent = workbook.metadata.modality;
+      document.getElementById('outputTone').textContent = workbook.metadata.tone;
+      document.getElementById('outputPages').textContent = workbook.pages.length;
+      outputDiv.classList.add('show');
+      showMessage('Workbook generated successfully! Ready to export.', 'success');
+      outputDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      lucide.createIcons();
+    }
+
+    function getDiagnosisName(code) {
+      const diagnoses = {
+        'GAD': 'Generalized Anxiety Disorder',
+        'SAD': 'Social Anxiety Disorder',
+        'PD': 'Panic Disorder',
+        'Agoraphobia': 'Agoraphobia',
+        'Phobia': 'Specific Phobia',
+        'MDD': 'Major Depressive Disorder',
+        'PDD': 'Persistent Depressive Disorder',
+        'Bipolar I': 'Bipolar I Disorder',
+        'Bipolar II': 'Bipolar II Disorder',
+        'PTSD': 'Post-Traumatic Stress Disorder',
+        'ASD': 'Acute Stress Disorder',
+        'Adjustment': 'Adjustment Disorder',
+        'BPD': 'Borderline Personality Disorder',
+        'ASPD': 'Antisocial Personality Disorder',
+        'NPD': 'Narcissistic Personality Disorder',
+        'AVPD': 'Avoidant Personality Disorder',
+        'OCD': 'Obsessive-Compulsive Disorder',
+        'BDD': 'Body Dysmorphic Disorder',
+        'Hoarding': 'Hoarding Disorder',
+        'TDD': 'Trichotillomania',
+        'ADHD': 'ADHD',
+        'AutismSD': 'Autism Spectrum Disorder',
+        'AN': 'Anorexia Nervosa',
+        'BN': 'Bulimia Nervosa',
+        'BED': 'Binge Eating Disorder',
+        'Insomnia': 'Insomnia Disorder',
+        'Hypersomnia': 'Hypersomnia Disorder',
+        'Narcolepsy': 'Narcolepsy',
+        'SUD': 'Substance Use Disorder',
+        'Alcohol': 'Alcohol Use Disorder',
+        'Psychosis': 'Psychotic Disorder',
+        'Dissociation': 'Dissociative Disorder',
+        'Suicidality': 'Suicidality Concerns'
+      };
+      return diagnoses[code] || code;
+    }
+
+    function getModalityName(code) {
+      const modalities = {
+        'CBT': 'Cognitive Behavioral Therapy',
+        'REBT': 'Rational Emotive Behavior Therapy',
+        'BT': 'Behavioral Therapy',
+        'IPT': 'Interpersonal Therapy',
+        'DBT': 'Dialectical Behavior Therapy',
+        'ACT': 'Acceptance & Commitment Therapy',
+        'EMDR': 'EMDR',
+        'PE': 'Prolonged Exposure',
+        'CPT': 'Cognitive Processing Therapy',
+        'PCT': 'Person-Centered Therapy',
+        'Gestalt': 'Gestalt Therapy',
+        'EFT': 'Emotionally Focused Therapy',
+        'IFS': 'Internal Family Systems',
+        'Systems': 'Family Systems Therapy',
+        'MFT': 'Couples/Marriage & Family Therapy',
+        'Somatic': 'Somatic Experiencing',
+        'SE': 'Somatic Psychotherapy',
+        'Sensorimotor': 'Sensorimotor Psychotherapy',
+        'Mindfulness': 'Mindfulness-Based Therapy',
+        'MBSR': 'Mindfulness-Based Stress Reduction',
+        'MBCT': 'Mindfulness-Based Cognitive Therapy',
+        'Psychodynamic': 'Psychodynamic Therapy',
+        'IPT2': 'Interpersonal Process Therapy',
+        'SFBT': 'Solution-Focused Brief Therapy',
+        'Psychoeducation': 'Psychoeducation',
+        'Motivational': 'Motivational Interviewing'
+      };
+      return modalities[code] || code;
+    }
+
+    function copyToClipboard() {
+      if (!currentWorkbook) return;
+      const json = JSON.stringify(currentWorkbook, null, 2);
+      navigator.clipboard.writeText(json).then(() => {
+        showMessage('Workbook JSON copied to clipboard!', 'success');
+      }).catch(() => {
+        showMessage('Failed to copy. Try downloading instead.', 'error');
+      });
+    }
+
+    function downloadJSON() {
+      if (!currentWorkbook) return;
+      const json = JSON.stringify(currentWorkbook, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentWorkbook.metadata.diagnosis.replace(/\s+/g, '_') + '_workbook.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showMessage('Workbook downloaded as JSON!', 'success');
+    }
+
+    function downloadPDF() {
+      if (!currentWorkbook) return;
+
+      const wb = currentWorkbook;
+      const pageTypeColors = {
+        'Cover': '#2c5282',
+        'Diagnosis Overview': '#3d7ba6',
+        'Modality Deep Dive': '#4a90a4',
+        'Daily Symptom Tracker': '#48bb78',
+        'Skills Practice': '#9f7aea',
+        'Cognitive Patterns': '#ed8936',
+        'Progress Dashboard': '#38b2ac',
+        'Relapse Prevention': '#e53e3e',
+        'Resources & References': '#718096'
+      };
+
+      const pageRows = wb.pages.map(p => {
+        const color = pageTypeColors[p.type] || '#2c5282';
+        const detail = p.title || p.technique || p.section || (p.month ? `Month ${p.month - 23}` : '') || (p.week ? `Week ${p.week}` : '') || '';
+        return `
+          <tr>
+            <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; color:#4a5568; font-size:13px;">${p.page}</td>
+            <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0;">
+              <span style="background:${color}; color:white; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">${p.type}</span>
+            </td>
+            <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; color:#4a5568; font-size:13px;">${detail}</td>
+            <td style="padding:8px 12px; border-bottom:1px solid #e2e8f0; color:#4a5568; font-size:13px; text-align:center;">${p.fillable_fields || 0}</td>
+          </tr>`;
+      }).join('');
+
+      const printHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>${wb.metadata.diagnosis} Workbook</title>
+  <style>
+    @page { size: letter; margin: 0.5in; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #2d3748; background: white; }
+    .cover { text-align: center; padding: 60px 40px 40px; border-bottom: 4px solid #2c5282; margin-bottom: 32px; }
+    .cover h1 { font-size: 32px; font-weight: 800; color: #2c5282; margin-bottom: 8px; }
+    .cover h2 { font-size: 18px; font-weight: 400; color: #4a5568; margin-bottom: 24px; }
+    .cover .badge { display: inline-block; background: #2c5282; color: white; padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; margin: 4px; }
+    .cover .meta { margin-top: 24px; font-size: 13px; color: #718096; }
+    .section { margin-bottom: 32px; }
+    .section-title { font-size: 16px; font-weight: 700; color: #2c5282; text-transform: uppercase; letter-spacing: 0.5px; border-left: 4px solid #2c5282; padding-left: 12px; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { background: #2c5282; color: white; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:hover td { background: #f7fafc; }
+    .specs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .spec-card { background: #f7fafc; border-radius: 8px; padding: 16px; border-left: 4px solid #48bb78; }
+    .spec-card strong { display: block; font-size: 11px; text-transform: uppercase; color: #718096; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .spec-card span { font-size: 14px; color: #2d3748; font-weight: 600; }
+    .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+    .summary-card { background: #2c5282; color: white; border-radius: 10px; padding: 20px; text-align: center; }
+    .summary-card .num { font-size: 28px; font-weight: 800; }
+    .summary-card .label { font-size: 11px; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+    .footer { margin-top: 40px; padding-top: 16px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 11px; color: #a0aec0; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <h1>${wb.metadata.diagnosis}</h1>
+    <h2>Treatment Workbook</h2>
+    <div>
+      <span class="badge">📋 ${wb.metadata.modality}</span>
+      <span class="badge">🎯 ${wb.metadata.tone} Tone</span>
+    </div>
+    <div class="meta">
+      Provider: <strong>${wb.metadata.provider}</strong> &nbsp;|&nbsp;
+      Generated: <strong>${new Date(wb.metadata.created).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})}</strong>
+    </div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card"><div class="num">${wb.pages.length}</div><div class="label">Total Pages</div></div>
+    <div class="summary-card"><div class="num">${wb.fillable_fields}+</div><div class="label">Fillable Fields</div></div>
+    <div class="summary-card"><div class="num">${wb.print_specs.dpi}</div><div class="label">DPI Resolution</div></div>
+    <div class="summary-card"><div class="num">${wb.print_specs.color_mode}</div><div class="label">Color Mode</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📚 Workbook Structure</div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px;">Page</th>
+          <th style="width:200px;">Type</th>
+          <th>Section / Focus</th>
+          <th style="width:100px; text-align:center;">Fields</th>
+        </tr>
+      </thead>
+      <tbody>${pageRows}</tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🖨️ Print Specifications</div>
+    <div class="specs-grid">
+      <div class="spec-card"><strong>Format</strong><span>${wb.print_specs.format}</span></div>
+      <div class="spec-card"><strong>Dimensions</strong><span>${wb.print_specs.dimensions}</span></div>
+      <div class="spec-card"><strong>Margins</strong><span>${wb.print_specs.margins} all sides</span></div>
+      <div class="spec-card"><strong>Resolution</strong><span>${wb.print_specs.dpi} DPI</span></div>
+      <div class="spec-card"><strong>Color Mode</strong><span>${wb.print_specs.color_mode}</span></div>
+      <div class="spec-card"><strong>Fonts</strong><span>${wb.print_specs.fonts.join(' + ')}</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    ${wb.metadata.diagnosis} Workbook &nbsp;|&nbsp; ${wb.metadata.modality} &nbsp;|&nbsp;
+    Version ${wb.metadata.version} &nbsp;|&nbsp; Rooted In Hope Therapy, PLLC
+  </div>
+
+  <script>window.onload = function() { window.print(); };<\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([printHTML], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const printWindow = window.open(url, '_blank');
+      if (!printWindow) {
+        showMessage('Pop-up blocked. Please allow pop-ups and try again.', 'error');
+        URL.revokeObjectURL(url);
+        return;
+      }
+      printWindow.onafterprint = () => {
+        printWindow.close();
+        URL.revokeObjectURL(url);
+      };
+      showMessage('Print dialog opened — choose "Save as PDF" to export!', 'success');
+    }
+
+    function downloadCSV() {
+      if (!currentWorkbook) return;
+      let csv = 'Page,Type,Section,Content\n';
+
+      currentWorkbook.pages.forEach(page => {
+        const pageNum = page.page;
+        const type = page.type;
+        const section = page.title || page.week || page.technique || page.pattern || page.month || page.section || 'N/A';
+        const content = page.content || page.subtitle || 'Workbook content';
+        csv += `"${pageNum}","${type}","${section}","${content}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = currentWorkbook.metadata.diagnosis.replace(/\s+/g, '_') + '_workbook.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showMessage('Workbook exported as CSV!', 'success');
+    }
+
+    function showMessage(message, type) {
+      const container = document.getElementById('messageContainer');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = type === 'error' ? 'error-message' : 'success-message';
+      messageDiv.textContent = message;
+      container.innerHTML = '';
+      container.appendChild(messageDiv);
+      setTimeout(() => {
+        messageDiv.style.opacity = '1';
+      }, 10);
+      setTimeout(() => {
+        messageDiv.style.opacity = '0';
+        messageDiv.style.transition = 'opacity 0.3s ease';
+      }, 4000);
+    }
+  </script>
+ </body>
+</html>

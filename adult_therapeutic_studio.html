@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Adult Therapeutic Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0a12;--bg2:#11111e;--bg3:#181828;--bd:rgba(200,168,130,0.18);--bd2:rgba(200,168,130,0.32);--gold:#c8a882;--gold2:#e8c89a;--rust:#8b5e3c;--rust2:#a06840;--t1:#e8ddd0;--t2:#a89880;--t3:#6a5a4a;--green:#4caf6a;--red:#cf6679}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;line-height:1.6}
+.app{max-width:780px;margin:0 auto;padding:0 18px 80px}
+.hdr{text-align:center;padding:32px 0 24px;border-bottom:1px solid var(--bd);margin-bottom:24px}
+.logo{font-size:2rem;margin-bottom:8px}
+.htitle{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;background:linear-gradient(135deg,var(--gold2),var(--rust2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.hsub{font-size:0.78rem;color:var(--t2);letter-spacing:0.08em;text-transform:uppercase}
+.hdiv{width:50px;height:2px;background:linear-gradient(90deg,var(--rust),var(--gold));margin:10px auto 0;border-radius:2px}
+.snav{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:22px;background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.sn{flex:1;padding:8px 6px;border:none;background:transparent;cursor:pointer;font-family:inherit;color:var(--t2);font-size:0.72rem;font-weight:700;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all 0.2s}
+.sn .ico{font-size:0.9rem}.sn .lbl{font-size:0.62rem;letter-spacing:0.05em;text-transform:uppercase}
+.sn.active{background:linear-gradient(135deg,rgba(139,94,60,0.3),rgba(200,168,130,0.15));color:var(--gold2);border:1px solid var(--bd2)}
+.sn.done{color:var(--green)}.sn.locked{opacity:0.35;cursor:default}
+.sarr{color:var(--t3);font-size:0.85rem;padding:0 3px}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.card.glow{border-color:var(--bd2);box-shadow:0 0 30px rgba(200,168,130,0.15)}
+.ctit{font-size:0.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+label{font-weight:700;font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:4px}
+input,select,textarea{padding:9px 12px;background:var(--bg3);border:1px solid var(--bd);border-radius:8px;font-size:0.88rem;font-family:inherit;color:var(--t1);outline:none;width:100%;transition:border-color 0.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+select option{background:var(--bg3)}
+textarea{resize:vertical;min-height:72px}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.fg2 .fg{margin-bottom:0}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tbtn{padding:11px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg3);cursor:pointer;font-family:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;transition:all 0.15s}
+.tbtn:hover{border-color:var(--gold)}.tbtn.on{border-color:var(--gold);background:rgba(200,168,130,0.08)}
+.tr{font-size:0.88rem;font-weight:800;color:var(--gold2)}.tl{font-size:0.7rem;font-weight:700;color:var(--t1)}.tn{font-size:0.65rem;color:var(--t2)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.mbtn{padding:9px 6px;border:1px solid var(--bd);border-radius:9px;background:var(--bg3);cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all 0.15s}
+.mbtn:hover{border-color:var(--gold)}.mbtn.on{border-color:var(--gold);background:rgba(200,168,130,0.08)}
+.mico{font-size:1.2rem}.mlbl{font-size:0.68rem;font-weight:700;color:var(--t1);text-transform:uppercase;letter-spacing:0.04em}
+.szgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.szbtn{padding:9px 5px;border:1px solid var(--bd);border-radius:8px;background:var(--bg3);cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all 0.15s}
+.szbtn:hover{border-color:var(--gold)}.szbtn.on{border-color:var(--gold);background:rgba(200,168,130,0.08)}
+.szdim{font-size:0.8rem;font-weight:800;color:var(--gold2)}.szn{font-size:0.62rem;color:var(--t2);font-weight:600;text-transform:uppercase}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pbtn{padding:9px 5px;border:1px solid var(--bd);border-radius:8px;background:var(--bg3);cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.15s}
+.pbtn:hover{border-color:var(--gold)}.pbtn.on{border-color:var(--gold);background:rgba(200,168,130,0.08)}
+.psw{width:30px;height:15px;border-radius:3px}.pn{font-size:0.64rem;font-weight:700;color:var(--t1);text-transform:uppercase}
+.upz{border:2px dashed var(--bd2);border-radius:12px;padding:32px 20px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg3)}
+.upz:hover,.upz.drag{border-color:var(--gold);background:rgba(200,168,130,0.05)}
+.upz.has{border-color:var(--green);background:rgba(76,175,106,0.06)}
+.btn{padding:11px 20px;border-radius:9px;font-family:inherit;font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.2s;border:none;display:inline-flex;align-items:center;gap:7px}
+.btn-p{background:linear-gradient(135deg,var(--rust),var(--rust2));color:#fff;width:100%;justify-content:center;padding:14px;font-size:0.95rem;margin-top:4px}
+.btn-p:hover{background:linear-gradient(135deg,var(--rust2),var(--gold));box-shadow:0 4px 16px rgba(139,94,60,0.4)}
+.btn-p:disabled{opacity:0.5;cursor:not-allowed}
+.btn-s{background:var(--bg3);color:var(--gold);border:1px solid var(--bd2)}.btn-s:hover{border-color:var(--gold)}
+.btn-g{background:transparent;color:var(--t2);border:1px solid var(--bd)}.btn-g:hover{border-color:var(--t2);color:var(--t1)}
+.btn-ok{background:rgba(76,175,106,0.14);color:var(--green);border:1px solid rgba(76,175,106,0.3)}
+.bsm{padding:6px 12px;font-size:0.76rem}
+.ebar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.err{background:rgba(207,102,121,0.12);border:1px solid rgba(207,102,121,0.4);border-radius:8px;padding:9px 13px;color:var(--red);font-size:0.82rem;margin-top:9px;display:none}
+.pwrap{text-align:center;padding:50px 18px}
+.psp{font-size:2.8rem;animation:spin 3s linear infinite;display:inline-block;margin-bottom:12px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.ptit{font-size:1.2rem;font-weight:800;color:var(--gold2);margin-bottom:7px}
+.pmsg{color:var(--t2);font-size:0.86rem;margin-bottom:18px;min-height:18px}
+.ptrack{background:var(--bg3);border-radius:20px;height:4px;max-width:240px;margin:0 auto 12px;overflow:hidden}
+.pbar{height:4px;background:linear-gradient(90deg,var(--rust),var(--gold));border-radius:20px;animation:prog 90s linear forwards}
+@keyframes prog{from{width:2%}to{width:96%}}
+.pnote{font-size:0.72rem;color:var(--t3)}
+.rbadge{display:inline-block;background:rgba(76,175,106,0.14);color:var(--green);font-weight:800;font-size:0.7rem;letter-spacing:0.07em;text-transform:uppercase;padding:2px 10px;border-radius:20px;margin-bottom:6px;border:1px solid rgba(76,175,106,0.3)}
+.rtit{font-size:1.6rem;font-weight:900;color:var(--gold2);margin-bottom:2px}
+.rmeta{font-size:0.78rem;color:var(--t2);margin-bottom:7px}
+.ehint{font-size:0.76rem;color:var(--gold);background:rgba(200,168,130,0.08);border:1px solid var(--bd);border-radius:7px;padding:6px 11px;display:inline-block;margin-bottom:14px}
+.acclist{display:flex;flex-direction:column;gap:7px}
+.acc{border:1px solid var(--bd);border-radius:11px;overflow:hidden}
+.acch{width:100%;display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--bg2);border:none;cursor:pointer;font-family:inherit;text-align:left;transition:background 0.15s}
+.acch:hover{background:var(--bg3)}
+.acico{font-size:0.9rem}.actit{font-weight:700;font-size:0.86rem;color:var(--t1);flex:1}
+.acchev{color:var(--gold);font-size:0.9rem;transition:transform 0.2s}
+.accb{padding:0;background:var(--bg);display:none}
+.stb{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.edbadge{display:none;background:rgba(200,168,130,0.14);color:var(--gold);font-size:0.66rem;font-weight:800;padding:2px 7px;border-radius:20px;border:1px solid var(--bd)}
+.scc{padding:13px 15px}
+[contenteditable="true"]{outline:none;border-radius:3px;cursor:text;transition:background 0.15s}
+[contenteditable="true"]:hover{background:rgba(200,168,130,0.06)}
+[contenteditable="true"]:focus{background:rgba(200,168,130,0.10);box-shadow:0 0 0 2px rgba(200,168,130,0.18)}
+.story-paras p{font-size:0.86rem;line-height:1.88;color:var(--t1);margin-bottom:8px;padding:2px 4px;display:block}
+.pblk{border-left:2px solid var(--rust2);padding:9px 12px;margin-bottom:8px;background:var(--bg2);border-radius:0 7px 7px 0}
+.pfw{font-size:0.66rem;color:var(--rust2);font-weight:800;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:2px}
+.ptxt{font-weight:700;font-size:0.85rem;color:var(--t1);padding:2px 3px}
+.arow{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.arow:last-child{border-bottom:none}
+.adot{width:6px;height:6px;border-radius:50%;background:var(--rust2);flex-shrink:0;margin-top:5px}
+.amain{font-weight:700;font-size:0.88rem;color:var(--gold2);padding:2px 3px}
+.aconn{font-size:0.72rem;color:var(--t2);margin-top:1px;padding:2px 3px}
+.vrow{padding:9px 0;border-bottom:1px solid var(--bd)}.vrow:last-child{border-bottom:none}
+.vname{font-weight:800;font-size:0.88rem;color:var(--gold2);margin-bottom:2px;padding:2px 3px}
+.vdef{font-size:0.78rem;color:var(--t2);margin-bottom:2px;padding:2px 3px}
+.vmom{font-size:0.78rem;color:var(--rust2);font-style:italic;margin-bottom:2px;padding:2px 3px}
+.vq{font-size:0.78rem;color:var(--t1);font-weight:600;padding:2px 3px}
+.ibox{background:var(--bg2);border-radius:7px;padding:9px 13px;font-size:0.82rem;color:var(--t2);line-height:1.7;margin-bottom:9px}
+.wbox{background:rgba(207,102,121,0.08);border-left:2px solid var(--red);border-radius:0 5px 5px 0;padding:7px 11px;font-size:0.78rem;color:var(--t2);margin-top:7px}
+.sitem{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--bg2);border:1px solid var(--bd);border-radius:7px;font-size:0.82rem;color:var(--t1);margin-bottom:4px}
+.sck{color:var(--green);font-size:0.85rem}
+.certprev{text-align:center;padding:18px;background:var(--bg2);border:1px solid var(--bd2);border-radius:11px}
+.gqb{padding:8px 0;border-bottom:1px solid var(--bd)}.gqb:last-child{border-bottom:none}
+.gqt{font-size:0.68rem;font-weight:800;color:var(--rust2);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1px}
+.gclin{font-size:0.74rem;color:var(--t3);font-style:italic;margin-top:2px;padding:2px 3px}
+@media(max-width:560px){.fg2{grid-template-columns:1fr}.szgrid{grid-template-columns:repeat(2,1fr)}.tgrid{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}.pgrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hdr">
+  <div class="logo">📖</div>
+  <div class="htitle">Adult Therapeutic Studio</div>
+  <div class="hsub">Rooted In Hope Therapy &nbsp;·&nbsp; Doreatha Page, LPC</div>
+  <div class="hdiv"></div>
+</div>
+
+<div class="snav">
+  <button class="sn active" id="nav1" onclick="goStep(1)"><span class="ico">✨</span><span class="lbl">Story</span></button>
+  <span class="sarr">›</span>
+  <button class="sn locked" id="nav2" onclick="goStep(2)"><span class="ico">📚</span><span class="lbl">Print Studio</span></button>
+  <span class="sarr">›</span>
+  <button class="sn locked" id="nav3" onclick="goStep(3)"><span class="ico">📝</span><span class="lbl">Workbook</span></button>
+</div>
+
+<!-- STEP 1 -->
+<div id="step1">
+  <div id="s1a"><!-- setup -->
+
+    <!-- API Key -->
+    <div class="card">
+      <div class="ctit">🔑 Anthropic API Key</div>
+      <div style="font-size:0.78rem;color:var(--t2);margin-bottom:10px">Stored only in this browser. Sent directly to Anthropic — nowhere else.</div>
+      <div style="display:flex;gap:7px;margin-bottom:7px">
+        <input type="password" id="apiKey" placeholder="sk-ant-api03-..." oninput="saveKey(this.value)" style="flex:1"/>
+        <button class="btn btn-s bsm" onclick="toggleKey()">Show</button>
+        <button class="btn btn-s bsm" onclick="testKey()">Test</button>
+      </div>
+      <div id="kstat" style="font-size:0.74rem;color:var(--t2)">No key saved</div>
+    </div>
+
+    <!-- Age Tier -->
+    <div class="card">
+      <div class="ctit">Age Group</div>
+      <div class="tgrid">
+        <button class="tbtn" data-tier="young-adult" onclick="selTier(this)"><span class="tr">18 – 25</span><span class="tl">Young Adult</span><span class="tn">Identity · Launching</span></button>
+        <button class="tbtn on" data-tier="established" onclick="selTier(this)"><span class="tr">26 – 40</span><span class="tl">Established Adult</span><span class="tn">Career · Burnout</span></button>
+        <button class="tbtn" data-tier="midlife" onclick="selTier(this)"><span class="tr">41 – 55</span><span class="tl">Midlife</span><span class="tn">Reinvention · Legacy</span></button>
+        <button class="tbtn" data-tier="seasoned" onclick="selTier(this)"><span class="tr">56 – 62</span><span class="tl">Seasoned Adult</span><span class="tn">Retirement · Purpose</span></button>
+      </div>
+    </div>
+
+    <!-- Story Details -->
+    <div class="card">
+      <div class="ctit">Story Details</div>
+      <div class="fg"><label>Book Title</label><input type="text" id="bookTitle" placeholder='"The Quiet Pivot" or "Enough As I Am"'/></div>
+      <div class="fg2">
+        <div class="fg"><label>Therapeutic Theme</label>
+          <select id="theme">
+            <optgroup label="Mood &amp; Stress"><option>Anxiety &amp; Stress Management</option><option>Depression &amp; Mood</option><option>Burnout &amp; Recovery</option><option>Emotional Regulation</option><option>Anger Management</option></optgroup>
+            <optgroup label="Trauma &amp; Grief"><option>Trauma &amp; PTSD</option><option>Grief &amp; Loss</option><option>Forgiveness</option></optgroup>
+            <optgroup label="Identity &amp; Relationships"><option>Self-Worth &amp; Identity</option><option>Boundaries &amp; Communication</option><option>Codependency</option><option>Loneliness &amp; Connection</option></optgroup>
+            <optgroup label="Life Transitions"><option>Career Transitions</option><option>Divorce &amp; Separation</option><option>Parenthood Challenges</option><option>Retirement &amp; Purpose</option></optgroup>
+            <optgroup label="Wellness"><option>Mindfulness &amp; Meditation</option><option>Gratitude Practice</option><option>Addiction Recovery</option><option>Chronic Illness Coping</option><option>Financial Stress</option></optgroup>
+          </select>
+        </div>
+        <div class="fg"><label>Protagonist Name</label><input type="text" id="protagonist" placeholder='"Maya" or "Dr. Chen"'/></div>
+      </div>
+    </div>
+
+    <!-- Inspiration Mode -->
+    <div class="card">
+      <div class="ctit">Story Inspiration</div>
+      <div class="mgrid">
+        <button class="mbtn on" data-mode="theme" onclick="selMode(this)"><span class="mico">🎯</span><span class="mlbl">Theme Only</span></button>
+        <button class="mbtn" data-mode="scenario" onclick="selMode(this)"><span class="mico">✍️</span><span class="mlbl">Write Scenario</span></button>
+        <button class="mbtn" data-mode="image" onclick="selMode(this)"><span class="mico">🖼️</span><span class="mlbl">Upload Image</span></button>
+      </div>
+      <div id="mscenario" style="display:none"><label>Describe the scenario</label><textarea id="scenarioText" placeholder="e.g. A 38-year-old woman who just quit her job after 6 years..."></textarea></div>
+      <div id="mimage" style="display:none">
+        <div class="upz" id="upz" onclick="document.getElementById('imgInput').click()" ondrop="dropImg(event)" ondragover="e=>e.preventDefault()">
+          <div style="font-size:2rem;margin-bottom:8px" id="upico">🖼️</div>
+          <div style="font-weight:700;font-size:0.88rem;color:var(--gold2);margin-bottom:3px" id="uptit">Click or drag & drop</div>
+          <div style="font-size:0.74rem;color:var(--t2)">JPG, PNG, WebP · Max 50MB</div>
+        </div>
+        <input type="file" id="imgInput" accept="image/*" style="display:none" onchange="loadImg(event)"/>
+      </div>
+    </div>
+
+    <div id="s1err" class="err"></div>
+    <button class="btn btn-p" onclick="genStory()">✨ Generate Story</button>
+  </div>
+
+  <div id="s1b" style="display:none"><!-- generating -->
+    <div class="card pwrap">
+      <div class="psp">✨</div>
+      <div class="ptit">Writing Your Story…</div>
+      <div class="pmsg" id="s1msg">Opening the narrative…</div>
+      <div class="ptrack"><div class="pbar"></div></div>
+      <div class="pnote">30–60 seconds · Please don't close this tab</div>
+    </div>
+  </div>
+
+  <div id="s1c" style="display:none"><!-- result -->
+    <div style="margin-bottom:18px">
+      <div class="rbadge">✅ Story Ready</div>
+      <div class="rtit" id="s1tit"></div>
+      <div class="rmeta" id="s1meta"></div>
+      <div class="ehint">✏️ Click any text to edit before printing</div>
+    </div>
+    <div class="ebar">
+      <button class="btn btn-ok bsm" onclick="goStep(2)">📚 Send to Print Studio →</button>
+      <button class="btn btn-s bsm" onclick="dlJson(ST,'story')">📦 Download JSON</button>
+      <button class="btn btn-g bsm" onclick="reset1()">↩ Start Over</button>
+    </div>
+    <div class="acclist" id="s1acc"></div>
+  </div>
+</div><!-- /step1 -->
+
+<!-- STEP 2 -->
+<div id="step2" style="display:none">
+  <div class="card glow">
+    <div class="ctit">Story Loaded</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div><div style="font-size:1.1rem;font-weight:800;color:var(--gold2)" id="s2tit"></div><div style="font-size:0.78rem;color:var(--t2)" id="s2meta"></div></div>
+      <button class="btn btn-g bsm" onclick="goStep(1)">← Change</button>
+    </div>
+    <div id="s2secs"></div>
+  </div>
+  <div class="card">
+    <div class="ctit">Color Palette</div>
+    <div class="pgrid">
+      <button class="pbtn on" data-pal="earth" onclick="selPal(this)"><div class="psw" style="background:linear-gradient(135deg,#8b5e3c,#c8a882)"></div><span class="pn">Earth</span></button>
+      <button class="pbtn" data-pal="sage" onclick="selPal(this)"><div class="psw" style="background:linear-gradient(135deg,#5a7a5a,#a8c8a0)"></div><span class="pn">Sage</span></button>
+      <button class="pbtn" data-pal="slate" onclick="selPal(this)"><div class="psw" style="background:linear-gradient(135deg,#3a4a5a,#7a9ab0)"></div><span class="pn">Slate</span></button>
+      <button class="pbtn" data-pal="warm" onclick="selPal(this)"><div class="psw" style="background:linear-gradient(135deg,#c8907a,#f0d4c0)"></div><span class="pn">Warm</span></button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctit">KDP Print Size</div>
+    <div class="szgrid">
+      <button class="szbtn on" data-sz="8.5x11" onclick="selSz(this,'book')"><span class="szdim">8.5×11"</span><span class="szn">Standard</span></button>
+      <button class="szbtn" data-sz="7x10" onclick="selSz(this,'book')"><span class="szdim">7×10"</span><span class="szn">Mid-size</span></button>
+      <button class="szbtn" data-sz="6x9" onclick="selSz(this,'book')"><span class="szdim">6×9"</span><span class="szn">Journal</span></button>
+      <button class="szbtn" data-sz="5.5x8.5" onclick="selSz(this,'book')"><span class="szdim">5.5×8.5"</span><span class="szn">Compact</span></button>
+    </div>
+  </div>
+  <div class="ebar" style="margin-top:4px">
+    <button class="btn btn-p" style="flex:1;margin-top:0" onclick="printBook()">🖨️ Print / Save Story PDF</button>
+    <button class="btn btn-s" onclick="dlBookHtml()">💾 HTML</button>
+  </div>
+  <button class="btn btn-ok" style="width:100%;justify-content:center;padding:13px;margin-top:8px" onclick="goStep(3)">📝 Generate Companion Workbook →</button>
+</div><!-- /step2 -->
+
+<!-- STEP 3 -->
+<div id="step3" style="display:none">
+  <div id="s3a">
+    <div class="card glow" id="s3sum"></div>
+    <div class="card">
+      <div class="ctit">KDP Print Size (Workbook)</div>
+      <div class="szgrid" id="s3szgrid">
+        <button class="szbtn on" data-sz="8.5x11" onclick="selSz(this,'wb')"><span class="szdim">8.5×11"</span><span class="szn">Standard</span></button>
+        <button class="szbtn" data-sz="7x10" onclick="selSz(this,'wb')"><span class="szdim">7×10"</span><span class="szn">Mid-size</span></button>
+        <button class="szbtn" data-sz="6x9" onclick="selSz(this,'wb')"><span class="szdim">6×9"</span><span class="szn">Journal</span></button>
+        <button class="szbtn" data-sz="5.5x8.5" onclick="selSz(this,'wb')"><span class="szdim">5.5×8.5"</span><span class="szn">Compact</span></button>
+      </div>
+    </div>
+    <div id="s3err" class="err"></div>
+    <button class="btn btn-p" onclick="genWorkbook()" id="s3genbtn">📝 Generate Workbook</button>
+    <button class="btn btn-s" onclick="genWorkbook()" id="s3retrybtn" style="display:none;width:100%;justify-content:center;margin-top:8px">🔄 Retry Workbook Generation</button>
+  </div>
+
+  <div id="s3b" style="display:none">
+    <div class="card pwrap">
+      <div class="psp">📝</div>
+      <div class="ptit">Building Your Workbook…</div>
+      <div class="pmsg" id="s3msg">Setting the clinical foundation…</div>
+      <div class="ptrack"><div class="pbar"></div></div>
+      <div class="pnote">45–90 seconds · Please don't close this tab</div>
+    </div>
+  </div>
+
+  <div id="s3c" style="display:none">
+    <div style="margin-bottom:18px">
+      <div class="rbadge">✅ Workbook Ready</div>
+      <div class="rtit" id="s3tit"></div>
+      <div class="rmeta" id="s3meta"></div>
+      <div class="ehint">✏️ Click any text to edit before printing</div>
+    </div>
+    <div class="ebar">
+      <button class="btn btn-p" style="width:auto;margin-top:0;padding:10px 18px" onclick="printWb()">🖨️ Print / Save Workbook PDF</button>
+      <button class="btn btn-s bsm" onclick="dlWbHtml()">💾 HTML</button>
+      <button class="btn btn-s bsm" onclick="dlJson(WB,'workbook')">📦 JSON</button>
+      <button class="btn btn-g bsm" onclick="goStep(2)">← Print Studio</button>
+    </div>
+    <div class="acclist" id="s3acc"></div>
+  </div>
+</div><!-- /step3 -->
+
+</div><!-- /app -->
+<script>
+// ── STATE ───────────────────────────────────────────────────────
+const S={tier:'established',mode:'theme',bookSz:'8.5x11',wbSz:'8.5x11',pal:'earth',imgB64:null,imgMime:null};
+let ST=null, WB=null;
+
+const TL={'young-adult':'Young Adult (18–25)','established':'Established Adult (26–40)','midlife':'Midlife (41–55)','seasoned':'Seasoned Adult (56–62)'};
+const S1M=['Opening the narrative…','Drafting the story…','Crafting internal monologue…','Building discussion questions…','Generating reflection prompts…','Adding vocabulary of emotion…','Finishing up…'];
+const S3M=['Setting the clinical foundation…','Writing guided reflections…','Crafting affirmations…','Exploring values…','Building coping activity…','Writing facilitator guide…','Preparing the certificate…','Almost ready…'];
+
+// ── NAV ─────────────────────────────────────────────────────────
+function goStep(n){
+  if(n===2&&!ST)return; if(n===3&&!ST)return;
+  ['step1','step2','step3'].forEach((id,i)=>document.getElementById(id).style.display=i+1===n?'':'none');
+  ['nav1','nav2','nav3'].forEach((id,i)=>{
+    const b=document.getElementById(id); b.className='sn';
+    if(i+1===n) b.classList.add('active');
+    else if(ST&&i<2) b.classList.add('done');
+    else if(!ST&&i>0) b.classList.add('locked');
+  });
+  if(n===2) fillStudio(); if(n===3) fillWbSetup();
+  window.scrollTo(0,0);
+}
+function s1stage(s){['s1a','s1b','s1c'].forEach(x=>document.getElementById(x).style.display=x===s?'':'none');}
+function s3stage(s){['s3a','s3b','s3c'].forEach(x=>document.getElementById(x).style.display=x===s?'':'none');}
+
+// ── SELECTORS ───────────────────────────────────────────────────
+function selTier(b){document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.tier=b.dataset.tier;}
+function selMode(b){
+  document.querySelectorAll('.mbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.mode=b.dataset.mode;
+  document.getElementById('mscenario').style.display=S.mode==='scenario'?'':'none';
+  document.getElementById('mimage').style.display=S.mode==='image'?'':'none';
+}
+function selPal(b){document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.pal=b.dataset.pal;}
+function selSz(b,t){
+  const grp=t==='book'?document.querySelectorAll('#step2 .szbtn'):document.querySelectorAll('#s3szgrid .szbtn');
+  grp.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  if(t==='book') S.bookSz=b.dataset.sz; else S.wbSz=b.dataset.sz;
+}
+
+// ── IMAGE ────────────────────────────────────────────────────────
+function loadImg(e){const f=e.target.files[0];if(f)readImg(f);}
+function dropImg(e){e.preventDefault();const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))readImg(f);}
+function readImg(f){
+  if(f.size>50*1024*1024){alert('Image must be under 50MB');return;}
+  const r=new FileReader();
+  r.onload=ev=>{S.imgB64=ev.target.result.split(',')[1];S.imgMime=f.type;
+    document.getElementById('upico').textContent='✅';
+    document.getElementById('uptit').textContent=f.name;
+    document.getElementById('upz').classList.add('has');};
+  r.readAsDataURL(f);
+}
+
+// ── API KEY ──────────────────────────────────────────────────────
+function saveKey(v){
+  const s=document.getElementById('kstat');
+  if(v.startsWith('sk-ant-')){localStorage.setItem('ak',v);s.textContent='✅ Key saved';s.style.color='var(--green)';}
+  else if(v.length>0){s.textContent='⚠️ Should start with sk-ant-...';s.style.color='#f5a623';}
+  else{s.textContent='No key saved';s.style.color='var(--t2)';}
+}
+function toggleKey(){const i=document.getElementById('apiKey');i.type=i.type==='password'?'text':'password';}
+async function testKey(){
+  const key=localStorage.getItem('ak'),s=document.getElementById('kstat');
+  if(!key){s.textContent='⚠️ Enter your key first';s.style.color='#f5a623';return;}
+  s.textContent='⏳ Testing…';s.style.color='var(--t2)';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:10,messages:[{role:'user',content:'Hi'}]})});
+    if(r.status===200){s.textContent='✅ Key works — ready to generate!';s.style.color='var(--green)';}
+    else if(r.status===401){s.textContent='❌ Invalid key';s.style.color='var(--red)';}
+    else if(r.status===403){s.textContent='❌ Billing not enabled — visit console.anthropic.com';s.style.color='var(--red)';}
+    else{s.textContent='Status '+r.status+' — try generating anyway';s.style.color='#f5a623';}
+  }catch(e){s.textContent='❌ CORS blocked — needs a server. Use Netlify Drop (see below)';s.style.color='var(--red)';
+    console.error(e);}
+}
+window.addEventListener('DOMContentLoaded',()=>{
+  const k=localStorage.getItem('ak');
+  if(k){document.getElementById('apiKey').value=k;document.getElementById('kstat').textContent='✅ Key saved';document.getElementById('kstat').style.color='var(--green)';}
+});
+
+// ── GENERATE STORY ───────────────────────────────────────────────
+async function genStory(){
+  const title=document.getElementById('bookTitle').value.trim();
+  const theme=document.getElementById('theme').value;
+  const prot=document.getElementById('protagonist').value.trim();
+  const err=document.getElementById('s1err');
+  if(!title){showErr(err,'Please enter a book title.');return;}
+  if(!prot){showErr(err,'Please enter a protagonist name.');return;}
+  if(S.mode==='image'&&!S.imgB64){showErr(err,'Please upload an image.');return;}
+  err.style.display='none';
+  const key=localStorage.getItem('ak');
+  if(!key){showErr(err,'Please enter your Anthropic API key at the top.');return;}
+  s1stage('s1b');
+  const tick=ticker('s1msg',S1M,7000);
+  try{
+    const uc=[];
+    if(S.mode==='image'&&S.imgB64) uc.push({type:'image',source:{type:'base64',media_type:S.imgMime,data:S.imgB64}});
+    const scen=S.mode==='scenario'?document.getElementById('scenarioText').value:'';
+    uc.push({type:'text',text:`Generate the complete adult therapeutic story for "${title}". Protagonist: ${prot}. Age: ${S.tier}. Theme: ${theme}. Use the generate_adult_story tool. Fill every single field with complete specific content — no placeholders.`});
+
+    const TOOL={name:'generate_adult_story',description:'Generate adult therapeutic narrative',input_schema:{type:'object',
+      required:['title','chapterTitle','tagline','protagonist','storyText','discussionQuestions','reflectionPrompts','vocabularyOfEmotion','therapeuticNote','contentWarnings'],
+      properties:{title:{type:'string'},chapterTitle:{type:'string'},tagline:{type:'string'},
+        protagonist:{type:'object',properties:{name:{type:'string'},situation:{type:'string'},internalConflict:{type:'string'}}},
+        storyText:{type:'string'},
+        discussionQuestions:{type:'array',minItems:5,maxItems:6,items:{type:'string'}},
+        reflectionPrompts:{type:'array',minItems:3,maxItems:4,items:{type:'object',properties:{prompt:{type:'string'},framework:{type:'string'}}}},
+        vocabularyOfEmotion:{type:'array',minItems:5,maxItems:7,items:{type:'object',properties:{word:{type:'string'},definition:{type:'string'},usedWhen:{type:'string'}}}},
+        therapeuticNote:{type:'string'},contentWarnings:{type:'array',items:{type:'string'}}}}};
+
+    const WC={'young-adult':'1000–1200','established':'1200–1500','midlife':'1400–1700','seasoned':'1200–1500'};
+    const STYLE={'young-adult':'Candid first-person voice. Character at a crossroads — identity, launch, first real failure.','established':'Close third or first person. Character balancing competing roles. A moment where the mask slips.','midlife':'Rich internal landscape. Character confronting what they built vs what they still want.','seasoned':'Reflective, lyrical. Character integrating a life — losses, gifts, unfinished things.'};
+    const sys=`You are a narrative therapist and literary author writing a therapeutic adult story for Rooted In Hope Therapy.
+BOOK: "${title}" | PROTAGONIST: ${prot} | AGE TIER: ${S.tier} | THEME: ${theme}
+${scen?'SCENARIO: '+scen:''}
+Word count: ${WC[S.tier]||'1200–1500'} words — meet this target.
+Style: ${STYLE[S.tier]||STYLE.established}
+Rules: Open in medias res. Include 2+ passages of internal monologue showing ambivalence. Show a turning point — shift in perception not tidy resolution. Use concrete sensory detail. Avoid clinical vocabulary.
+Discussion questions: 5–6, each referencing a specific story moment.
+Reflection prompts: 3–4, each labeled with framework (CBT / ACT / DBT / Narrative Therapy).
+Vocabulary of emotion: 5–7 words with adult-level definitions and story moment references.`;
+
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:8000,tools:[TOOL],tool_choice:{type:'tool',name:'generate_adult_story'},system:sys,messages:[{role:'user',content:uc}]})});
+    clearInterval(tick);
+    if(!r.ok){const t=await r.text();throw new Error('API '+r.status+': '+t.slice(0,200));}
+    const d=await r.json();
+    const tu=d.content?.find(b=>b.type==='tool_use');
+    if(!tu?.input) throw new Error('No tool response — check console for details');
+    ST={...tu.input,bookTitle:title,theme,protagonist:prot,ageTier:S.tier};
+    renderStory(ST); s1stage('s1c');
+    document.getElementById('nav2').className='sn';
+    document.getElementById('nav3').className='sn';
+  }catch(e){clearInterval(tick);s1stage('s1a');showErr(err,'❌ '+e.message);console.error(e);}
+}
+
+function renderStory(s){
+  document.getElementById('s1tit').textContent=s.title;
+  document.getElementById('s1meta').textContent=`${TL[s.ageTier]||s.ageTier} · ${s.theme} · ${(s.storyText||'').split(/\s+/).length} words`;
+  const ac=document.getElementById('s1acc'); ac.innerHTML='';
+  ac.appendChild(mkAcc('📖',`Story — "${s.chapterTitle||s.title}"`,()=>{
+    const ps=(s.storyText||'').split(/\n+/).filter(Boolean).map(p=>`<p contenteditable="true" oninput="markEd(this)">${p}</p>`).join('');
+    return `<div class="story-paras">${ps}</div>`;},true));
+  ac.appendChild(mkAcc('💭',`Discussion Questions (${(s.discussionQuestions||[]).length})`,()=>
+    (s.discussionQuestions||[]).map((q,i)=>`<div style="display:flex;gap:7px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:0.84rem"><span style="color:var(--rust2);font-weight:800;min-width:16px">${i+1}.</span><span contenteditable="true" oninput="markEd(this)">${q}</span></div>`).join('')));
+  ac.appendChild(mkAcc('✍️','Reflection Prompts',()=>
+    (s.reflectionPrompts||[]).map(p=>`<div class="pblk"><div class="pfw">${p.framework}</div><div class="ptxt" contenteditable="true" oninput="markEd(this)">${p.prompt}</div></div>`).join('')));
+  ac.appendChild(mkAcc('🧠','Vocabulary of Emotion',()=>
+    (s.vocabularyOfEmotion||[]).map(v=>`<div style="padding:7px 0;border-bottom:1px solid var(--bd)"><div style="font-weight:800;font-size:0.86rem;color:var(--gold2)" contenteditable="true" oninput="markEd(this)">${v.word}</div><div style="font-size:0.78rem;color:var(--t2);margin-top:2px" contenteditable="true" oninput="markEd(this)">${v.definition}</div><div style="font-size:0.74rem;color:var(--rust2);font-style:italic;margin-top:1px">${v.usedWhen}</div></div>`).join('')));
+  ac.appendChild(mkAcc('🩺','Therapeutic Note',()=>`<div class="ibox" contenteditable="true" oninput="markEd(this)">${s.therapeuticNote||''}</div>${(s.contentWarnings||[]).length?`<div class="wbox">⚠️ ${s.contentWarnings.join(', ')}</div>`:''}`));
+}
+
+function reset1(){ST=null;s1stage('s1a');goStep(1);}
+
+// ── STEP 2 ───────────────────────────────────────────────────────
+const BSECS=[{ico:'📗',l:'Cover'},{ico:'📖',l:'Story'},{ico:'💭',l:'Discussion Questions'},{ico:'✍️',l:'Reflection Prompts'},{ico:'🧠',l:'Vocabulary of Emotion'},{ico:'🩺',l:'Therapeutic Note'},{ico:'✍️',l:'About the Author'},{ico:'📕',l:'Back Cover'}];
+function fillStudio(){
+  if(!ST)return;
+  document.getElementById('s2tit').textContent=ST.title;
+  document.getElementById('s2meta').textContent=`${TL[ST.ageTier]||ST.ageTier} · ${ST.theme} · ${(ST.storyText||'').split(/\s+/).length} words`;
+  document.getElementById('s2secs').innerHTML=BSECS.map(s=>`<div class="sitem"><span class="sck">✓</span>${s.ico} ${s.l}</div>`).join('');
+}
+function fillWbSetup(){
+  if(!ST)return;
+  document.getElementById('s3sum').innerHTML=`<div class="ctit">Generating Workbook For</div><strong style="color:var(--gold2);font-size:1rem">${ST.title}</strong><br><span style="font-size:0.84rem;color:var(--t2)">${TL[ST.ageTier]||ST.ageTier} · ${ST.theme}</span>`;
+}
+function printBook(){if(!ST)return;openPrint(buildBook(ST,S.bookSz,S.pal));}
+function dlBookHtml(){if(!ST)return;dlF(buildBook(ST,S.bookSz,S.pal),ST.title.replace(/\s+/g,'_')+'_story.html','text/html');}
+
+// ── GENERATE WORKBOOK ────────────────────────────────────────────
+async function genWorkbook(){
+  if(!ST)return;
+  const err=document.getElementById('s3err');err.style.display='none';
+  const key=localStorage.getItem('ak');
+  if(!key){showErr(err,'Please enter your API key in Step 1.');return;}
+  s3stage('s3b');
+  const tick=ticker('s3msg',S3M,8000);
+  try{
+    const WTOOL={name:'generate_adult_workbook',description:'Generate complete adult therapeutic workbook',input_schema:{type:'object',
+      required:['disclaimer','frontMatter','guidedReflection','affirmations','valuesExploration','copingActivity','facilitatorGuide','certificate','pageFooters'],
+      properties:{
+        disclaimer:{type:'object',properties:{title:{type:'string'},body:{type:'string'},professionalNote:{type:'string'},contraindications:{type:'string'}}},
+        frontMatter:{type:'object',properties:{aboutThisWorkbook:{type:'string'},howToUse:{type:'array',items:{type:'string'}},sections:{type:'array',items:{type:'object',properties:{icon:{type:'string'},title:{type:'string'},description:{type:'string'},framework:{type:'string'}}}}}},
+        guidedReflection:{type:'object',properties:{intro:{type:'string'},prompts:{type:'array',minItems:6,maxItems:6,items:{type:'object',properties:{prompt:{type:'string'},framework:{type:'string'},followUp:{type:'string'}}}}}},
+        affirmations:{type:'array',minItems:5,maxItems:5,items:{type:'object',properties:{text:{type:'string'},storyConnection:{type:'string'}}}},
+        valuesExploration:{type:'array',minItems:5,maxItems:5,items:{type:'object',properties:{value:{type:'string'},definition:{type:'string'},storyMoment:{type:'string'},personalReflection:{type:'string'}}}},
+        copingActivity:{type:'object',properties:{type:{type:'string'},title:{type:'string'},instruction:{type:'string'},content:{type:'object'}}},
+        facilitatorGuide:{type:'object',properties:{sessionNotes:{type:'string'},learningObjectives:{type:'array',items:{type:'string'}},discussionQuestions:{type:'array',minItems:5,maxItems:5,items:{type:'object',properties:{question:{type:'string'},type:{type:'string'},clinicalNote:{type:'string'}}}},extensionActivities:{type:'array',items:{type:'string'}},referralNote:{type:'string'}}},
+        certificate:{type:'object',properties:{title:{type:'string'},completionText:{type:'string'},bookLabel:{type:'string'},forText:{type:'string'},badges:{type:'array',minItems:3,maxItems:3,items:{type:'string'}}}},
+        pageFooters:{type:'object',properties:{disclaimer:{type:'string'},frontMatter:{type:'string'},reflection:{type:'string'},affirmations:{type:'string'},values:{type:'string'},coping:{type:'string'},facilitator:{type:'string'},certificate:{type:'string'}}}
+      }}};
+
+    const sys=`You are a licensed clinical content writer for Rooted In Hope Therapy / Doreatha Page, LPC.
+BOOK: "${ST.title}" | THEME: ${ST.theme} | AGE: ${ST.ageTier}
+STORY OPENING: ${(ST.storyText||'').slice(0,500)}…
+
+Generate a complete adult therapeutic workbook. Rules:
+- Every storyConnection / storyMoment field must name a SPECIFIC scene from the story above — never generic
+- Affirmations start with: I am / I choose / I trust / I release / I deserve — grounded, not toxic-positive
+- Guided reflection: 6 prompts — CBT cognitive pattern, ACT values, DBT emotional processing, story bridge, behavioral intention, growth/legacy
+- Facilitator guide: clinicalNote on every discussion question. sessionNotes for 50-min individual or 90-min group
+- Page footers: warm, professional, 5–10 words, no emojis
+- Disclaimer must name contraindications explicitly`;
+
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:12000,tools:[WTOOL],tool_choice:{type:'tool',name:'generate_adult_workbook'},system:sys,messages:[{role:'user',content:`Generate the complete workbook for "${ST.title}". Every field must contain real specific content tied to the story. No placeholders anywhere.`}]})});
+    clearInterval(tick);
+    if(!r.ok){const t=await r.text();throw new Error('API '+r.status+': '+t.slice(0,200));}
+    const d=await r.json();
+    console.log('Workbook API stop_reason:',d.stop_reason,'content blocks:',d.content?.length);
+    if(d.stop_reason==='max_tokens') throw new Error('Response cut off (too long). Please try again — occasionally the workbook needs a second attempt.');
+    const tu=d.content?.find(b=>b.type==='tool_use');
+    if(!tu?.input) throw new Error('No tool data returned — check browser console (F12) for the raw response.');
+    const inp=tu.input;
+    if(!inp.guidedReflection&&!inp.affirmations&&!inp.disclaimer) throw new Error('Workbook data came back empty — API response may have been truncated. Please try again.');
+    WB={...inp,bookTitle:ST.title,theme:ST.theme,ageTier:ST.ageTier};
+    try{renderWorkbook(WB);}catch(re){console.error('renderWorkbook threw:',re);throw new Error('Workbook generated OK but failed to display: '+re.message);}
+    s3stage('s3c');
+  }catch(e){clearInterval(tick);s3stage('s3a');showErr(err,'❌ '+e.message);console.error(e);const rb=document.getElementById('s3retrybtn');if(rb)rb.style.display='flex';}
+}
+
+function renderWorkbook(wb){
+  document.getElementById('s3tit').textContent=wb.bookTitle+' — Companion Workbook';
+  document.getElementById('s3meta').textContent=`${TL[wb.ageTier]||wb.ageTier} · ${wb.theme}`;
+  const ac=document.getElementById('s3acc');ac.innerHTML='';
+  const d=wb.disclaimer||{};
+  ac.appendChild(mkAcc('⚖️','Disclaimer',()=>`<div class="ibox" contenteditable="true" oninput="markEd(this)">${d.body||''}</div>${d.professionalNote?`<div style="background:rgba(66,165,245,0.08);border-left:2px solid #42a5f5;border-radius:0 5px 5px 0;padding:7px 11px;font-size:0.78rem;color:var(--t2);margin-top:6px">🩺 ${d.professionalNote}</div>`:''} ${d.contraindications?`<div class="wbox">⚠️ <span contenteditable="true" oninput="markEd(this)">${d.contraindications}</span></div>`:''}`,true));
+  const fm=wb.frontMatter||{};
+  ac.appendChild(mkAcc('📋','About This Workbook',()=>`<div class="ibox" contenteditable="true" oninput="markEd(this)">${fm.aboutThisWorkbook||''}</div>${(fm.sections||[]).map(s=>`<div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd)"><span style="flex-shrink:0">${s.icon}</span><div><div style="font-weight:800;font-size:0.84rem;color:var(--gold2)">${s.title}</div><div style="font-size:0.76rem;color:var(--t2)" contenteditable="true" oninput="markEd(this)">${s.description}</div><div style="font-size:0.66rem;color:var(--rust2);font-weight:700">${s.framework}</div></div></div>`).join('')}`));
+  const rf=wb.guidedReflection||{};
+  ac.appendChild(mkAcc('💭',`Guided Reflection (${(rf.prompts||[]).length} prompts)`,()=>`<p style="font-size:0.82rem;color:var(--t2);font-style:italic;margin-bottom:11px" contenteditable="true" oninput="markEd(this)">${rf.intro||''}</p>${(rf.prompts||[]).map((p,i)=>`<div class="pblk"><div class="pfw">${p.framework}</div><div class="ptxt" contenteditable="true" oninput="markEd(this)">${i+1}. ${p.prompt}</div>${p.followUp?`<div style="font-size:0.76rem;color:var(--gold);font-style:italic;padding:2px 3px" contenteditable="true" oninput="markEd(this)">↳ ${p.followUp}</div>`:''}</div>`).join('')}`));
+  ac.appendChild(mkAcc('💪','Affirmations (5)',()=>(wb.affirmations||[]).map(a=>`<div class="arow"><div class="adot"></div><div><div class="amain" contenteditable="true" oninput="markEd(this)">"${a.text}"</div><div class="aconn" contenteditable="true" oninput="markEd(this)">${a.storyConnection}</div></div></div>`).join('')));
+  ac.appendChild(mkAcc('🌿','Values Exploration (5)',()=>(wb.valuesExploration||[]).map(v=>`<div class="vrow"><div class="vname" contenteditable="true" oninput="markEd(this)">◆ ${v.value}</div><div class="vdef" contenteditable="true" oninput="markEd(this)">${v.definition}</div><div class="vmom" contenteditable="true" oninput="markEd(this)">Story: ${v.storyMoment}</div><div class="vq" contenteditable="true" oninput="markEd(this)">Reflect: ${v.personalReflection}</div></div>`).join('')));
+  const c=wb.copingActivity||{};const ct=c.content||{};
+  let cb='';
+  if(c.type==='breathing-grounding'&&Array.isArray(ct.steps)) cb=(ct.steps||[]).map((s,i)=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:0.82rem"><span style="background:var(--rust);color:#fff;border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:800;flex-shrink:0">${i+1}</span><span contenteditable="true" oninput="markEd(this)">${s}</span></div>`).join('');
+  else if(Array.isArray(ct.prompts)) cb=(ct.prompts||[]).map((p,i)=>`<div style="margin-bottom:8px"><div style="font-weight:700;font-size:0.82rem;margin-bottom:3px" contenteditable="true" oninput="markEd(this)">${i+1}. ${p}</div></div>`).join('');
+  else cb=`<pre style="font-size:0.72rem;white-space:pre-wrap;color:var(--t2);background:var(--bg2);padding:9px;border-radius:7px">${JSON.stringify(ct,null,2)}</pre>`;
+  ac.appendChild(mkAcc('🧘',`Coping — ${c.title||''}`,()=>`<p style="font-size:0.82rem;color:var(--t2);margin-bottom:10px" contenteditable="true" oninput="markEd(this)">${c.instruction||''}</p>${cb}`));
+  if((wb.bonusActivities||[]).length) ac.appendChild(mkAcc('✨',`Bonus Activities (${wb.bonusActivities.length})`,()=>(wb.bonusActivities||[]).map(a=>`<div style="padding:9px 0;border-bottom:1px solid var(--bd)"><div style="font-weight:800;font-size:0.84rem;color:var(--gold2);margin-bottom:2px" contenteditable="true" oninput="markEd(this)">${a.title||a.type}</div><div style="font-size:0.8rem;color:var(--t2)" contenteditable="true" oninput="markEd(this)">${a.instruction||''}</div></div>`).join('')));
+  const g=wb.facilitatorGuide||{};
+  ac.appendChild(mkAcc('🩺','Facilitator Guide',()=>`<div class="ibox" contenteditable="true" oninput="markEd(this)">${g.sessionNotes||''}</div><div style="font-size:0.72rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin:10px 0 5px">Discussion Questions</div>${(g.discussionQuestions||[]).map(q=>`<div class="gqb"><div class="gqt">${q.type}</div><div style="font-size:0.83rem;font-weight:600" contenteditable="true" oninput="markEd(this)">${q.question}</div>${q.clinicalNote?`<div class="gclin">🩺 ${q.clinicalNote}</div>`:''}</div>`).join('')}${g.referralNote?`<div class="wbox" style="margin-top:9px">⚠️ <strong>Referral:</strong> <span contenteditable="true" oninput="markEd(this)">${g.referralNote}</span></div>`:''}`));
+  const cert=wb.certificate||{};
+  ac.appendChild(mkAcc('🏆','Certificate',()=>`<div class="certprev"><div style="font-size:1.5rem;margin-bottom:8px">🏆</div><div style="font-weight:900;font-size:0.96rem;color:var(--gold2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">${cert.title||'Certificate of Achievement'}</div><div style="font-size:0.82rem;color:var(--t1);margin-bottom:3px" contenteditable="true" oninput="markEd(this)">${cert.bookLabel||wb.bookTitle}</div><div style="font-size:0.8rem;color:var(--t2);font-style:italic;margin-bottom:10px" contenteditable="true" oninput="markEd(this)">${cert.forText||''}</div><div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">${(cert.badges||[]).map(b=>`<span style="background:var(--bg3);color:var(--gold);font-weight:700;font-size:0.74rem;padding:3px 10px;border-radius:20px;border:1px solid var(--bd)">${b}</span>`).join('')}</div></div>`));
+}
+
+function printWb(){if(!WB)return;openPrint(buildWb(WB,S.wbSz,S.pal));}
+function dlWbHtml(){if(!WB)return;dlF(buildWb(WB,S.wbSz,S.pal),WB.bookTitle.replace(/\s+/g,'_')+'_workbook.html','text/html');}
+
+// ── ACCORDION ────────────────────────────────────────────────────
+function mkAcc(ico,tit,bodyFn,open=false){
+  const el=document.createElement('div');el.className='acc';
+  const body=document.createElement('div');body.className='accb';body.style.display=open?'':'none';
+  const uid='eb_'+Math.random().toString(36).slice(2);
+  body.innerHTML=`<div class="stb"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:0.7rem;color:var(--t3)">Click text to edit</span><span class="edbadge" id="${uid}">✏️ edited</span></div><button class="btn btn-g bsm" onclick="resetAcc(this)">↩ Reset</button></div><div class="scc">${bodyFn()}</div>`;
+  const hdr=document.createElement('button');hdr.className='acch';
+  hdr.innerHTML=`<span class="acico">${ico}</span><span class="actit">${tit}</span><span class="acchev" style="transform:${open?'rotate(180deg)':'none'}">▾</span>`;
+  hdr.onclick=()=>{const op=body.style.display!=='none';body.style.display=op?'none':'';hdr.querySelector('.acchev').style.transform=op?'none':'rotate(180deg)';};
+  el.appendChild(hdr);el.appendChild(body);
+  setTimeout(()=>el._orig=body.querySelector('.scc').innerHTML,0);
+  return el;
+}
+function markEd(el){const b=el.closest('.accb');if(b){const e=b.querySelector('.edbadge');if(e)e.style.display='inline-block';}}
+function resetAcc(btn){const a=btn.closest('.acc');if(a&&a._orig!==null){a.querySelector('.scc').innerHTML=a._orig;const e=a.querySelector('.edbadge');if(e)e.style.display='none';}}
+
+// ── PRINT HTML BUILDERS ──────────────────────────────────────────
+const SZ={'8.5x11':{w:'8.5in',h:'11in',m:'0.75in',mi:'0.875in',f:'11pt',h1:'22pt',h2:'15pt',lh:'1.88'},'7x10':{w:'7in',h:'10in',m:'0.625in',mi:'0.75in',f:'10pt',h1:'20pt',h2:'14pt',lh:'1.85'},'6x9':{w:'6in',h:'9in',m:'0.5in',mi:'0.625in',f:'9.5pt',h1:'18pt',h2:'13pt',lh:'1.82'},'5.5x8.5':{w:'5.5in',h:'8.5in',m:'0.5in',mi:'0.625in',f:'9pt',h1:'17pt',h2:'12pt',lh:'1.78'}};
+const PAL={earth:{pr:'#5c3a1e',ac:'#8b5e3c',li:'#f5ede0',bo:'#d4b896'},sage:{pr:'#2d4a2d',ac:'#5a7a5a',li:'#f0f5ec',bo:'#a8c8a0'},slate:{pr:'#1e2d3d',ac:'#3a5a7a',li:'#eef3f8',bo:'#7aadc8'},warm:{pr:'#5a2d1e',ac:'#9a5a3c',li:'#fdf0ea',bo:'#e0b8a0'}};
+function baseCss(s,p){return `@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600;700;800&display=swap');
+@page{size:${s.w} ${s.h};margin:${s.m};margin-left:${s.mi}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',sans-serif;font-size:${s.f};color:#1a0e06;background:#fff;line-height:${s.lh}}
+.page{page-break-after:always;min-height:calc(${s.h} - 2*${s.m});display:flex;flex-direction:column;padding-bottom:22pt;position:relative}
+.page:last-child{page-break-after:auto}
+h1{font-family:'Lora',serif;font-size:${s.h1};font-weight:700;color:${p.pr};margin-bottom:7pt;line-height:1.2}
+h2{font-family:'Lora',serif;font-size:${s.h2};color:${p.ac};margin-bottom:5pt}
+h3{font-size:${parseFloat(s.f)+0.5}pt;font-weight:800;color:${p.ac};text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4pt}
+p{margin-bottom:7pt}
+.badge{display:inline-block;background:${p.li};color:${p.ac};font-weight:800;font-size:6.5pt;letter-spacing:0.08em;text-transform:uppercase;padding:2pt 8pt;border-radius:20pt;margin-bottom:6pt}
+.sub{font-size:7.5pt;color:#888;border-bottom:0.75pt solid ${p.bo};padding-bottom:6pt;margin-bottom:11pt}
+.foot{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:6.5pt;color:#aaa;border-top:0.75pt solid ${p.bo};padding-top:6pt}
+.content{flex:1}
+.story-body p{font-family:'Lora',serif;line-height:${s.lh};margin-bottom:9pt;text-indent:18pt}
+.story-body p:first-child{text-indent:0}
+.sub-it{font-family:'Lora',serif;font-size:${parseFloat(s.h2)+1}pt;font-style:italic;color:${p.ac};margin-bottom:11pt}
+.prompt{border-left:2.5pt solid ${p.ac};padding:8pt 11pt;margin-bottom:8pt;background:${p.li}}
+.pfw{font-size:6.5pt;color:${p.ac};font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:2pt}
+.ptxt{font-weight:600;margin-bottom:4pt}
+.wline{border-bottom:0.75pt solid #ddd;height:17pt;margin-top:4pt}
+.aff{display:flex;gap:8pt;padding:8pt 0;border-bottom:0.75pt solid ${p.bo}}
+.aff:last-child{border-bottom:none}
+.adot{width:6pt;height:6pt;border:1.5pt solid ${p.ac};border-radius:50%;flex-shrink:0;margin-top:3pt}
+.atxt{font-family:'Lora',serif;font-style:italic;color:${p.pr}}
+.acon{font-size:7pt;color:#aaa;margin-top:2pt}
+.val{padding:8pt 0;border-bottom:0.75pt solid ${p.bo}}.val:last-child{border-bottom:none}
+.vname{font-weight:800;margin-bottom:2pt;color:${p.pr}}
+.vdef{font-size:7.5pt;color:#555;margin-bottom:2pt}
+.vmom{font-size:7.5pt;color:${p.ac};font-style:italic;margin-bottom:3pt}
+.vq{font-size:8pt;font-weight:600;margin-bottom:2pt}
+.tbox{background:${p.li};border-radius:6pt;padding:8pt 11pt;font-size:7.5pt;color:#555;margin-top:9pt}
+.warnbox{background:#fff5f5;border-left:2.5pt solid #e57373;border-radius:0 4pt 4pt 0;padding:7pt 10pt;font-size:7.5pt;color:#666;margin-top:7pt}
+.gq{padding:7pt 0;border-bottom:0.75pt solid ${p.bo}}.gq:last-child{border-bottom:none}
+.gqt{font-size:6.5pt;font-weight:800;color:${p.ac};text-transform:uppercase;letter-spacing:0.05em;margin-bottom:2pt}
+.gclin{font-size:7pt;color:#aaa;font-style:italic;margin-top:2pt}
+.cert-pg{align-items:center;justify-content:center;text-align:center}
+.cert-box{border:1.5pt solid ${p.ac};border-radius:8pt;padding:26pt 32pt;max-width:78%}
+.csig{display:flex;justify-content:space-around;margin-top:18pt}
+.csig-l{border-top:0.75pt solid #ccc;width:75pt;padding-top:4pt;font-size:6.5pt;color:#aaa;font-weight:700;text-transform:uppercase}
+@media print{@page{size:${s.w} ${s.h};margin:${s.m};margin-left:${s.mi}}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{page-break-after:always}}`;}
+
+function buildBook(story,sz,pal){
+  const s=SZ[sz]||SZ['8.5x11'],p=PAL[pal]||PAL.earth,css=baseCss(s,p);
+  const paras=(story.storyText||'').split(/\n+/).filter(Boolean).map(x=>`<p>${x}</p>`).join('');
+  const cover=`<div class="page" style="align-items:center;justify-content:center;text-align:center;background:${p.li}"><div style="font-size:18pt;margin-bottom:12pt">📖</div><h1>${story.title}</h1><div class="sub-it">${story.chapterTitle||''}</div><div style="font-size:8pt;color:#777;max-width:280pt;line-height:1.7;margin-bottom:18pt">${story.tagline||''}</div><div style="font-size:7pt;color:#aaa;font-weight:700">Ages ${story.ageTier} · ${story.theme}</div><div style="position:absolute;bottom:16pt;font-size:6.5pt;color:#ccc;text-transform:uppercase;letter-spacing:0.07em;font-weight:700">Rooted In Hope Therapy · Doreatha Page, LPC</div></div>`;
+  const stpage=`<div class="page"><div class="badge">📖 Story</div><h1>${story.title}</h1><div class="sub-it">${story.chapterTitle||''}</div><div class="sub">${story.theme} · ${story.protagonist||''}</div><div class="content story-body">${paras}</div><div class="foot">Rooted In Hope Therapy · Doreatha Page, LPC</div></div>`;
+  const dqs=`<div class="page"><div class="badge">💭 Discussion</div><h1>Discussion Questions</h1><div class="sub">${story.title}</div><div class="content">${(story.discussionQuestions||[]).map((q,i)=>`<div style="padding:7pt 0;border-bottom:0.75pt solid ${p.bo}"><div style="font-weight:700;margin-bottom:4pt">${i+1}. ${q}</div><div class="wline"></div><div class="wline" style="margin-top:3pt"></div></div>`).join('')}</div><div class="foot">Rooted In Hope Therapy</div></div>`;
+  const rfl=`<div class="page"><div class="badge">✍️ Reflection</div><h1>Reflection Prompts</h1><div class="sub">${story.title}</div><div class="content">${(story.reflectionPrompts||[]).map((r,i)=>`<div class="prompt"><div class="pfw">${r.framework}</div><div class="ptxt">${i+1}. ${r.prompt}</div><div class="wline"></div><div class="wline" style="margin-top:3pt"></div><div class="wline" style="margin-top:3pt"></div></div>`).join('')}</div><div class="foot">Rooted In Hope Therapy</div></div>`;
+  const voc=`<div class="page"><div class="badge">🧠 Vocabulary</div><h1>Vocabulary of Emotion</h1><div class="sub">${story.title}</div><div class="content">${(story.vocabularyOfEmotion||[]).map(v=>`<div style="padding:7pt 0;border-bottom:0.75pt solid ${p.bo}"><div style="font-weight:800;color:${p.pr}">${v.word}</div><div style="font-size:7.5pt;color:#555;margin-top:2pt">${v.definition}</div></div>`).join('')}</div><div class="foot">Rooted In Hope Therapy</div></div>`;
+  const auth=`<div class="page" style="align-items:center;justify-content:center;text-align:center"><h2>About the Author</h2><div class="sub-it">Doreatha Page, LPC, NCC, LCDC Intern</div><div style="font-size:8pt;color:#555;max-width:300pt;line-height:1.8;margin-bottom:14pt">Doreatha Page is a Licensed Professional Counselor and founder of Rooted In Hope Therapy, PLLC — a Houston-based telehealth practice serving clients throughout Texas.</div><div style="font-size:7pt;color:#aaa">rootedinhopetherapy.com</div></div>`;
+  const back=`<div class="page" style="background:${p.li};align-items:center;justify-content:center;text-align:center"><div style="font-size:14pt;margin-bottom:10pt">📖</div><div style="font-family:'Lora',serif;font-size:${parseFloat(s.h2)-1}pt;color:${p.pr};font-weight:700;margin-bottom:7pt">${story.title}</div><div style="font-size:8pt;color:#777;margin-bottom:14pt">${story.tagline||''}</div><div style="font-size:6.5pt;color:#ccc;text-transform:uppercase;letter-spacing:0.07em;font-weight:700">Rooted In Hope Therapy · Doreatha Page, LPC</div></div>`;
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>${story.title}</title><style>${css}</style></head><body>${cover}${stpage}${dqs}${rfl}${voc}${auth}${back}</body></html>`;
+}
+
+function buildWb(wb,sz,pal){
+  const s=SZ[sz]||SZ['8.5x11'],p=PAL[pal]||PAL.earth,css=baseCss(s,p);
+  function pg(badge,tit,sub,content,foot){return `<div class="page"><div class="badge">${badge}</div><h1>${tit}</h1><div class="sub">${sub}</div><div class="content">${content}</div><div class="foot">${foot||'Rooted In Hope Therapy · Doreatha Page, LPC'}</div></div>`;}
+  const cover=`<div class="page" style="align-items:center;justify-content:center;text-align:center;background:${p.li}"><div style="font-size:18pt;margin-bottom:11pt">📝</div><h1>${wb.bookTitle}</h1><div class="sub-it">Companion Workbook</div><div style="border-top:0.75pt solid ${p.bo};border-bottom:0.75pt solid ${p.bo};padding:11pt 0;width:55%;margin-bottom:18pt"><div style="font-size:7.5pt;color:#aaa;margin-bottom:6pt">This workbook belongs to:</div><div style="border-bottom:1.5pt solid ${p.pr};width:170pt;margin:0 auto;height:17pt"></div></div><div style="font-size:7pt;color:#aaa;font-weight:700">${wb.theme}</div><div style="position:absolute;bottom:16pt;font-size:6.5pt;color:#ccc;text-transform:uppercase;letter-spacing:0.07em;font-weight:700">Rooted In Hope Therapy · Doreatha Page, LPC</div></div>`;
+  const d=wb.disclaimer||{};
+  const disc=pg('⚖️','Disclaimer',wb.bookTitle,`${(d.body||'').split(/\n+/).filter(Boolean).map(x=>`<p>${x}</p>`).join('')}${d.professionalNote?`<div class="tbox">🩺 ${d.professionalNote}</div>`:''}${d.contraindications?`<div class="warnbox">⚠️ ${d.contraindications}</div>`:''}`,d.disclaimer||'');
+  const fm=wb.frontMatter||{};
+  const front=pg('📋','About This Workbook',wb.bookTitle,`<div class="tbox">${fm.aboutThisWorkbook||''}</div>${(fm.sections||[]).map(sec=>`<div style="display:flex;gap:8pt;padding:5pt 0;border-bottom:0.75pt solid ${p.bo}"><span style="font-size:9pt;flex-shrink:0">${sec.icon}</span><div><div style="font-weight:800;font-size:${s.f};color:${p.pr}">${sec.title}</div><div style="font-size:7pt;color:#555">${sec.description}</div><div style="font-size:6.5pt;color:${p.ac};font-weight:700">${sec.framework}</div></div></div>`).join('')}`,fm.frontMatter||'');
+  const r=wb.guidedReflection||{};
+  const refl=pg('💭','Guided Reflection',wb.bookTitle,`<p style="font-size:8pt;color:#666;font-style:italic;margin-bottom:11pt">${r.intro||''}</p>${(r.prompts||[]).map((pp,i)=>`<div class="prompt"><div class="pfw">${pp.framework}</div><div class="ptxt">${i+1}. ${pp.prompt}</div>${pp.followUp?`<div style="font-size:7.5pt;color:${p.ac};font-style:italic;margin-bottom:3pt">↳ ${pp.followUp}</div>`:''}<div class="wline"></div><div class="wline" style="margin-top:3pt"></div><div class="wline" style="margin-top:3pt"></div></div>`).join('')}`,r.reflection||'');
+  const affs=pg('💪','Affirmations',wb.bookTitle,`<p style="font-size:8pt;color:#666;margin-bottom:11pt">Read aloud daily. Notice which feel true and which feel like a stretch.</p>${(wb.affirmations||[]).map(a=>`<div class="aff"><div class="adot"></div><div><div class="atxt">"${a.text}"</div><div class="acon">${a.storyConnection}</div></div></div>`).join('')}`,'Rooted In Hope Therapy · Doreatha Page, LPC');
+  const vals=pg('🌿','Values Exploration',wb.bookTitle,(wb.valuesExploration||[]).map(v=>`<div class="val"><div class="vname">◆ ${v.value}</div><div class="vdef">${v.definition}</div><div class="vmom">Story: ${v.storyMoment}</div><div class="vq">Reflect: ${v.personalReflection}</div><div class="wline" style="margin-top:3pt"></div></div>`).join(''),'Rooted In Hope Therapy · Doreatha Page, LPC');
+  const c=wb.copingActivity||{};const ct=c.content||{};
+  let cb='';
+  if(Array.isArray(ct.steps)) cb=ct.steps.map((st,i)=>`<div style="display:flex;gap:8pt;padding:6pt 0;border-bottom:0.75pt solid ${p.bo};font-size:8pt"><div style="width:15pt;height:15pt;background:${p.pr};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:6.5pt;flex-shrink:0">${i+1}</div>${st}</div>`).join('');
+  else if(Array.isArray(ct.prompts)) cb=ct.prompts.map((pp,i)=>`<div style="margin-bottom:8pt"><div style="font-weight:700;font-size:8pt;margin-bottom:3pt">${i+1}. ${pp}</div><div class="wline"></div><div class="wline" style="margin-top:3pt"></div></div>`).join('');
+  const coping=pg('🧘',c.title||'Coping Skills',wb.bookTitle,`<p style="font-size:8pt;color:#666;margin-bottom:11pt">${c.instruction||''}</p>${cb}`,'Rooted In Hope Therapy · Doreatha Page, LPC');
+  const g=wb.facilitatorGuide||{};
+  const facil=pg('🩺','Facilitator Guide',wb.bookTitle,`<div class="tbox">${g.sessionNotes||''}</div><h3 style="margin-top:10pt">Learning Objectives</h3>${(g.learningObjectives||[]).map(o=>`<div style="padding:3pt 0;border-bottom:0.75pt solid ${p.bo};font-size:7.5pt;color:#555">• ${o}</div>`).join('')}<h3 style="margin-top:10pt">Discussion Questions</h3>${(g.discussionQuestions||[]).map(q=>`<div class="gq"><div class="gqt">${q.type}</div><div style="font-size:8.5pt;font-weight:600">${q.question}</div>${q.clinicalNote?`<div class="gclin">🩺 ${q.clinicalNote}</div>`:''}</div>`).join('')}${g.referralNote?`<div class="warnbox" style="margin-top:10pt">⚠️ ${g.referralNote}</div>`:''}`, 'Confidential — Not for client distribution');
+  const cert=wb.certificate||{};
+  const certpg=`<div class="page cert-pg"><div class="cert-box"><div style="font-size:18pt;margin-bottom:9pt">🏆</div><div style="font-family:'Lora',serif;font-size:${parseFloat(s.h1)-3}pt;font-weight:700;color:${p.pr};letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6pt">${cert.title||'Certificate of Achievement'}</div><div style="font-size:8pt;color:#aaa;margin-bottom:9pt">${cert.completionText||'has successfully completed'}</div><div style="border-bottom:1.5pt solid ${p.pr};width:170pt;margin:0 auto 4pt"></div><div style="font-size:8pt;color:#aaa;margin-bottom:9pt">Name</div><div style="font-family:'Lora',serif;font-size:${parseFloat(s.h2)}pt;font-style:italic;color:${p.pr};margin:8pt 0 4pt">${cert.bookLabel||wb.bookTitle}</div><div style="font-size:8.5pt;color:#666;margin-bottom:14pt">${cert.forText||''}</div><div style="display:flex;justify-content:center;gap:12pt;margin-bottom:16pt">${(cert.badges||[]).map(b=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2pt"><div style="font-size:14pt">⭐</div><div style="font-size:6.5pt;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:0.04em">${b}</div></div>`).join('')}</div><div class="csig"><div class="csig-l">Date</div><div class="csig-l">Facilitator</div></div></div><div style="margin-top:12pt;font-size:6.5pt;color:#ccc;font-weight:700;letter-spacing:0.07em;text-transform:uppercase">Rooted In Hope Therapy · Doreatha Page, LPC</div></div>`;
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><title>${wb.bookTitle} — Workbook</title><style>${css}</style></head><body>${cover}${disc}${front}${refl}${affs}${vals}${coping}${facil}${certpg}</body></html>`;
+}
+
+// ── UTILS ────────────────────────────────────────────────────────
+function ticker(id,msgs,iv){let i=0;return setInterval(()=>{i=(i+1)%msgs.length;const el=document.getElementById(id);if(el)el.textContent=msgs[i];},iv);}
+function showErr(el,msg){el.textContent=msg;el.style.display='';}
+function openPrint(html){
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const w=window.open(url,'_blank');
+  if(!w){URL.revokeObjectURL(url);alert('Allow pop-ups for this site, then click Print again.');return;}
+  w.addEventListener('load',()=>{setTimeout(()=>{w.print();URL.revokeObjectURL(url);},600);});
+}
+function dlF(content,name,mime){const b=new Blob([content],{type:mime});const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(b),download:name});a.click();URL.revokeObjectURL(a.href);}
+function dlJson(obj,name){dlF(JSON.stringify(obj,null,2),(obj?.title||name).replace(/\s+/g,'_')+'.json','application/json');}
+</script>
+</body>
+</html>

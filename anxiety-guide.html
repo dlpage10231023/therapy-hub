@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Your Mind: Conquer Anxiety Today</title>
+    <meta name="description" content="Transform overwhelm into calm. Access data-backed strategies to manage anxiety and reclaim your peace. Start your journey to a clearer, calmer mind.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Georgia:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background: #FAFAF9;
+            --color-text-dark: #3A3A3A;
+            --color-text-medium: #5A5A5A;
+            --color-text-light: #7A7A7A;
+            --color-primary: #6B7280; /* Warm gray/stone */
+            --color-primary-dark: #4B5563;
+            --color-secondary: #9CA3AF;
+            --color-accent: #E5E7EB; /* Lighter gray for accents */
+            --color-white: #FFFFFF;
+            --font-serif: "Georgia", serif;
+            --font-sans: "Inter", sans-serif;
+            --max-width: 1200px;
+            --padding-horizontal: 1.5rem;
+            --section-padding-vertical: 6rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: inherit;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-serif);
+            color: var(--color-text-dark);
+            line-height: 1.2;
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.75rem; }
+        h3 { font-size: 2.25rem; }
+        h4 { font-size: 1.75rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--color-text-medium);
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--padding-horizontal);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 0.375rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .button--primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+        }
+
+        .button--primary:hover {
+            background-color: var(--color-primary-dark);
+            border-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .button--secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .button--secondary:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary-dark);
+            border-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* SECTION: Hero */
+        .hero-section {
+            background: radial-gradient(at 70% 30%, rgba(229, 231, 235, 0.4) 0%, transparent 50%),
+                        radial-gradient(at 10% 90%, rgba(229, 231, 235, 0.4) 0%, transparent 60%),
+                        var(--color-background);
+            padding: var(--section-padding-vertical) 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text-content p {
+            font-size: 1.25rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image-placeholder {
+            flex: 1;
+            min-width: 300px;
+            height: 450px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transform: rotate3d(1, 1, 0, 8deg);
+            transition: all 0.5s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--color-white);
+            text-align: center;
+            padding: 2rem;
+            font-family: var(--font-serif);
+        }
+
+        .hero-image-placeholder::before {
+            content: 'Your Guide: Understanding Anxiety';
+            opacity: 0.8;
+            font-weight: 700;
+        }
+
+        .hero-image-placeholder:hover {
+            transform: rotate3d(0, 0, 0, 0deg) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+        }
+
+        .trust-badge svg {
+            margin-right: 0.5rem;
+            color: #6BBF6B; /* A subtle green for checkmarks */
+        }
+
+        .trust-badge span {
+            color: #FFC107; /* A subtle yellow for stars */
+        }
+
+        /* SECTION: Features */
+        .features-section {
+            padding: var(--section-padding-vertical) 0;
+            background-color: var(--color-white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background-color: var(--color-background);
+            border-radius: 0.75rem;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2.25rem;
+            background-color: var(--color-accent);
+            color: var(--color-text-dark);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-dark);
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* SECTION: Testimonials */
+        .testimonials-section {
+            padding: var(--section-padding-vertical) 0;
+        }
+
+        .testimonials-header {
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background-color: var(--color-white);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testimonial-card.featured {
+            background-color: var(--color-accent);
+            transform: scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .star-rating {
+            color: #FFC107;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--color-text-medium);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .avatar-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .avatar-info strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--color-text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .avatar-info small {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .metrics-line {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-accent);
+        }
+
+        /* SECTION: Final CTA */
+        .final-cta-section {
+            padding: var(--section-padding-vertical) 0;
+            background-color: var(--color-white);
+            text-align: center;
+        }
+
+        .final-cta-section h2 {
+            font-size: 3.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta-section p {
+            font-size: 1.35rem;
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            color: var(--color-text-light);
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* SECTION: FAQ */
+        .faq-section {
+            padding: var(--section-padding-vertical) 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 4rem auto 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-accent);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: var(--color-text-dark);
+            cursor: pointer;
+            outline: none;
+            list-style: none; /* Remove default marker */
+            background-color: var(--color-white);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none; /* Hide default marker for webkit browsers */
+        }
+
+        .faq-item summary:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary-dark);
+        }
+
+        .faq-item[open] summary {
+            background-color: var(--color-accent);
+            color: var(--color-primary-dark);
+            border-bottom: 1px solid var(--color-accent);
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item[open] summary::after {
+            content: '–';
+            transform: rotate(0deg);
+        }
+
+        .faq-content {
+            padding: 0 2rem 1.5rem 2rem;
+            line-height: 1.7;
+            font-size: 1rem;
+            color: var(--color-text-medium);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            will-change: max-height; /* Improve animation performance */
+        }
+
+        .faq-item[open] .faq-content {
+            max-height: 500px; /* Large enough for most content, adjust as needed */
+            padding-top: 1rem;
+        }
+
+        /* SECTION: Footer */
+        .footer-section {
+            background-color: var(--color-text-dark);
+            color: var(--color-white);
+            padding: 4rem 0;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: var(--color-white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--color-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .hero-text-content h1 {
+                font-size: 3rem;
+            }
+            .hero-image-placeholder {
+                height: 380px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --padding-horizontal: 1rem;
+                --section-padding-vertical: 4rem;
+            }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.75rem; }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image-placeholder {
+                width: 80%;
+                height: 300px;
+                transform: none;
+                margin-top: 2rem;
+            }
+            .hero-image-placeholder:hover {
+                transform: none;
+            }
+            .trust-badges {
+                justify-content: center;
+                margin-top: 1.5rem;
+            }
+            .features-grid {
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+            .feature-card {
+                padding: 2rem;
+            }
+            .final-cta-section h2 {
+                font-size: 2.5rem;
+            }
+            .final-cta-section p {
+                font-size: 1.15rem;
+            }
+            .final-cta-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            .button {
+                width: 100%;
+                max-width: 300px;
+                font-size: 1rem;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-card.featured {
+                transform: none;
+            }
+            .metrics-line {
+                margin-top: 3rem;
+            }
+            .faq-item summary {
+                font-size: 1rem;
+                padding: 1.25rem 1.5rem;
+            }
+            .faq-content {
+                padding: 0 1.5rem 1.25rem 1.5rem;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .icon-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            h3 { font-size: 1.5rem; }
+            .hero-text-content p {
+                 font-size: 1rem;
+            }
+            .trust-badge {
+                font-size: 0.85rem;
+            }
+            .hero-image-placeholder::before {
+                font-size: 1.2rem;
+            }
+            .feature-card h3 {
+                font-size: 1.25rem;
+            }
+            .testimonial-text {
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SECTION: Hero -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text-content">
+                <h1>Conquer Overwhelm. Reclaim Peace.</h1>
+                <p>Transform daily anxiety into manageable moments with proven strategies and deep understanding. Empower yourself with clarity and control.</p>
+                <div class="hero-buttons">
+                    <a href="javascript:void(0)" class="button button--primary">Start Your Transformation Now</a>
+                </div>
+                <div class="trust-badges">
+                    <div class="trust-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        Proven Pathways
+                    </div>
+                    <div class="trust-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        Lasting Results
+                    </div>
+                    <div class="trust-badge">
+                        <span aria-label="5 star rating">★★★★★</span>
+                        4.9/5 Rating
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-placeholder"></div>
+        </div>
+    </section>
+
+    <!-- SECTION: Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center">
+                <h2>A Clear Path to Calm</h2>
+                <p style="max-width: 700px; margin: 1.5rem auto 0 auto; font-size: 1.2rem;">Our guide empowers you with the knowledge and tools to confidently navigate and master your anxiety.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon-circle">🧠</div>
+                    <h3>Clarity on Anxiety's Roots</h3>
+                    <p>Unravel the science behind your anxiety triggers and patterns. Our guide illuminates the biological and psychological factors impacting your well-being.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">✅</div>
+                    <h3>Actionable Management Techniques</h3>
+                    <p>Access evidence-based strategies to reduce anxiety symptoms immediately. Learn practical coping mechanisms you can implement in minutes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">🧘</div>
+                    <h3>Sustained Emotional Regulation</h3>
+                    <p>Develop long-term resilience and emotional intelligence. Cultivate a calmer mind through expert-guided practices designed for lasting change.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-circle">🚀</div>
+                    <h3>Empowerment Through Understanding</h3>
+                    <p>Gain profound insights into your individual experience with anxiety. Move from confusion to confident self-management, fostering a stronger sense of control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: Testimonials -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="testimonials-header text-center">
+                <h2>What Our Readers Say</h2>
+                <p style="font-size: 1.2rem; margin-top: 1rem; color: var(--color-text-light);">Real experiences from individuals who found clarity and calm.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p class="testimonial-text">"This guide was a revelation. I finally understand why my anxiety behaves the way it does, and the tools provided are genuinely life-changing. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar-circle" style="background-color: #5C677D;">JL</div>
+                        <div class="avatar-info">
+                            <strong>Jane L.</strong>
+                            <small>Marketing Manager</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card featured">
+                    <div class="star-rating">★★★★★</div>
+                    <p class="testimonial-text">"Before this guide, I felt trapped. Now, I have a clear set of strategies to manage my day-to-day anxiety. My relationships and work life have improved dramatically. Thank you!"</p>
+                    <div class="testimonial-author">
+                        <div class="avatar-circle" style="background-color: #7D5C67;">MJ</div>
+                        <div class="avatar-info">
+                            <strong>Michael J.</strong>
+                            <small>Software Engineer</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p class="testimonial-text">"The actionable techniques in 'Understanding Anxiety' truly live up to their promise. I've found a newfound sense of peace and control I didn't think was possible."</p>
+                    <div class="testimonial-author">
+                        <div class="avatar-circle" style="background-color: #677D5C;">SK</div>
+                        <div class="avatar-info">
+                            <strong>Sarah K.</strong>
+                            <small>Graphic Designer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="metrics-line">Trusted by individuals seeking clarity and calm globally.</p>
+        </div>
+    </section>
+
+    <!-- SECTION: Final CTA -->
+    <section class="final-cta-section">
+        <div class="container">
+            <h2>Stop the Cycle. Start Living.</h2>
+            <p>Reclaim your focus and joy. Don't let anxiety define your potential.</p>
+            <div class="final-cta-buttons">
+                <a href="javascript:void(0)" class="button button--primary">Get Instant Access to Your Guide</a>
+                <a href="javascript:void(0)" class="button button--secondary">Explore Guide Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="text-center">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>What makes this guide different from others?</summary>
+                    <div class="faq-content">
+                        Our guide focuses on a blend of scientific understanding and practical, evidence-based techniques. It's designed not just to explain anxiety, but to empower you with immediate and long-term coping strategies tailored to manage overwhelm effectively.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is this guide suitable for severe anxiety disorders?</summary>
+                    <div class="faq-content">
+                        While this guide offers valuable insights and management techniques, it is not a substitute for professional medical or psychological advice. It can complement therapy and professional support by providing a deeper understanding and actionable tools. If you have severe anxiety, we recommend consulting with a healthcare professional.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>How quickly can I expect to see results?</summary>
+                    <div class="faq-content">
+                        Many readers report feeling a greater sense of clarity and equipped with practical tools within days of engaging with the material. Sustained emotional regulation and profound understanding are a journey, and consistent application of the techniques will yield the most significant long-term benefits.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>What format is the guide in?</summary>
+                    <div class="faq-content">
+                        The guide is delivered as a comprehensive digital eBook (PDF format) accessible on all devices. It includes interactive elements where applicable and is designed for easy navigation and reading.
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you offer a money-back guarantee?</summary>
+                    <div class="faq-content">
+                        Yes, we are confident in the value our guide provides. We offer a 30-day money-back guarantee. If you're not satisfied for any reason, simply contact us within 30 days of purchase for a full refund.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <p>&copy; 2025 Understanding Anxiety. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="javascript:void(0)" class="footer-link">Privacy Policy</a>
+                <a href="javascript:void(0)" class="footer-link">Terms of Service</a>
+                <a href="javascript:void(0)" class="footer-link">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

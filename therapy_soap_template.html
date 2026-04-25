@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .soap-template { margin: 0.5in; }
+            .qr-section { position: fixed; bottom: 0.5in; right: 0.5in; }
+        }
+        
+        .soap-template {
+            width: 8.5in;
+            max-width: 100%;
+            margin: 0.5in auto;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.3;
+            background: white;
+            padding: 20px;
+            font-size: 11px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .header-fields {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: #f0f0f0;
+            padding: 5px;
+            border-left: 4px solid #000;
+        }
+        
+        .field-row {
+            display: flex;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+        
+        .field-label {
+            font-weight: bold;
+            margin-right: 10px;
+            min-width: fit-content;
+        }
+        
+        .field-line {
+            border-bottom: 1px solid #000;
+            height: 20px;
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .dual-field {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 8px;
+        }
+        
+        .dual-field > div {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .writing-area {
+            border-bottom: 1px solid #000;
+            height: 20px;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+        
+        .multi-line-area {
+            margin-bottom: 10px;
+        }
+        
+        .signature-section {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .qr-section {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            margin-bottom: 5px;
+            background: white;
+        }
+        
+        .qr-instructions {
+            font-size: 8px;
+            max-width: 80px;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="soap-template">
+        <div class="header">
+            <h1>THERAPYBOOK PRO<br>SOAP NOTE</h1>
+            
+            <div class="header-fields">
+                <div>Date: <span class="field-line" style="width: 120px; display: inline-block;"></span></div>
+                <div>Start Time: <span class="field-line" style="width: 80px; display: inline-block;"></span></div>
+                <div>End Time: <span class="field-line" style="width: 80px; display: inline-block;"></span></div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Subjective (Client's Self-Reported Information)</div>
+            
+            <div class="field-row">
+                <span class="field-label">Client's goals for today's session:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Current symptoms/stressors:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Mood report:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Sleep patterns:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Medication compliance:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Progress since last session:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Objective (Observable Behaviors & Mental Status Exam)</div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Appearance:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Eye contact:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Mood:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Affect:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Speech rate:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Speech volume:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Thought process:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Thought content:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Orientation (Person/Place/Time):</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Memory (Immediate/Recent/Remote):</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Insight:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Judgment:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Assessment (Clinical Impressions & Diagnostic Considerations)</div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Primary DSM-5 Diagnosis:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Severity Specifiers:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Secondary Diagnoses:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Rule-out Considerations:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Clinical Impressions & Progress Assessment:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Risk Assessment:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Suicidal Ideation:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Homicidal Ideation:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Self-harm behaviors:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Safety concerns:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Plan (Treatment Interventions & Future Planning)</div>
+            
+            <div class="field-row">
+                <span class="field-label">Interventions Used This Session:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Client Response to Interventions:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Homework/Between-Session Tasks:</span>
+                <div class="field-line"></div>
+            </div>
+            
+            <div class="multi-line-area">
+                <div class="writing-area"></div>
+            </div>
+            
+            <div class="dual-field">
+                <div>
+                    <span class="field-label">Next Session Focus:</span>
+                    <div class="field-line"></div>
+                </div>
+                <div>
+                    <span class="field-label">Session Frequency:</span>
+                    <div class="field-line"></div>
+                </div>
+            </div>
+            
+            <div class="field-row">
+                <span class="field-label">Referrals Needed:</span>
+                <div class="field-line"></div>
+            </div>
+        </div>
+        
+        <div class="signature-section">
+            <div>
+                <span class="field-label">Therapist:</span>
+                <span class="field-line" style="width: 200px; display: inline-block;"></span>
+            </div>
+            <div>
+                <span class="field-label">Date:</span>
+                <span class="field-line" style="width: 100px; display: inline-block;"></span>
+            </div>
+        </div>
+        
+        <div class="qr-section">
+            <div class="qr-code">
+                <div>📱<br>QR<br>SCAN</div>
+            </div>
+            <div class="qr-instructions">
+                Scan to upload<br>to Google Drive
+            </div>
+        </div>
+    </div>
+</body>
+</html>

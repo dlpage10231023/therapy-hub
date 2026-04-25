@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TherapyGame Studio - Generate Therapeutic Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #7c6af7 0%, #f5a623 100%);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(124, 106, 247, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 380px 1fr 340px;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: #161b22;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            border: 1px solid #30363d;
+        }
+
+        .panel h2 {
+            color: #7c6af7;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #30363d;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c9d1d9;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #e6edf3;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #7c6af7;
+            box-shadow: 0 0 0 3px rgba(124, 106, 247, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: #0d1117;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #1c2128;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            padding: 0.9rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c6af7 0%, #f5a623 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 106, 247, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(124, 106, 247, 0.6);
+        }
+
+        .btn-secondary {
+            background: #21262d;
+            color: #e6edf3;
+            border: 1px solid #30363d;
+        }
+
+        .btn-secondary:hover {
+            background: #30363d;
+            border-color: #7c6af7;
+        }
+
+        .btn-success {
+            background: #3fb950;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2ea043;
+        }
+
+        .preview-container {
+            height: calc(100vh - 250px);
+            background: #0d1117;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #30363d;
+            position: relative;
+        }
+
+        .preview-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .preview-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #6e7681;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .preview-placeholder svg {
+            width: 100px;
+            height: 100px;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .badge-cognitive { background: #7c6af7; color: white; }
+        .badge-social { background: #58a6ff; color: white; }
+        .badge-motor { background: #f5a623; color: white; }
+        .badge-language { background: #3fb950; color: white; }
+        .badge-memory { background: #f85149; color: white; }
+        .badge-sensory { background: #d29922; color: white; }
+
+        .library-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+
+        .library-item {
+            background: #0d1117;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            border: 1px solid #30363d;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .library-item:hover {
+            border-color: #7c6af7;
+            background: #1c2128;
+        }
+
+        .library-item h4 {
+            color: #e6edf3;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .library-item p {
+            color: #6e7681;
+            font-size: 0.8rem;
+        }
+
+        .library-item .delete-btn {
+            float: right;
+            background: #f85149;
+            color: white;
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .clinical-info {
+            background: linear-gradient(135deg, rgba(124, 106, 247, 0.1) 0%, rgba(245, 166, 35, 0.1) 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #30363d;
+        }
+
+        .clinical-info h4 {
+            color: #7c6af7;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .clinical-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .clinical-info li {
+            color: #c9d1d9;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .clinical-info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #3fb950;
+            font-weight: bold;
+        }
+
+        .left-panel {
+            max-height: calc(100vh - 150px);
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .left-panel::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .left-panel::-webkit-scrollbar-track {
+            background: #0d1117;
+            border-radius: 4px;
+        }
+
+        .left-panel::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+
+        .left-panel::-webkit-scrollbar-thumb:hover {
+            background: #484f58;
+        }
+
+        .auto-parse-section {
+            background: #1c2128;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #30363d;
+        }
+
+        .auto-parse-section h3 {
+            color: #f5a623;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 1400px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-container {
+                height: 600px;
+            }
+        }
+
+        .color-scheme-picker {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .color-option {
+            width: 100%;
+            height: 50px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .color-option.active {
+            border-color: #7c6af7;
+            transform: scale(1.05);
+        }
+
+        .color-option:hover {
+            transform: scale(1.05);
+        }
+
+        .scheme-calm-blue { background: linear-gradient(135deg, #58a6ff 0%, #1f6feb 100%); }
+        .scheme-energetic-purple { background: linear-gradient(135deg, #7c6af7 0%, #bc4bf8 100%); }
+        .scheme-nature-green { background: linear-gradient(135deg, #3fb950 0%, #2ea043 100%); }
+        .scheme-warm-orange { background: linear-gradient(135deg, #f5a623 0%, #ff6b35 100%); }
+        .scheme-high-contrast { background: linear-gradient(135deg, #ffffff 0%, #000000 100%); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎮 TherapyGame Studio v1.1</h1>
+        <p>Generate complete therapeutic games from specifications — instantly playable and downloadable</p>
+    </div>
+
+    <div class="container">
+        <!-- LEFT PANEL: Form -->
+        <div class="panel left-panel">
+            <h2>🎯 Game Specifications</h2>
+            
+            <div class="auto-parse-section">
+                <h3>⚡ Quick Start: Paste Full Spec</h3>
+                <textarea id="fullSpec" placeholder="Example format:
+
+Emotion Recognition
+Identify emotions from facial expressions
+
+Age Range: 4-14
+Duration: 5-10 min
+
+Therapeutic Benefits:
+✓ Emotional literacy
+✓ Social awareness
+✓ Empathy development
+
+Or simpler: Emotion Recognition - Age 4-14, Duration 5-10 min, Benefits: Emotional literacy, Social awareness"></textarea>
+                <button class="btn btn-secondary" onclick="autoParse()" style="margin-top: 0.5rem;">
+                    🔍 Auto-Parse & Fill Form
+                </button>
+                <button class="btn btn-secondary" onclick="fillEmotionExample()" style="margin-top: 0.5rem;">
+                    📝 Load Emotion Recognition Example
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label>Game Title</label>
+                <input type="text" id="gameTitle" placeholder="e.g., Emotion Quest">
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="cognitive">Cognitive</option>
+                    <option value="social">Social</option>
+                    <option value="motor">Motor</option>
+                    <option value="language">Language</option>
+                    <option value="memory">Memory</option>
+                    <option value="sensory">Sensory</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Game Type</label>
+                <select id="gameType">
+                    <option value="emotion">Emotion Recognition</option>
+                    <option value="pattern">Pattern Sequence</option>
+                    <option value="memory">Memory Match</option>
+                    <option value="wordsort">Word Sort</option>
+                    <option value="sequence">Sequence Order</option>
+                    <option value="quiz">Multiple Choice Quiz</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Age Range</label>
+                <input type="text" id="ageRange" placeholder="e.g., 4-14" value="6-12">
+            </div>
+
+            <div class="form-group">
+                <label>Session Duration</label>
+                <input type="text" id="duration" placeholder="e.g., 5-10 min" value="5-10 min">
+            </div>
+
+            <div class="form-group">
+                <label>Therapeutic Benefits</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit1" value="Emotional Literacy">
+                        <label for="benefit1">Emotional Literacy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit2" value="Social Awareness">
+                        <label for="benefit2">Social Awareness</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit3" value="Pattern Recognition">
+                        <label for="benefit3">Pattern Recognition</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit4" value="Logical Thinking">
+                        <label for="benefit4">Logical Thinking</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit5" value="Memory">
+                        <label for="benefit5">Memory</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit6" value="Language Skills">
+                        <label for="benefit6">Language Skills</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit7" value="Motor Control">
+                        <label for="benefit7">Motor Control</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit8" value="Empathy">
+                        <label for="benefit8">Empathy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit9" value="Attention">
+                        <label for="benefit9">Attention</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="benefit10" value="Executive Function">
+                        <label for="benefit10">Executive Function</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Difficulty Modes</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diff1" value="easy" checked>
+                        <label for="diff1">Easy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diff2" value="medium" checked>
+                        <label for="diff2">Medium</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diff3" value="hard">
+                        <label for="diff3">Hard</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diff4" value="expert">
+                        <label for="diff4">Expert</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Rounds Per Level</label>
+                <input type="number" id="roundsPerLevel" value="8" min="3" max="20">
+            </div>
+
+            <div class="form-group">
+                <label>Timer Per Question (seconds)</label>
+                <input type="number" id="timerSeconds" value="25" min="10" max="120">
+            </div>
+
+            <div class="form-group">
+                <label>Color Scheme</label>
+                <div class="color-scheme-picker">
+                    <div class="color-option scheme-calm-blue active" data-scheme="calm-blue" onclick="selectColorScheme('calm-blue')"></div>
+                    <div class="color-option scheme-energetic-purple" data-scheme="energetic-purple" onclick="selectColorScheme('energetic-purple')"></div>
+                    <div class="color-option scheme-nature-green" data-scheme="nature-green" onclick="selectColorScheme('nature-green')"></div>
+                    <div class="color-option scheme-warm-orange" data-scheme="warm-orange" onclick="selectColorScheme('warm-orange')"></div>
+                    <div class="color-option scheme-high-contrast" data-scheme="high-contrast" onclick="selectColorScheme('high-contrast')"></div>
+                </div>
+                <input type="hidden" id="colorScheme" value="calm-blue">
+            </div>
+
+            <button class="btn btn-primary" onclick="generateGame()" style="margin-top: 1.5rem;">
+                🚀 Generate Game
+            </button>
+        </div>
+
+        <!-- CENTER PANEL: Preview -->
+        <div class="panel">
+            <h2>👁️ Live Preview</h2>
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                        <line x1="9" y1="9" x2="15" y2="15"/>
+                        <line x1="15" y1="9" x2="9" y2="15"/>
+                    </svg>
+                    <h3>No Preview Yet</h3>
+                    <p>Configure your game and click "Generate Game"<br>to see a live preview here</p>
+                </div>
+            </div>
+            <button class="btn btn-secondary" onclick="refreshPreview()" style="margin-top: 1rem;">
+                🔄 Refresh Preview
+            </button>
+        </div>
+
+        <!-- RIGHT PANEL: Export & Library -->
+        <div class="panel">
+            <h2>💾 Export & Library</h2>
+            
+            <div class="clinical-info" id="clinicalInfo" style="display: none;">
+                <h4>🎯 Clinical Focus</h4>
+                <ul id="clinicalList"></ul>
+            </div>
+
+            <div class="btn-row">
+                <button class="btn btn-success" onclick="downloadGame()" id="downloadBtn" disabled>
+                    ⬇️ Download
+                </button>
+                <button class="btn btn-secondary" onclick="copyCode()" id="copyBtn" disabled>
+                    📋 Copy Code
+                </button>
+            </div>
+
+            <button class="btn btn-secondary" onclick="saveToLibrary()" id="saveBtn" disabled style="margin-top: 0.75rem;">
+                💾 Save to Library
+            </button>
+
+            <h3 style="color: #7c6af7; font-size: 1.1rem; margin-top: 2rem; margin-bottom: 1rem;">📚 Saved Games</h3>
+            <div class="library-list" id="libraryList">
+                <p style="color: #6e7681; text-align: center; padding: 2rem;">No saved games yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentGameHTML = '';
+        let currentGameConfig = {};
+
+        function selectColorScheme(scheme) {
+            document.getElementById('colorScheme').value = scheme;
+            document.querySelectorAll('.color-option').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.querySelector('[data-scheme="' + scheme + '"]').classList.add('active');
+        }
+
+        function fillEmotionExample() {
+            document.getElementById('fullSpec').value = `✨ Suggested
+social
+Emotion Recognition
+Identify emotions from facial expressions
+
+👥 Age Range
+4-14
+⏱️ Duration
+5-10 min
+🎯 Therapeutic Benefits
+✓ Emotional literacy
+✓ Social awareness
+✓ Empathy development`;
+            autoParse();
+        }
+
+        function autoParse() {
+            const spec = document.getElementById('fullSpec').value;
+            if (!spec.trim()) {
+                alert('⚠️ Please paste a game specification first');
+                return;
+            }
+
+            const specLower = spec.toLowerCase();
+            const lines = spec.split('\n').map(l => l.trim()).filter(l => l);
+            
+            // Reset all checkboxes first
+            document.querySelectorAll('[id^="benefit"]').forEach(cb => cb.checked = false);
+            
+            // Parse structure:
+            // Line 0: ✨ Suggested (optional)
+            // Line 1: category (cognitive/social/focus/etc)
+            // Line 2: Game Title
+            // Line 3: Description
+            // Then sections with 👥 Age Range, ⏱️ Duration, 🎯 Therapeutic Benefits
+            
+            let titleLine = '';
+            let categoryLine = '';
+            
+            // Find the title - it's usually after "Suggested" and category
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const lineLower = line.toLowerCase();
+                
+                // Skip "Suggested" line
+                if (lineLower.includes('suggested')) continue;
+                
+                // Skip known categories
+                if (['cognitive', 'social', 'motor', 'language', 'memory', 'sensory', 'focus', 'attention'].includes(lineLower)) {
+                    categoryLine = lineLower;
+                    continue;
+                }
+                
+                // Skip section headers (emoji lines)
+                if (line.match(/^[👥⏱️🎯💡🎮📊]/)) continue;
+                
+                // Skip "Age Range", "Duration", etc labels
+                if (lineLower.match(/^(age range?|duration|therapeutic benefits|how to build|gameplay mechanics|clinical outcomes)/)) continue;
+                
+                // Skip lines with numbers that look like age ranges or durations alone
+                if (line.match(/^\d+-\d+$/) || line.match(/^\d+-\d+\s*min$/)) continue;
+                
+                // Skip checkmark lines
+                if (line.startsWith('✓')) continue;
+                
+                // Skip "Step" lines
+                if (lineLower.startsWith('step')) continue;
+                
+                // This should be our title or description
+                if (!titleLine && line.length > 3 && !line.match(/^\d/)) {
+                    titleLine = line;
+                    break;
+                }
+            }
+            
+            // Clean up title
+            titleLine = titleLine.replace(/✨|👥|⏱️|🎯|💡|🎮|📊/g, '').trim();
+            
+            // Detect category from text
+            let detectedCategory = 'cognitive';
+            if (categoryLine.includes('social')) detectedCategory = 'social';
+            else if (categoryLine.includes('motor')) detectedCategory = 'motor';
+            else if (categoryLine.includes('language')) detectedCategory = 'language';
+            else if (categoryLine.includes('memory')) detectedCategory = 'memory';
+            else if (categoryLine.includes('sensory')) detectedCategory = 'sensory';
+            else if (categoryLine.includes('focus') || categoryLine.includes('attention')) detectedCategory = 'cognitive';
+            
+            // Detect game type from title/content
+            if (specLower.includes('emotion')) {
+                document.getElementById('gameType').value = 'emotion';
+                document.getElementById('gameTitle').value = titleLine || 'Emotion Recognition';
+                document.getElementById('category').value = 'social';
+                selectColorScheme('calm-blue');
+                
+            } else if (specLower.includes('pattern') || specLower.includes('sequence')) {
+                document.getElementById('gameType').value = 'pattern';
+                document.getElementById('gameTitle').value = titleLine || 'Pattern Sequence';
+                document.getElementById('category').value = 'cognitive';
+                selectColorScheme('energetic-purple');
+                
+            } else if (specLower.includes('memory') || specLower.includes('match')) {
+                document.getElementById('gameType').value = 'memory';
+                document.getElementById('gameTitle').value = titleLine || 'Memory Match';
+                document.getElementById('category').value = 'memory';
+                selectColorScheme('nature-green');
+                
+            } else if (specLower.includes('hidden object') || specLower.includes('find') && specLower.includes('object')) {
+                // Hidden object games map to emotion for now (can add new template)
+                document.getElementById('gameType').value = 'emotion';
+                document.getElementById('gameTitle').value = titleLine || 'Hidden Object Hunt';
+                document.getElementById('category').value = detectedCategory;
+                selectColorScheme('calm-blue');
+                
+            } else if (specLower.includes('word') || specLower.includes('sort')) {
+                document.getElementById('gameType').value = 'wordsort';
+                document.getElementById('gameTitle').value = titleLine || 'Word Sort';
+                document.getElementById('category').value = 'language';
+                selectColorScheme('warm-orange');
+                
+            } else if (specLower.includes('quiz') || specLower.includes('question')) {
+                document.getElementById('gameType').value = 'quiz';
+                document.getElementById('gameTitle').value = titleLine || 'Quiz Game';
+                document.getElementById('category').value = detectedCategory;
+                selectColorScheme('energetic-purple');
+            } else {
+                // Default fallback
+                document.getElementById('gameTitle').value = titleLine || 'Therapy Game';
+                document.getElementById('category').value = detectedCategory;
+            }
+
+            // Extract age range - now handles format: "Age Range\n5-12"
+            const ageMatch = spec.match(/age\s*range[^\d]*(\d+)\s*-\s*(\d+)/i);
+            if (ageMatch) {
+                document.getElementById('ageRange').value = ageMatch[1] + '-' + ageMatch[2];
+            }
+
+            // Extract duration - now handles format: "Duration\n5-10 min"
+            const durationMatch = spec.match(/duration[^\d]*(\d+)\s*-\s*(\d+)\s*min/i);
+            if (durationMatch) {
+                document.getElementById('duration').value = durationMatch[1] + '-' + durationMatch[2] + ' min';
+            }
+
+            // Parse therapeutic benefits - expanded list
+            const benefitMap = {
+                'emotional literacy': 'benefit1',
+                'social awareness': 'benefit2',
+                'pattern recognition': 'benefit3',
+                'logical thinking': 'benefit4',
+                'sequential processing': 'benefit3',
+                'memory': 'benefit5',
+                'language': 'benefit6',
+                'language skills': 'benefit6',
+                'motor control': 'benefit7',
+                'motor': 'benefit7',
+                'empathy': 'benefit8',
+                'empathy development': 'benefit8',
+                'attention': 'benefit9',
+                'sustained attention': 'benefit9',
+                'visual scanning': 'benefit9',
+                'selective attention': 'benefit9',
+                'executive function': 'benefit10',
+                'figure-ground': 'benefit9',
+                'discrimination': 'benefit9',
+                'focus': 'benefit9',
+                'concentration': 'benefit9'
+            };
+
+            for (const [keyword, benefitId] of Object.entries(benefitMap)) {
+                if (specLower.includes(keyword)) {
+                    document.getElementById(benefitId).checked = true;
+                }
+            }
+
+            // Auto-detect and select difficulty modes from "How to Build" section
+            const hasDifficultySection = specLower.includes('difficulty') || specLower.includes('easy') || specLower.includes('medium') || specLower.includes('hard');
+            
+            if (hasDifficultySection) {
+                if (specLower.includes('easy')) document.getElementById('diff1').checked = true;
+                if (specLower.includes('medium')) document.getElementById('diff2').checked = true;
+                if (specLower.includes('hard')) document.getElementById('diff3').checked = true;
+                if (specLower.includes('expert')) document.getElementById('diff4').checked = true;
+            } else {
+                // Default to easy and medium if no difficulty mentioned
+                document.getElementById('diff1').checked = true;
+                document.getElementById('diff2').checked = true;
+            }
+
+            alert('✅ Form auto-filled from specification!\n\nTitle: ' + document.getElementById('gameTitle').value + '\nCategory: ' + document.getElementById('category').value + '\n\nReview settings and click "Generate Game"');
+        }
+
+        function generateGame() {
+            console.log('generateGame() called');
+            
+            const config = {
+                title: document.getElementById('gameTitle').value || 'Therapy Game',
+                category: document.getElementById('category').value,
+                gameType: document.getElementById('gameType').value,
+                ageRange: document.getElementById('ageRange').value,
+                duration: document.getElementById('duration').value,
+                benefits: [],
+                difficulties: [],
+                roundsPerLevel: parseInt(document.getElementById('roundsPerLevel').value),
+                timerSeconds: parseInt(document.getElementById('timerSeconds').value),
+                colorScheme: document.getElementById('colorScheme').value
+            };
+
+            document.querySelectorAll('[id^="benefit"]:checked').forEach(cb => {
+                config.benefits.push(cb.value);
+            });
+
+            document.querySelectorAll('[id^="diff"]:checked').forEach(cb => {
+                config.difficulties.push(cb.value);
+            });
+
+            console.log('Config:', config);
+
+            if (config.difficulties.length === 0) {
+                alert('⚠️ Please select at least one difficulty mode');
+                return;
+            }
+
+            currentGameConfig = config;
+
+            let gameHTML = '';
+            console.log('Generating game type:', config.gameType);
+            
+            switch(config.gameType) {
+                case 'emotion':
+                    gameHTML = generateEmotionGame(config);
+                    break;
+                case 'pattern':
+                    gameHTML = generatePatternGame(config);
+                    break;
+                case 'memory':
+                    gameHTML = generateMemoryGame(config);
+                    break;
+                default:
+                    gameHTML = generateMemoryGame(config);
+            }
+
+            console.log('Generated HTML length:', gameHTML.length);
+            currentGameHTML = gameHTML;
+
+            const iframe = document.createElement('iframe');
+            iframe.srcdoc = gameHTML;
+            const previewContainer = document.getElementById('previewContainer');
+            previewContainer.innerHTML = '';
+            previewContainer.appendChild(iframe);
+
+            console.log('Preview updated');
+
+            document.getElementById('downloadBtn').disabled = false;
+            document.getElementById('copyBtn').disabled = false;
+            document.getElementById('saveBtn').disabled = false;
+
+            updateClinicalInfo(config);
+            
+            alert('✅ Game generated successfully! Check the preview panel.');
+        }
+
+        function updateClinicalInfo(config) {
+            const clinicalInfo = document.getElementById('clinicalInfo');
+            const clinicalList = document.getElementById('clinicalList');
+            
+            clinicalInfo.style.display = 'block';
+            clinicalList.innerHTML = config.benefits.map(b => '<li>' + b + '</li>').join('');
+        }
+
+        function refreshPreview() {
+            if (currentGameHTML) {
+                const iframe = document.createElement('iframe');
+                iframe.srcdoc = currentGameHTML;
+                const previewContainer = document.getElementById('previewContainer');
+                previewContainer.innerHTML = '';
+                previewContainer.appendChild(iframe);
+            }
+        }
+
+        function downloadGame() {
+            if (!currentGameHTML) return;
+            
+            const blob = new Blob([currentGameHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = currentGameConfig.title.replace(/\s+/g, '_').toLowerCase() + '.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyCode() {
+            if (!currentGameHTML) return;
+            
+            navigator.clipboard.writeText(currentGameHTML).then(() => {
+                alert('✅ Game code copied to clipboard!');
+            });
+        }
+
+        function saveToLibrary() {
+            if (!currentGameHTML) return;
+            
+            const library = JSON.parse(localStorage.getItem('therapyGameLibrary') || '[]');
+            
+            const game = {
+                id: Date.now(),
+                title: currentGameConfig.title,
+                type: currentGameConfig.gameType,
+                category: currentGameConfig.category,
+                html: currentGameHTML,
+                config: currentGameConfig,
+                timestamp: new Date().toISOString()
+            };
+            
+            library.unshift(game);
+            
+            if (library.length > 10) {
+                library.length = 10;
+            }
+            
+            localStorage.setItem('therapyGameLibrary', JSON.stringify(library));
+            loadLibrary();
+            alert('✅ Game saved to library!');
+        }
+
+        function loadLibrary() {
+            const library = JSON.parse(localStorage.getItem('therapyGameLibrary') || '[]');
+            const libraryList = document.getElementById('libraryList');
+            
+            if (library.length === 0) {
+                libraryList.innerHTML = '<p style="color: #6e7681; text-align: center; padding: 2rem;">No saved games yet</p>';
+                return;
+            }
+            
+            libraryList.innerHTML = library.map(game => 
+                '<div class="library-item" onclick="loadGame(' + game.id + ')">' +
+                    '<button class="delete-btn" onclick="event.stopPropagation(); deleteGame(' + game.id + ')">×</button>' +
+                    '<h4>' + game.title + '</h4>' +
+                    '<p><span class="badge badge-' + game.category + '">' + game.category + '</span> ' + game.type + '</p>' +
+                    '<p style="font-size: 0.75rem; margin-top: 0.3rem;">' + new Date(game.timestamp).toLocaleDateString() + '</p>' +
+                '</div>'
+            ).join('');
+        }
+
+        function loadGame(id) {
+            const library = JSON.parse(localStorage.getItem('therapyGameLibrary') || '[]');
+            const game = library.find(g => g.id === id);
+            
+            if (!game) return;
+            
+            currentGameHTML = game.html;
+            currentGameConfig = game.config;
+            
+            document.getElementById('gameTitle').value = game.config.title;
+            document.getElementById('category').value = game.config.category;
+            document.getElementById('gameType').value = game.config.gameType;
+            document.getElementById('ageRange').value = game.config.ageRange;
+            document.getElementById('duration').value = game.config.duration;
+            document.getElementById('roundsPerLevel').value = game.config.roundsPerLevel;
+            document.getElementById('timerSeconds').value = game.config.timerSeconds;
+            selectColorScheme(game.config.colorScheme);
+            
+            refreshPreview();
+            
+            document.getElementById('downloadBtn').disabled = false;
+            document.getElementById('copyBtn').disabled = false;
+            document.getElementById('saveBtn').disabled = false;
+            
+            updateClinicalInfo(game.config);
+        }
+
+        function deleteGame(id) {
+            if (!confirm('Delete this game from library?')) return;
+            
+            let library = JSON.parse(localStorage.getItem('therapyGameLibrary') || '[]');
+            library = library.filter(g => g.id !== id);
+            localStorage.setItem('therapyGameLibrary', JSON.stringify(library));
+            loadLibrary();
+        }
+
+        function getColorScheme(scheme) {
+            const schemes = {
+                'calm-blue': { primary: '#58a6ff', bg1: '#1f6feb', bg2: '#0969da' },
+                'energetic-purple': { primary: '#7c6af7', bg1: '#bc4bf8', bg2: '#8b5cf6' },
+                'nature-green': { primary: '#3fb950', bg1: '#2ea043', bg2: '#238636' },
+                'warm-orange': { primary: '#f5a623', bg1: '#ff6b35', bg2: '#f77f00' },
+                'high-contrast': { primary: '#000000', bg1: '#ffffff', bg2: '#cccccc' }
+            };
+            return schemes[scheme] || schemes['calm-blue'];
+        }
+
+        function generateEmotionGame(config) {
+            const colors = getColorScheme(config.colorScheme);
+            const diffButtons = config.difficulties.map(d => 
+                '<button class="difficulty-btn" onclick="startGame(\'' + d + '\')">' + d.toUpperCase() + '</button>'
+            ).join('');
+            
+            return '<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + config.title + '</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(135deg,' + colors.bg1 + ' 0%,' + colors.bg2 + ' 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}.header{text-align:center;color:#fff;margin-bottom:20px}.header h1{font-size:2.5rem;text-shadow:2px 2px 10px rgba(0,0,0,.3)}.stats{display:flex;gap:20px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}.stat-card{background:#fff;padding:15px 25px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,.2);text-align:center}.stat-card h3{color:' + colors.primary + ';font-size:1.8rem;margin-bottom:5px}.stat-card p{color:#666;font-size:.9rem}.game-container{background:#fff;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(0,0,0,.2);max-width:700px;width:100%}.face-container{display:flex;justify-content:center;margin-bottom:30px}.question{text-align:center;font-size:1.4rem;color:#333;margin-bottom:30px}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.option-btn{padding:18px;font-size:1.1rem;border:3px solid ' + colors.primary + ';background:#fff;color:' + colors.primary + ';border-radius:12px;cursor:pointer;transition:all .3s ease;font-weight:600}.option-btn:hover{background:' + colors.primary + ';color:#fff;transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,.2)}.option-btn.correct{background:#3fb950;color:#fff;border-color:#3fb950}.option-btn.wrong{background:#f85149;color:#fff;border-color:#f85149}.feedback{margin-top:20px;padding:20px;border-radius:12px;text-align:center;font-size:1.1rem;display:none}.feedback.show{display:block}.feedback.correct{background:#d1f4e0;color:#0d5025;border:2px solid #3fb950}.feedback.wrong{background:#ffd8d6;color:#5a1e1a;border:2px solid #f85149}.next-btn{margin-top:20px;padding:15px 40px;font-size:1.1rem;background:' + colors.primary + ';color:#fff;border:none;border-radius:12px;cursor:pointer;font-weight:600;width:100%}.timer{background:#ff6b6b;color:#fff;padding:10px 20px;border-radius:10px;font-size:1.3rem;font-weight:700}.lives{display:flex;gap:8px;font-size:1.8rem}.difficulty-selector{text-align:center;margin-bottom:30px}.difficulty-btn{margin:5px;padding:12px 25px;font-size:1rem;border:2px solid ' + colors.primary + ';background:#fff;color:' + colors.primary + ';border-radius:10px;cursor:pointer;font-weight:600}.difficulty-btn.active{background:' + colors.primary + ';color:#fff}.game-over{text-align:center}.game-over h2{color:' + colors.primary + ';font-size:2.5rem;margin-bottom:20px}.stars{font-size:3rem;margin:20px 0}</style></head><body><div class="header"><h1>😊 ' + config.title + '</h1><p>Identify the emotion shown</p></div><div class="stats"><div class="stat-card"><h3 id="score">0</h3><p>Score</p></div><div class="stat-card"><h3 id="streak">0</h3><p>Streak</p></div><div class="stat-card"><div class="timer" id="timer">' + config.timerSeconds + 's</div></div><div class="stat-card"><div class="lives" id="lives">❤️❤️❤️</div></div></div><div class="game-container"><div class="difficulty-selector" id="difficultySelector"><h3>Choose Difficulty:</h3>' + diffButtons + '</div><div id="gameArea" style="display:none"><div class="face-container" id="faceContainer"></div><div class="question" id="question">What emotion is this?</div><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next Question →</button></div></div><script>const EMOTIONS={easy:["happy","sad","angry","neutral"],medium:["happy","sad","angry","neutral","surprised","scared"],hard:["happy","sad","angry","neutral","surprised","scared","confused","excited"],expert:["happy","sad","angry","neutral","surprised","scared","confused","excited","embarrassed","tired"]};const SKIN_TONES=["#f9c9b6","#f3b99f","#d9a066","#8d5524","#4a2511"];let gameState={difficulty:"easy",score:0,streak:0,lives:3,round:0,maxRounds:' + config.roundsPerLevel + ',timer:' + config.timerSeconds + ',currentEmotion:"",timerInterval:null};function startGame(e){gameState.difficulty=e,gameState.score=0,gameState.streak=0,gameState.lives=3,gameState.round=0,document.getElementById("difficultySelector").style.display="none",document.getElementById("gameArea").style.display="block",updateStats(),nextQuestion()}function nextQuestion(){if(gameState.round>=gameState.maxRounds)return void endGame();gameState.round++,gameState.timer=' + config.timerSeconds + ';const e=EMOTIONS[gameState.difficulty];gameState.currentEmotion=e[Math.floor(Math.random()*e.length)],renderFace(gameState.currentEmotion),renderOptions(e),document.getElementById("feedback").classList.remove("show"),document.getElementById("nextBtn").style.display="none",startTimer()}function renderFace(e){const t=SKIN_TONES[Math.floor(Math.random()*SKIN_TONES.length)];document.getElementById("faceContainer").innerHTML=generateFaceSVG(e,t)}function generateFaceSVG(e,t){let n="",r="",o="",a="";switch(r=\'<circle cx="75" cy="85" r="12" fill="#000"/><circle cx="125" cy="85" r="12" fill="#000"/><circle cx="78" cy="82" r="4" fill="white"/><circle cx="128" cy="82" r="4" fill="white"/>\',e){case"happy":n=\'<path d="M 60 65 Q 75 60 90 65" stroke="#000" stroke-width="3" fill="none"/><path d="M 110 65 Q 125 60 140 65" stroke="#000" stroke-width="3" fill="none"/>\',o=\'<path d="M 70 115 Q 100 135 130 115" stroke="#000" stroke-width="3" fill="none"/>\',a=\'<ellipse cx="55" cy="100" rx="12" ry="8" fill="#ff9999" opacity="0.6"/><ellipse cx="145" cy="100" rx="12" ry="8" fill="#ff9999" opacity="0.6"/>\';break;case"sad":n=\'<path d="M 60 70 Q 75 65 90 70" stroke="#000" stroke-width="3" fill="none"/><path d="M 110 70 Q 125 65 140 70" stroke="#000" stroke-width="3" fill="none"/>\',o=\'<path d="M 70 125 Q 100 110 130 125" stroke="#000" stroke-width="3" fill="none"/>\',a=\'<path d="M 68 95 Q 65 100 68 105" stroke="#4dabf7" stroke-width="2" fill="none"/>\';break;case"angry":n=\'<path d="M 60 75 L 90 65" stroke="#000" stroke-width="4"/><path d="M 140 75 L 110 65" stroke="#000" stroke-width="4"/>\',o=\'<path d="M 75 120 L 125 120" stroke="#000" stroke-width="3"/>\';break;case"scared":n=\'<path d="M 60 60 L 90 60" stroke="#000" stroke-width="3"/><path d="M 110 60 L 140 60" stroke="#000" stroke-width="3"/>\',r=\'<circle cx="75" cy="85" r="15" fill="#000"/><circle cx="125" cy="85" r="15" fill="#000"/><circle cx="78" cy="82" r="5" fill="white"/><circle cx="128" cy="82" r="5" fill="white"/>\',o=\'<ellipse cx="100" cy="125" rx="12" ry="18" fill="#000"/>\',a=\'<path d="M 45 65 Q 40 60 43 55" stroke="#4dabf7" stroke-width="2" fill="none"/>\';break;case"surprised":n=\'<path d="M 60 55 Q 75 50 90 55" stroke="#000" stroke-width="3" fill="none"/><path d="M 110 55 Q 125 50 140 55" stroke="#000" stroke-width="3" fill="none"/>\',r=\'<circle cx="75" cy="85" r="16" fill="#000"/><circle cx="125" cy="85" r="16" fill="#000"/><circle cx="78" cy="82" r="6" fill="white"/><circle cx="128" cy="82" r="6" fill="white"/>\',o=\'<circle cx="100" cy="125" r="15" fill="#000"/>\';break;case"neutral":n=\'<path d="M 60 70 L 90 70" stroke="#000" stroke-width="3"/><path d="M 110 70 L 140 70" stroke="#000" stroke-width="3"/>\',o=\'<path d="M 75 120 L 125 120" stroke="#000" stroke-width="2"/>\';break;case"confused":n=\'<path d="M 60 65 L 90 70" stroke="#000" stroke-width="3"/><path d="M 110 70 L 140 65" stroke="#000" stroke-width="3"/>\',o=\'<path d="M 75 120 Q 85 125 95 120 Q 105 115 115 120" stroke="#000" stroke-width="2" fill="none"/>\';break;case"excited":n=\'<path d="M 60 60 Q 75 55 90 60" stroke="#000" stroke-width="3" fill="none"/><path d="M 110 60 Q 125 55 140 60" stroke="#000" stroke-width="3" fill="none"/>\',r=\'<path d="M 65 85 Q 75 80 85 85" stroke="#000" stroke-width="3" fill="none"/><path d="M 115 85 Q 125 80 135 85" stroke="#000" stroke-width="3" fill="none"/>\',o=\'<path d="M 65 115 Q 100 145 135 115" stroke="#000" stroke-width="3" fill="none"/><rect x="85" y="130" width="30" height="8" fill="white"/>\',a=\'<ellipse cx="50" cy="100" rx="15" ry="10" fill="#ff6b6b"/><ellipse cx="150" cy="100" rx="15" ry="10" fill="#ff6b6b"/>\';break;case"embarrassed":n=\'<path d="M 60 70 Q 75 68 90 70" stroke="#000" stroke-width="2" fill="none"/><path d="M 110 70 Q 125 68 140 70" stroke="#000" stroke-width="2" fill="none"/>\',r=\'<ellipse cx="75" cy="88" rx="10" ry="8" fill="#000"/><ellipse cx="125" cy="88" rx="10" ry="8" fill="#000"/>\',o=\'<path d="M 80 118 Q 90 122 100 118 Q 110 122 120 118" stroke="#000" stroke-width="2" fill="none"/>\',a=\'<ellipse cx="50" cy="105" rx="20" ry="15" fill="#ff6b6b" opacity="0.7"/><ellipse cx="150" cy="105" rx="20" ry="15" fill="#ff6b6b" opacity="0.7"/>\';break;case"tired":n=\'<path d="M 60 72 Q 75 70 90 72" stroke="#000" stroke-width="2" fill="none"/><path d="M 110 72 Q 125 70 140 72" stroke="#000" stroke-width="2" fill="none"/>\',r=\'<path d="M 65 85 Q 75 88 85 85" stroke="#000" stroke-width="3" fill="none"/><path d="M 115 85 Q 125 88 135 85" stroke="#000" stroke-width="3" fill="none"/>\',o=\'<path d="M 80 120 L 120 120" stroke="#000" stroke-width="2"/>\'}return\'<svg width="200" height="220" viewBox="0 0 200 220"><ellipse cx="100" cy="110" rx="80" ry="90" fill="\'+t+\'" stroke="#000" stroke-width="2"/>\'+n+r+o+a+"</svg>"}function renderOptions(e){const t=[...e].sort(()=>Math.random()-.5).slice(0,4);t.includes(gameState.currentEmotion)||(t[0]=gameState.currentEmotion,t.sort(()=>Math.random()-.5)),document.getElementById("options").innerHTML=t.map(e=>\'<button class="option-btn" onclick="checkAnswer("\'+e+\'")">\'+e.toUpperCase()+"</button>").join("")}function checkAnswer(e){clearInterval(gameState.timerInterval);const t=document.querySelectorAll(".option-btn");t.forEach(t=>{t.disabled=!0,t.textContent.toLowerCase()===gameState.currentEmotion?t.classList.add("correct"):t.textContent.toLowerCase()===e&&t.classList.add("wrong")});const n=document.getElementById("feedback"),r=e===gameState.currentEmotion;r?(gameState.score+=100+20*gameState.streak,gameState.streak++,n.className="feedback correct show",n.textContent="✅ Correct! "+getEmotionExplanation(gameState.currentEmotion)):(gameState.streak=0,gameState.lives--,n.className="feedback wrong show",n.textContent="❌ Wrong! The correct answer is "+gameState.currentEmotion.toUpperCase()+". "+getEmotionExplanation(gameState.currentEmotion),0===gameState.lives)?setTimeout(endGame,2e3):(updateStats(),document.getElementById("nextBtn").style.display="block")}function getEmotionExplanation(e){return{happy:"Happy faces have curved-up smiles and raised cheeks.",sad:"Sad faces have down-turned mouths and sometimes tears.",angry:"Angry faces have furrowed brows and tight mouths.",scared:"Scared faces have wide eyes and open mouths.",surprised:"Surprised faces have raised eyebrows and round mouths.",neutral:"Neutral faces show no strong emotion.",confused:"Confused faces have asymmetric eyebrows or wavy mouths.",excited:"Excited faces have big smiles and bright eyes.",embarrassed:"Embarrassed faces have blushing cheeks.",tired:"Tired faces have half-closed eyes."}[e]||""}function startTimer(){clearInterval(gameState.timerInterval),gameState.timerInterval=setInterval(()=>{gameState.timer--,document.getElementById("timer").textContent=gameState.timer+"s",0===gameState.timer&&(clearInterval(gameState.timerInterval),checkAnswer("timeout"))},1e3)}function updateStats(){document.getElementById("score").textContent=gameState.score,document.getElementById("streak").textContent=gameState.streak,document.getElementById("lives").textContent="❤️".repeat(gameState.lives)}function endGame(){clearInterval(gameState.timerInterval);const e=gameState.score>=800?"⭐⭐⭐":gameState.score>=500?"⭐⭐":"⭐";document.getElementById("gameArea").innerHTML=\'<div class="game-over"><h2>Game Complete!</h2><div class="stars">\'+e+\'</div><div class="stat-card" style="display:inline-block;margin:10px"><h3>\'+gameState.score+\'</h3><p>Final Score</p></div><div class="stat-card" style="display:inline-block;margin:10px"><h3>\'+Math.round(gameState.score/(100*gameState.maxRounds)*100)+\'%</h3><p>Accuracy</p></div><button class="next-btn" onclick="location.reload()">Play Again</button></div>\'}<\/script></body></html>';
+        }
+
+        function generatePatternGame(config) {
+            const colors = getColorScheme(config.colorScheme);
+            const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + config.title + '</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(135deg,' + colors.bg1 + ',' + colors.bg2 + ');min-height:100vh;padding:20px}.header{text-align:center;color:white;margin-bottom:20px}.header h1{font-size:2.5rem}.game-container{background:white;border-radius:20px;padding:40px;max-width:800px;margin:0 auto}</style></head><body><div class="header"><h1>🔷 ' + config.title + '</h1><p>Complete the pattern</p></div><div class="game-container"><h2>Pattern game coming soon!</h2></div></body></html>';
+            return html;
+        }
+
+        function generateMemoryGame(config) {
+            const colors = getColorScheme(config.colorScheme);
+            const html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + config.title + '</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:linear-gradient(135deg,' + colors.bg1 + ',' + colors.bg2 + ');min-height:100vh;padding:20px}.header{text-align:center;color:white;margin-bottom:20px}.header h1{font-size:2.5rem}.game-container{background:white;border-radius:20px;padding:40px;max-width:800px;margin:0 auto}</style></head><body><div class="header"><h1>🃏 ' + config.title + '</h1><p>Find all matching pairs</p></div><div class="game-container"><h2>Memory game coming soon!</h2></div></body></html>';
+            return html;
+        }
+
+        window.addEventListener('load', loadLibrary);
+    </script>
+</body>
+</html>

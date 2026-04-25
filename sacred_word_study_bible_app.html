@@ -1,0 +1,288 @@
+
+<style>
+:root{--gold:#C4944A;--gl:rgba(196,148,74,0.10);--gb:rgba(196,148,74,0.22);}
+*{box-sizing:border-box;margin:0;padding:0;}
+.sr{font-family:Georgia,'Times New Roman',var(--font-serif);}
+.hb{direction:rtl;unicode-bidi:bidi-override;font-family:Georgia,'Times New Roman',serif;}
+.gk{font-family:Georgia,'Times New Roman',serif;}
+button{cursor:pointer;}
+@keyframes blink{0%,80%,100%{opacity:0.15}40%{opacity:1}}
+.ld span{display:inline-block;animation:blink 1.3s infinite both;color:var(--gold);font-size:26px;}
+.ld span:nth-child(2){animation-delay:.2s;}
+.ld span:nth-child(3){animation-delay:.4s;}
+.wt:hover{background:rgba(196,148,74,0.22)!important;}
+</style>
+
+<div style="position:relative;min-height:680px;display:flex;flex-direction:column;background:var(--color-background-primary);" id="app">
+
+<div style="padding:1rem 1.25rem 0.65rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div style="width:34px;height:34px;background:var(--gold);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    <div>
+      <h1 class="sr" style="font-size:19px;font-weight:600;color:#7A5C0A;line-height:1.1;">Sacred Word Study</h1>
+      <p style="font-size:11px;color:var(--color-text-secondary);">Hebrew · Greek · Scripture</p>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <button onclick="showVocab()" style="padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--gl);font-size:12px;color:#7A5C0A;">
+      Vocab (<span id="vc">0</span>)
+    </button>
+    <button onclick="showBookmarks()" style="padding:5px 12px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--gl);font-size:12px;color:#7A5C0A;">
+      Saved (<span id="bc">0</span>)
+    </button>
+  </div>
+</div>
+
+<div id="bnav" style="padding:0.6rem 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto;white-space:nowrap;flex-shrink:0;"></div>
+<div id="cnav" style="padding:0.45rem 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex-shrink:0;"></div>
+
+<div style="display:flex;flex:1;overflow:hidden;">
+  <div id="vp" style="flex:1;overflow-y:auto;padding:1.1rem 1.25rem;"></div>
+  <div id="ap" style="width:330px;border-left:0.5px solid var(--color-border-tertiary);overflow-y:auto;padding:1rem;display:none;flex-shrink:0;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.9rem;">
+      <h3 style="font-size:14px;font-weight:500;color:#7A5C0A;">Word Study</h3>
+      <button onclick="closeAP()" style="background:none;border:none;font-size:20px;color:var(--color-text-secondary);line-height:1;padding:0;">×</button>
+    </div>
+    <div id="ac"></div>
+  </div>
+</div>
+
+<div id="ov" style="display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.38);z-index:50;" onclick="if(event.target===this)closeOv();">
+  <div style="position:absolute;right:0;top:0;bottom:0;width:370px;background:var(--color-background-primary);padding:1.25rem;overflow-y:auto;border-left:0.5px solid var(--color-border-tertiary);">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <h2 id="ot" style="font-size:16px;font-weight:500;color:#7A5C0A;"></h2>
+      <button onclick="closeOv()" style="background:none;border:none;font-size:20px;color:var(--color-text-secondary);line-height:1;padding:0;">×</button>
+    </div>
+    <div id="oc"></div>
+  </div>
+</div>
+</div>
+
+<script>
+const BD={books:[
+{id:"genesis",name:"Genesis",lang:"hebrew",testament:"OT",chapters:[
+{num:1,title:"Creation",context:"The opening chapter establishes God as sovereign Creator. The Hebrew בָּרָא (bara) is used exclusively of divine creation — only God is ever its subject in all of Scripture.",verses:[
+{id:"g1",ref:"Genesis 1:1",text:"In the beginning God created the heavens and the earth.",heb:"בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ",pron:"Bereishit bara Elohim et ha-shamayim v'et ha-aretz",words:[{w:"בְּרֵאשִׁית",p:"Bereishit",m:"In the beginning"},{w:"בָּרָא",p:"Bara",m:"Created — divine act only"},{w:"אֱלֹהִים",p:"Elohim",m:"God (majestic plural)"}]},
+{id:"g2",ref:"Genesis 1:2",text:"The earth was without form and void, and darkness was over the face of the deep. And the Spirit of God was hovering over the face of the waters.",heb:"וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל-פְּנֵי הַמָּיִם",pron:"V'ruach Elohim merachefet al-penei ha-mayim",words:[{w:"רוּחַ",p:"Ruach",m:"Spirit/wind/breath"},{w:"מְרַחֶפֶת",p:"Merachefet",m:"Hovering — like a mother bird over her nest"}]},
+{id:"g3",ref:"Genesis 1:26-27",text:"Then God said, 'Let us make man in our image, after our likeness.' So God created man in his own image; male and female he created them.",heb:"נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ כִּדְמוּתֵנוּ",pron:"Na'aseh adam b'tzalmenu kidmutenu",words:[{w:"אָדָם",p:"Adam",m:"Man/humanity — related to אֲדָמָה (adamah, ground)"},{w:"צֶלֶם",p:"Tzelem",m:"Image — used of royal statues representing a king"}]}
+]},
+{num:22,title:"The Binding of Isaac",context:"The Akedah — Abraham's supreme test of faith. The name of the place, יְהוָה יִרְאֶה (Adonai-Jireh), encodes a promise: God will see, God will provide.",verses:[
+{id:"g4",ref:"Genesis 22:1",text:"After these things God tested Abraham.",heb:"וְהָאֱלֹהִים נִסָּה אֶת-אַבְרָהָם",pron:"Ve-ha-Elohim nisa et-Avraham",words:[{w:"נִסָּה",p:"Nisa",m:"Tested/proved — root of נִסָּיוֹן (test/trial)"}]},
+{id:"g5",ref:"Genesis 22:14",text:"Abraham called the name of that place, 'The LORD will provide'; as it is said to this day, 'On the mount of the LORD it shall be provided.'",heb:"וַיִּקְרָא אַבְרָהָם שֵׁם הַמָּקוֹם הַהוּא יְהוָה יִרְאֶה",pron:"Va-yikra Avraham shem ha-makom ha-hu Adonai Yir'eh",words:[{w:"יִרְאֶה",p:"Yir'eh",m:"Will see/provide — root of Yerushalayim (Jerusalem)"}]}
+]}
+]},
+{id:"exodus",name:"Exodus",lang:"hebrew",testament:"OT",chapters:[
+{num:3,title:"The Burning Bush",context:"The most sacred divine name revelation. אֶהְיֶה אֲשֶׁר אֶהְיֶה — the ineffable I AM — declares that God's very essence is self-existent being, the ground of all existence.",verses:[
+{id:"e1",ref:"Exodus 3:5",text:"Do not come near; take your sandals off your feet, for the place on which you are standing is holy ground.",heb:"כִּי הַמָּקוֹם אֲשֶׁר אַתָּה עוֹמֵד עָלָיו אַדְמַת-קֹדֶשׁ הוּא",pron:"Ki ha-makom asher atah omed alav admat-kodesh hu",words:[{w:"קֹדֶשׁ",p:"Kodesh",m:"Holy/set apart — root of קְדֻשָּׁה (holiness)"},{w:"אַדְמָה",p:"Adamah",m:"Ground/earth (same root as Adam)"}]},
+{id:"e2",ref:"Exodus 3:14",text:"God said to Moses, 'I AM WHO I AM.' And he said, 'Say this to the people of Israel: I AM has sent me to you.'",heb:"אֶהְיֶה אֲשֶׁר אֶהְיֶה",pron:"Ehyeh Asher Ehyeh",words:[{w:"אֶהְיֶה",p:"Ehyeh",m:"I AM/I will be — first person of הָיָה (hayah, to be)"},{w:"יְהוָה",p:"YHWH",m:"The divine name — related to הָיָה, pure self-existent being"}]}
+]}
+]},
+{id:"psalms",name:"Psalms",lang:"hebrew",testament:"OT",chapters:[
+{num:23,title:"The Good Shepherd",context:"David's most beloved psalm. The key word חֶסֶד (hesed) in verse 6 — often translated 'mercy' or 'lovingkindness' — is one of the richest theological words in the entire Bible.",verses:[
+{id:"p1",ref:"Psalm 23:1",text:"The LORD is my shepherd; I shall not want.",heb:"יְהוָה רֹעִי לֹא אֶחְסָר",pron:"Adonai ro'i lo echsar",words:[{w:"רֹעִי",p:"Ro'i",m:"My shepherd — from רָעָה (ra'ah, to feed/tend)"},{w:"אֶחְסָר",p:"Echsar",m:"I shall lack — implies complete sufficiency in God"}]},
+{id:"p2",ref:"Psalm 23:4",text:"Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me.",heb:"גַּם כִּי-אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא-אִירָא רָע",pron:"Gam ki-elech b'gei tzalmavet lo-ira ra",words:[{w:"צַלְמָוֶת",p:"Tzalmavet",m:"Shadow of death — tzal (shadow) + mavet (death)"}]},
+{id:"p3",ref:"Psalm 23:6",text:"Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the LORD forever.",heb:"אַךְ טוֹב וָחֶסֶד יִרְדְּפוּנִי כָּל-יְמֵי חַיַּי",pron:"Ach tov va-hesed yirdefuni kol-yemei chayai",words:[{w:"חֶסֶד",p:"Hesed",m:"Steadfast covenant love — tender loyalty that never lets go"},{w:"טוֹב",p:"Tov",m:"Good — same word used in Genesis 1 creation"}]}
+]},
+{num:139,title:"The All-Knowing God",context:"David's meditation on God's omniscience. The Hebrew יָדַע (yada) — to know — goes far beyond intellectual knowledge into the deepest personal intimacy.",verses:[
+{id:"p4",ref:"Psalm 139:1-2",text:"O LORD, you have searched me and known me! You know when I sit down and when I rise up; you discern my thoughts from afar.",heb:"יְהוָה חֲקַרְתַּנִי וַתֵּדָע",pron:"Adonai chakartani va-teda",words:[{w:"יָדַע",p:"Yada",m:"To know intimately — used of the deepest personal relationship and even marital union"},{w:"חָקַר",p:"Chakar",m:"To search/examine — thorough, investigative knowledge"}]},
+{id:"p5",ref:"Psalm 139:14",text:"I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well.",heb:"נוֹרָאוֹת נִפְלֵיתִי נִפְלָאִים מַעֲשֶׂיךָ",pron:"Nora'ot nifleti nifla'im ma'asecha",words:[{w:"נוֹרָאוֹת",p:"Nora'ot",m:"Fearfully/awesomely — from יָרֵא (to fear/revere)"},{w:"נִפְלָאִים",p:"Nifla'im",m:"Wonderfully/marvelously — from פָּלָא (to be extraordinary)"}]}
+]}
+]},
+{id:"isaiah",name:"Isaiah",lang:"hebrew",testament:"OT",chapters:[
+{num:40,title:"Comfort My People",context:"Isaiah 40 opens the second major section with magnificent comfort. The Hebrew קָוָה (kavah, to wait/hope) carries the image of a rope drawn taut with expectation.",verses:[
+{id:"i1",ref:"Isaiah 40:1",text:"Comfort, comfort my people, says your God.",heb:"נַחֲמוּ נַחֲמוּ עַמִּי יֹאמַר אֱלֹהֵיכֶם",pron:"Nachamu nachamu ami yomar Eloheichem",words:[{w:"נַחֲמוּ",p:"Nachamu",m:"Comfort — doubled for intensity; root of the name Nahum"}]},
+{id:"i2",ref:"Isaiah 40:31",text:"But they who wait for the LORD shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint.",heb:"וְקוֹיֵ יְהוָה יַחֲלִיפוּ כֹחַ יַעֲלוּ אֵבֶר כַּנְּשָׁרִים",pron:"Ve-kovei Adonai yachaliru koach ya'alu ever ka-nesharim",words:[{w:"קָוָה",p:"Kavah",m:"To wait/hope — like a rope pulled taut; strained, active expectation"},{w:"יַחֲלִיפוּ",p:"Yachaliru",m:"Shall renew/exchange — swap out exhausted strength for God's"}]}
+]},
+{num:53,title:"The Suffering Servant",context:"Written 700 years before the crucifixion. Isaiah uses legal and sacrificial vocabulary to describe substitutionary atonement with stunning precision.",verses:[
+{id:"i3",ref:"Isaiah 53:5",text:"He was pierced for our transgressions; he was crushed for our iniquities; upon him was the chastisement that brought us peace, and with his wounds we are healed.",heb:"וְהוּא מְחֹלָל מִפְּשָׁעֵנוּ מְדֻכָּא מֵעֲו‍ֹנֹתֵינוּ",pron:"Ve-hu mecholal mi-pesha'enu meduka me'avonotenu",words:[{w:"מְחֹלָל",p:"Mecholal",m:"Pierced/profaned — from חָלַל, to pierce"},{w:"שָׁלוֹם",p:"Shalom",m:"Peace/wholeness/completeness — far beyond absence of conflict"},{w:"רָפָא",p:"Rafa",m:"Healed — root of Raphael (God heals) and רוֹפֵא (doctor)"}]}
+]}
+]},
+{id:"john",name:"John",lang:"greek",testament:"NT",chapters:[
+{num:1,title:"The Word Made Flesh",context:"John opens with an intentional echo of Genesis 1. The Greek λόγος (Logos) was the Stoic term for the rational principle ordering the universe — John reveals it as a Person.",verses:[
+{id:"j1",ref:"John 1:1",text:"In the beginning was the Word, and the Word was with God, and the Word was God.",grk:"Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.",pron:"En archē ēn ho Logos, kai ho Logos ēn pros ton Theon, kai Theos ēn ho Logos.",words:[{w:"λόγος",p:"Logos",m:"Word/reason — the rational principle; Stoics used it for the mind ordering all creation"},{w:"ἀρχῇ",p:"Archē",m:"Beginning — same word as Genesis 1:1 LXX"},{w:"θεός",p:"Theos",m:"God — Jesus is fully divine (qualitative anarthrous noun)"}]},
+{id:"j2",ref:"John 1:14",text:"And the Word became flesh and dwelt among us, and we have seen his glory, full of grace and truth.",grk:"Καὶ ὁ λόγος σὰρξ ἐγένετο καὶ ἐσκήνωσεν ἐν ἡμῖν",pron:"Kai ho Logos sarx egeneto kai eskēnōsen en hēmin",words:[{w:"σάρξ",p:"Sarx",m:"Flesh — full human materiality"},{w:"ἐσκήνωσεν",p:"Eskēnōsen",m:"Tabernacled/dwelt — σκηνή (tent/tabernacle); echoes the Exodus dwelling of God"},{w:"χάρις",p:"Charis",m:"Grace — unmerited favor; root of εὐχαριστία (Eucharist)"}]}
+]},
+{num:3,title:"Born Again",context:"The Greek ἄνωθεν (anothen) is deliberately ambiguous: it means both 'again' AND 'from above' simultaneously — Jesus intends both meanings at once.",verses:[
+{id:"j3",ref:"John 3:3",text:"Jesus answered, 'Truly, truly, I say to you, unless one is born again he cannot see the kingdom of God.'",grk:"ἐὰν μή τις γεννηθῇ ἄνωθεν, οὐ δύναται ἰδεῖν τὴν βασιλείαν τοῦ θεοῦ",pron:"ean mē tis gennēthē anōthen, ou dynatai idein tēn basileian tou theou",words:[{w:"ἄνωθεν",p:"Anōthen",m:"Again AND from above — Jesus uses both meanings intentionally"},{w:"γεννάω",p:"Gennaō",m:"To bear/beget — used for both physical and spiritual birth"}]},
+{id:"j4",ref:"John 3:16",text:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.",grk:"Οὕτως γὰρ ἠγάπησεν ὁ θεὸς τὸν κόσμον, ὥστε τὸν υἱὸν τὸν μονογενῆ ἔδωκεν",pron:"Houtōs gar ēgapēsen ho Theos ton kosmon, hōste ton Huion ton monogenē edōken",words:[{w:"ἀγάπη",p:"Agapē",m:"Unconditional love — distinct from ἔρως (romance) and φιλία (friendship)"},{w:"μονογενής",p:"Monogenēs",m:"Only/unique — mono (one) + genes (kind); used only of Jesus and Isaac"},{w:"ζωή αἰώνιος",p:"Zōē aiōnios",m:"Eternal life — aiōnios = quality of the coming age, not just endless duration"}]}
+]},
+{num:14,title:"The Way, Truth, Life",context:"Spoken the night before the crucifixion. The three words — ὁδός, ἀλήθεια, ζωή — each carry profound depth in Greek philosophy and Jewish theology.",verses:[
+{id:"j5",ref:"John 14:1",text:"Let not your hearts be troubled. Believe in God; believe also in me.",grk:"Μὴ ταρασσέσθω ὑμῶν ἡ καρδία",pron:"Mē tarassesthō hymōn hē kardia",words:[{w:"ταράσσω",p:"Tarassō",m:"To trouble/stir — used of water being stirred (John 5:4) and inner agitation"},{w:"καρδία",p:"Kardia",m:"Heart — center of the whole person: will, mind, emotion"}]},
+{id:"j6",ref:"John 14:6",text:"Jesus said, 'I am the way, and the truth, and the life. No one comes to the Father except through me.'",grk:"Ἐγώ εἰμι ἡ ὁδὸς καὶ ἡ ἀλήθεια καὶ ἡ ζωή",pron:"Egō eimi hē hodos kai hē alētheia kai hē zōē",words:[{w:"ὁδός",p:"Hodos",m:"Way/road — early Christians were called followers of 'the Way' (Acts 9:2)"},{w:"ἀλήθεια",p:"Alētheia",m:"Truth — literally 'uncovered/not hidden'; a-lēthē (un-forgotten)"},{w:"ζωή",p:"Zōē",m:"Life — divine life; distinct from βίος (bios, biological life)"}]}
+]}
+]},
+{id:"romans",name:"Romans",lang:"greek",testament:"NT",chapters:[
+{num:8,title:"Life in the Spirit",context:"Paul's masterpiece chapter. The word κατάκριμα (condemnation) in v.1 is a downward judicial verdict — the exact opposite of the freedom declared throughout this chapter.",verses:[
+{id:"r1",ref:"Romans 8:1",text:"There is therefore now no condemnation for those who are in Christ Jesus.",grk:"Οὐδὲν ἄρα νῦν κατάκριμα τοῖς ἐν Χριστῷ Ἰησοῦ",pron:"Ouden ara nun katakrima tois en Christō Iēsou",words:[{w:"κατάκριμα",p:"Katakrima",m:"Condemnation — kata (down/against) + krima (judgment); a downward verdict"},{w:"ἐν Χριστῷ",p:"En Christō",m:"In Christ — Paul's key phrase (160x); vital union with the Messiah"}]},
+{id:"r2",ref:"Romans 8:28",text:"And we know that for those who love God all things work together for good, for those who are called according to his purpose.",grk:"πάντα συνεργεῖ εἰς ἀγαθὸν τοῖς κατὰ πρόθεσιν κλητοῖς οὖσιν",pron:"Panta synergei eis agathon tois kata prothesin klētois ousin",words:[{w:"συνεργεῖ",p:"Synergei",m:"Works together — origin of English 'synergy'; syn (together) + ergon (work)"},{w:"πρόθεσις",p:"Prothesis",m:"Purpose/plan — set forth in advance; also used for the showbread set before God"}]},
+{id:"r3",ref:"Romans 8:38-39",text:"For I am sure that neither death nor life, nor angels nor rulers, nor things present nor things to come, nor height nor depth, nor anything in all creation, will be able to separate us from the love of God in Christ Jesus our Lord.",grk:"πέπεισμαι ὅτι οὔτε θάνατος οὔτε ζωή... χωρίσαι ἀπὸ τῆς ἀγάπης τοῦ θεοῦ",pron:"Pepeismai hoti oute thanatos oute zōē... chōrisai apo tēs agapēs tou Theou",words:[{w:"χωρίζω",p:"Chōrizō",m:"To separate/divorce — the same word used for marital separation (1 Cor 7:10)"}]}
+]},
+{num:12,title:"Living Sacrifice",context:"Paul calls for embodied worship. The Greek μεταμορφόω (metamorphoō) gives us 'metamorphosis' — total transformation from within, used also at the Transfiguration.",verses:[
+{id:"r4",ref:"Romans 12:1",text:"I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship.",grk:"παρακαλῶ... παραστῆσαι τὰ σώματα ὑμῶν θυσίαν ζῶσαν",pron:"Parakalō... parastēsai ta sōmata hymōn thysian zōsan",words:[{w:"παρακαλέω",p:"Parakaleō",m:"To appeal/exhort/comfort — related to Παράκλητος (Paraclete, the Holy Spirit)"},{w:"λογικὴν λατρείαν",p:"Logikēn latreian",m:"Reasonable/word-based worship — as opposed to empty ritual"}]},
+{id:"r5",ref:"Romans 12:2",text:"Do not be conformed to this world, but be transformed by the renewal of your mind.",grk:"μὴ συσχηματίζεσθε τῷ αἰῶνι τούτῳ, ἀλλὰ μεταμορφοῦσθε τῇ ἀνακαινώσει τοῦ νοός",pron:"Mē syschēmatizesthe tō aiōni toutō, alla metamorphousthe tē anakainōsei tou noos",words:[{w:"μεταμορφόω",p:"Metamorphoō",m:"To metamorphose — transform from within; used at the Transfiguration (Matt 17:2)"},{w:"νοῦς",p:"Nous",m:"Mind — faculty of moral reasoning and spiritual perception"}]}
+]}
+]},
+{id:"hebrews",name:"Hebrews",lang:"greek",testament:"NT",chapters:[
+{num:11,title:"Hall of Faith",context:"The great faith chapter. The Greek πίστις (pistis) is far more than intellectual belief — it was a banking term for a financial guarantee, active trust with real weight.",verses:[
+{id:"h1",ref:"Hebrews 11:1",text:"Now faith is the assurance of things hoped for, the conviction of things not seen.",grk:"Ἔστιν δὲ πίστις ἐλπιζομένων ὑπόστασις, πραγμάτων ἔλεγχος οὐ βλεπομένων",pron:"Estin de pistis elpizomenōn hypostasis, pragmatōn elenchos ou blepomenōn",words:[{w:"πίστις",p:"Pistis",m:"Faith/trust — a banking guarantee; the very word used for the Trinity's substance"},{w:"ὑπόστασις",p:"Hypostasis",m:"Title deed/substance/assurance — the word later used for persons of the Trinity"},{w:"ἔλεγχος",p:"Elenchos",m:"Conviction/proof — a legal cross-examination that produces certainty"}]},
+{id:"h2",ref:"Hebrews 11:6",text:"And without faith it is impossible to please him, for whoever would draw near to God must believe that he exists and that he rewards those who seek him.",grk:"χωρὶς δὲ πίστεως ἀδύνατον εὐαρεστῆσαι",pron:"Chōris de pisteōs adynaton euarestēsai",words:[{w:"εὐαρεστέω",p:"Euaresteō",m:"To please/be well-pleasing — eu (well) + arestō (to please); used of Enoch walking with God"}]}
+]}
+]}
+]};
+
+let curB=0,curC=0,bmarks=new Set(),notes={},vocab=[],studied=new Set();
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function escJ(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+
+function rBnav(){
+  document.getElementById('bnav').innerHTML=BD.books.map((b,i)=>`<button onclick="selB(${i})" style="display:inline-block;margin-right:5px;padding:4px 13px;border-radius:20px;font-size:12px;font-weight:500;border:0.5px solid;${i===curB?'background:var(--gold);border-color:var(--gold);color:white;':'background:transparent;border-color:var(--color-border-tertiary);color:var(--color-text-secondary);'}">${b.name} <span style="font-size:10px;opacity:.65;">${b.testament}</span></button>`).join('');
+}
+
+function rCnav(){
+  const b=BD.books[curB];
+  document.getElementById('cnav').innerHTML=`<span style="font-size:11px;color:var(--color-text-secondary);margin-right:2px;">Chapter:</span>`+b.chapters.map((ch,i)=>`<button onclick="selC(${i})" style="padding:3px 11px;border-radius:var(--border-radius-md);font-size:12px;border:0.5px solid;margin-right:3px;${i===curC?'background:var(--gold);border-color:var(--gold);color:white;':'background:var(--color-background-secondary);border-color:var(--color-border-tertiary);color:var(--color-text-secondary);'}">${ch.num}</button>`).join('');
+}
+
+function selB(i){curB=i;curC=0;closeAP();rBnav();rCnav();rV();}
+function selC(i){curC=i;closeAP();rCnav();rV();}
+
+function rV(){
+  const bk=BD.books[curB],ch=bk.chapters[curC];
+  const lLab=bk.lang==='hebrew'?'Hebrew':'Koine Greek';
+  document.getElementById('vp').innerHTML=`
+    <div style="margin-bottom:1.25rem;">
+      <h2 class="sr" style="font-size:21px;font-weight:600;color:#7A5C0A;margin-bottom:3px;">${bk.name} ${ch.num} — ${ch.title}</h2>
+      <span style="font-size:11px;padding:2px 9px;border-radius:20px;background:var(--gl);color:#7A5C0A;">${bk.testament} · ${lLab}</span>
+      <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;border-left:2.5px solid var(--gb);padding-left:11px;margin-top:9px;">${ch.context}</p>
+    </div>
+    ${ch.verses.map(v=>vCard(v,bk.lang)).join('')}
+  `;
+}
+
+function vCard(v,lang){
+  const bm=bmarks.has(v.id);
+  const nt=notes[v.id]||'';
+  const isH=!!v.heb;
+  const lt=v.heb||v.grk||'';
+  const lb=lt?`
+    <div style="background:var(--gl);border-radius:var(--border-radius-md);padding:10px 13px;margin:9px 0;border:0.5px solid var(--gb);">
+      <div style="font-size:10px;font-weight:500;color:#9A7A20;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;">${isH?'עִבְרִית · Hebrew':'Ἑλληνικά · Koine Greek'}</div>
+      <p class="${isH?'hb sr':'gk sr'}" style="font-size:1.22em;line-height:1.9;color:var(--color-text-primary);margin-bottom:5px;">${lt}</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);font-style:italic;margin-bottom:8px;">${v.pron}</p>
+      <div>${(v.words||[]).map(w=>`<button class="wt" onclick="sW('${escJ(w.w)}','${escJ(w.p)}','${escJ(w.m)}','${escJ(v.ref)}','${lang}')" style="background:var(--gl);border:0.5px solid var(--gb);color:#7A5C0A;font-size:12px;padding:3px 9px;border-radius:20px;margin:2px;font-family:Georgia,serif;">${w.w} <span style="font-size:10px;opacity:.65;">${w.p}</span></button>`).join('')}</div>
+    </div>`:'';
+  return `<div style="background:var(--color-background-primary);border:0.5px solid var(--gb);border-left:3px solid var(--gold);border-radius:var(--border-radius-lg);padding:1rem 1.1rem;margin-bottom:1rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;">
+      <span style="font-size:11px;font-weight:500;padding:2px 9px;border-radius:20px;background:var(--gl);color:#7A5C0A;">${v.ref}</span>
+      <div style="display:flex;gap:7px;align-items:center;">
+        <button onclick="sV('${v.id}')" style="border:0.5px solid var(--gb);background:none;color:#7A5C0A;font-size:11px;padding:3px 9px;border-radius:20px;">✦ Study</button>
+        <button onclick="tBm('${v.id}')" style="background:none;border:none;font-size:17px;color:${bm?'var(--gold)':'var(--color-text-secondary)'};">${bm?'★':'☆'}</button>
+      </div>
+    </div>
+    <p class="sr" style="font-size:1.18em;line-height:1.85;color:var(--color-text-primary);">"${v.text}"</p>
+    ${lb}
+    <div style="margin-top:9px;border-top:0.5px solid var(--color-border-tertiary);padding-top:9px;">
+      ${nt?`<p style="font-size:12px;color:var(--color-text-secondary);margin-bottom:7px;font-style:italic;">📝 ${esc(nt)}</p>`:''}
+      <div style="display:flex;gap:5px;">
+        <input type="text" id="ni-${v.id}" placeholder="Add a study note…" value="${esc(nt)}" style="flex:1;font-size:12px;padding:5px 9px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-primary);">
+        <button onclick="svN('${v.id}')" style="padding:5px 10px;background:var(--gl);border:0.5px solid var(--gb);border-radius:var(--border-radius-md);font-size:11px;color:#7A5C0A;">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function tBm(id){if(bmarks.has(id)){bmarks.delete(id);}else{bmarks.add(id);}document.getElementById('bc').textContent=bmarks.size;rV();}
+function svN(id){const el=document.getElementById('ni-'+id);if(el){notes[id]=el.value;rV();}}
+
+async function sW(word,pron,meaning,ref,lang){
+  const key=word+'|'+lang;
+  if(!studied.has(key)){studied.add(key);vocab.push({w:word,p:pron,m:meaning,r:ref,l:lang});document.getElementById('vc').textContent=vocab.length;}
+  openAP();
+  document.getElementById('ac').innerHTML=`<div style="text-align:center;padding:1.75rem 0;">
+    <p class="sr" style="font-size:1.7em;color:#7A5C0A;${lang==='hebrew'?'direction:rtl;':''}">${word}</p>
+    <p style="font-size:12px;color:var(--color-text-secondary);font-style:italic;margin:4px 0 1.25rem;">${pron} · ${ref}</p>
+    <div class="ld"><span>•</span><span>•</span><span>•</span></div>
+    <p style="font-size:11px;color:var(--color-text-secondary);margin-top:6px;">Consulting the lexicon…</p>
+  </div>`;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`You are a biblical language scholar. Give a rich word study for the ${lang==='hebrew'?'Hebrew':'Koine Greek'} word "${word}" (${pron}) from ${ref}, which means "${meaning}".\n\nUse these sections:\n\n**The Word**\n1-2 sentences on form (verb parsing or noun details).\n\n**Root & Etymology**\nThe root/stem and its semantic range and development.\n\n**Theological Significance**\n2-3 sentences on why this word matters theologically.\n\n**Key Occurrences**\n3 other meaningful uses in Scripture with reference and 1-line context.\n\n**Memory Hook**\nA fun, creative way to remember this word for language learners.\n\nUnder 350 words. Scholarly but warm and accessible.`}]})});
+    const d=await r.json();
+    const t=d.content.map(b=>b.text||'').join('');
+    document.getElementById('ac').innerHTML=`
+      <div style="padding:9px 12px;background:var(--gl);border-radius:var(--border-radius-md);border:0.5px solid var(--gb);margin-bottom:10px;">
+        <p class="sr" style="font-size:1.55em;color:#7A5C0A;${lang==='hebrew'?'direction:rtl;':''}">${word}</p>
+        <p style="font-size:11px;color:var(--color-text-secondary);font-style:italic;">${pron} · ${ref}</p>
+      </div>
+      <div style="font-size:13px;line-height:1.75;color:var(--color-text-primary);">${md(t)}</div>
+      <button onclick="sendPrompt('Go deeper on the biblical ${lang==='hebrew'?'Hebrew':'Greek'} word ${word}: give me related words, fuller etymology, and example sentences to practice reading it.')" style="margin-top:.9rem;width:100%;padding:7px;background:var(--gl);border:0.5px solid var(--gb);border-radius:var(--border-radius-md);font-size:12px;color:#7A5C0A;">Go deeper in chat ↗</button>`;
+  }catch(e){document.getElementById('ac').innerHTML=`<p style="color:var(--color-text-secondary);font-size:13px;padding:1rem 0;">Unable to load word study. Please try again.</p>`;}
+}
+
+async function sV(vid){
+  let v=null,bk=null;
+  for(const b of BD.books){for(const ch of b.chapters){const f=ch.verses.find(x=>x.id===vid);if(f){v=f;bk=b;break;}}if(v)break;}
+  if(!v)return;
+  openAP();
+  document.getElementById('ac').innerHTML=`<div style="text-align:center;padding:1.75rem 0;">
+    <p class="sr" style="font-size:1.05em;color:#7A5C0A;">${v.ref}</p>
+    <div class="ld" style="margin-top:1.25rem;"><span>•</span><span>•</span><span>•</span></div>
+    <p style="font-size:11px;color:var(--color-text-secondary);margin-top:6px;">Studying the passage…</p>
+  </div>`;
+  const ln=bk.lang==='hebrew'?'Hebrew':'Koine Greek';
+  const lt=v.heb||v.grk||'';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`You are a biblical scholar and language teacher. Study ${v.ref}: "${v.text}"${lt?`\nOriginal ${ln}: ${lt}`:''}.\n\n**Historical & Literary Context**\n1-2 sentences on when/why written and its place in the biblical narrative.\n\n**Language Highlights**\n2-3 specific ${ln} words or phrases and what they add beyond the English. Be concrete.\n\n**Theological Heart**\nThe central truth of this verse in 2-3 sentences.\n\n**Application**\nOne direct, personal implication for faith or daily life.\n\n**For Reflection**\nOne open-ended question to meditate on.\n\nUnder 280 words. Warm and scholarly.`}]})});
+    const d=await r.json();
+    const t=d.content.map(b=>b.text||'').join('');
+    document.getElementById('ac').innerHTML=`
+      <div style="padding:9px 12px;background:var(--gl);border-left:3px solid var(--gold);border-radius:var(--border-radius-md);margin-bottom:10px;">
+        <p style="font-size:11px;font-weight:500;color:#9A7A20;">${v.ref}</p>
+        <p class="sr" style="font-size:.95em;line-height:1.75;color:var(--color-text-primary);margin-top:3px;">"${v.text}"</p>
+      </div>
+      <div style="font-size:13px;line-height:1.75;color:var(--color-text-primary);">${md(t)}</div>
+      <button onclick="sendPrompt('Go deeper on ${v.ref}: show me a word-by-word interlinear breakdown with ${ln} grammar, and suggest 3 related passages.')" style="margin-top:.9rem;width:100%;padding:7px;background:var(--gl);border:0.5px solid var(--gb);border-radius:var(--border-radius-md);font-size:12px;color:#7A5C0A;">Go deeper in chat ↗</button>`;
+  }catch(e){document.getElementById('ac').innerHTML=`<p style="color:var(--color-text-secondary);font-size:13px;padding:1rem 0;">Unable to load study. Please try again.</p>`;}
+}
+
+function md(t){return t.replace(/\*\*(.*?)\*\*/g,'<strong style="font-weight:500;color:#7A5C0A;">$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/^(\d+)\. /gm,(m,n)=>`<br><span style="color:#9A7A20;font-weight:500;">${n}.</span> `).replace(/\n\n/g,'</p><p style="margin-top:9px;">').replace(/\n/g,'<br>');}
+
+function openAP(){document.getElementById('ap').style.display='block';}
+function closeAP(){document.getElementById('ap').style.display='none';}
+
+function showVocab(){
+  document.getElementById('ot').textContent=`Vocabulary Bank (${vocab.length})`;
+  document.getElementById('oc').innerHTML=vocab.length===0?`<p style="color:var(--color-text-secondary);font-size:13px;padding:2rem 0;text-align:center;">Click any highlighted original-language word to add it to your vocab bank.</p>`:
+  vocab.slice().reverse().map(w=>`<div onclick="sW('${escJ(w.w)}','${escJ(w.p)}','${escJ(w.m)}','${escJ(w.r)}','${w.l}');closeOv();" style="padding:10px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:7px;cursor:pointer;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+      <span class="sr" style="font-size:1.3em;color:#7A5C0A;${w.l==='hebrew'?'direction:rtl;':''}">${w.w}</span>
+      <span style="font-size:10px;padding:2px 7px;border-radius:12px;background:var(--gl);color:#9A7A20;">${w.l==='hebrew'?'HEB':'GRK'}</span>
+    </div>
+    <p style="font-size:11px;color:var(--color-text-secondary);font-style:italic;">${w.p}</p>
+    <p style="font-size:12px;color:var(--color-text-primary);margin-top:2px;">${w.m}</p>
+    <p style="font-size:10px;color:var(--color-text-secondary);margin-top:3px;">${w.r}</p>
+  </div>`).join('');
+  document.getElementById('ov').style.display='block';
+}
+
+function showBookmarks(){
+  document.getElementById('ot').textContent=`Saved Verses (${bmarks.size})`;
+  if(bmarks.size===0){document.getElementById('oc').innerHTML=`<p style="color:var(--color-text-secondary);font-size:13px;padding:2rem 0;text-align:center;">Tap ☆ on any verse to save it here.</p>`;}
+  else{
+    let html='';
+    for(const b of BD.books){for(const ch of b.chapters){for(const v of ch.verses){if(bmarks.has(v.id)){html+=`<div style="padding:10px 12px;border:0.5px solid var(--gb);border-left:3px solid var(--gold);border-radius:var(--border-radius-md);margin-bottom:8px;">
+      <p style="font-size:11px;font-weight:500;color:#9A7A20;margin-bottom:5px;">${v.ref}</p>
+      <p class="sr" style="font-size:1em;line-height:1.7;color:var(--color-text-primary);">"${v.text}"</p>
+      <button onclick="tBm('${v.id}');showBookmarks();" style="margin-top:6px;font-size:11px;color:var(--color-text-secondary);background:none;border:none;cursor:pointer;">Remove ×</button>
+    </div>`;}}}}
+    document.getElementById('oc').innerHTML=html;
+  }
+  document.getElementById('ov').style.display='block';
+}
+
+function closeOv(){document.getElementById('ov').style.display='none';}
+
+rBnav();rCnav();rV();
+</script>

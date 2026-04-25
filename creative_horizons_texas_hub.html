@@ -1,0 +1,692 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0d0a14;--navy:#120d1c;--card:#1a1228;--text:#f1e8ff;--muted:#9d8fb8;
+  --primary:#f97316;--secondary:#a855f7;--gold:#fbbf24;--teal:#06b6d4;--pink:#ec4899;--green:#22c55e;
+  --font-head:'Playfair Display',serif;--font-body:'Nunito',sans-serif;}
+#GAME{position:relative;min-height:660px;border-radius:16px;overflow:hidden;font-family:var(--font-body);background:var(--bg);}
+#BG{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;}
+.star{position:absolute;border-radius:50%;animation:tw var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes tw{0%,100%{opacity:.12;}50%{opacity:.8;}}
+.neb{position:absolute;border-radius:50%;filter:blur(55px);}
+.scr{display:none;position:absolute;top:0;left:0;width:100%;min-height:660px;overflow-y:auto;padding:18px;flex-direction:column;z-index:2;}
+.scr.on{display:flex;}
+.gscr{padding-top:58px;}
+#NAV{display:none;position:absolute;top:0;left:0;right:0;height:44px;background:rgba(13,10,20,.93);border-bottom:1px solid rgba(249,115,22,.22);z-index:30;align-items:center;padding:0 13px;gap:8px;}
+#NAV.on{display:flex;}
+.kkb{font-family:'Playfair Display',serif;font-size:.7rem;font-weight:700;flex-shrink:0;background:linear-gradient(90deg,#f97316,#a855f7,#ec4899,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ntitle{font-family:'Playfair Display',serif;font-size:.72rem;font-weight:700;color:var(--primary);flex:1;text-align:center;}
+.npts{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);color:var(--gold);padding:3px 8px;border-radius:12px;font-size:.68rem;font-weight:800;}
+.pbtn{background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);color:var(--primary);border-radius:7px;padding:3px 8px;font-size:.65rem;font-weight:800;cursor:pointer;font-family:var(--font-body);}
+.ov{display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:50;align-items:center;justify-content:center;background:rgba(13,10,20,.94);backdrop-filter:blur(7px);}
+.ov.on{display:flex;}
+.ovc{background:rgba(18,13,28,.97);border:1px solid rgba(249,115,22,.25);border-radius:18px;padding:22px 20px;max-width:295px;width:92%;display:flex;flex-direction:column;gap:10px;text-align:center;}
+.btn{padding:10px 18px;border-radius:11px;border:none;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .15s;font-family:var(--font-body);}
+.btn:active{transform:scale(.96);}
+.bo{background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;width:100%;}
+.bo:hover{transform:translateY(-1px);}
+.bg2{background:linear-gradient(135deg,#a855f7,#9333ea);color:#fff;width:100%;}
+.bgold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#1a0a00;width:100%;}
+.bgh{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:var(--text);width:100%;}
+.br{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;width:100%;}
+.bsm{padding:6px 14px;font-size:.76rem;width:auto;}
+.back{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--muted);cursor:pointer;font-size:.75rem;display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;padding:4px 11px;border-radius:8px;font-weight:700;font-family:var(--font-body);}
+.back:hover{color:#fff;}
+.inp{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid rgba(249,115,22,.35);background:rgba(255,255,255,.05);color:#fff;font-size:.9rem;outline:none;font-family:var(--font-body);font-weight:700;}
+.inp::placeholder{color:rgba(255,255,255,.3);}
+.inp:focus{border-color:var(--primary);}
+.glass{background:rgba(18,13,28,.78);border:1px solid rgba(249,115,22,.18);border-radius:15px;padding:15px;}
+.glass-h{background:rgba(18,13,28,.95);border:1.5px solid var(--primary);border-radius:15px;padding:16px;}
+.av-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0;}
+.av-btn{font-size:1.7rem;padding:7px 3px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.05);cursor:pointer;transition:all .13s;text-align:center;}
+.av-btn:hover{transform:scale(1.05);}
+.av-btn.sel{border-color:var(--primary);background:rgba(249,115,22,.15);transform:scale(1.08);}
+.slbl{font-family:'Playfair Display',serif;font-size:.7rem;font-weight:700;color:var(--primary);letter-spacing:.5px;margin-bottom:6px;}
+.fact-card{background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.18);border-radius:11px;padding:10px 12px;margin-bottom:7px;display:flex;gap:9px;align-items:flex-start;}
+.fi{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.ft{font-size:.82rem;color:var(--text);line-height:1.45;font-weight:600;}
+.ft b{color:var(--primary);}
+.pbox{background:rgba(255,255,255,.06);border-radius:11px;padding:12px;margin-bottom:10px;border-left:3px solid var(--primary);}
+.ptxt{font-size:.88rem;line-height:1.5;color:#fff;font-weight:600;}
+.copt{width:100%;text-align:left;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;padding:9px 12px;color:var(--text);cursor:pointer;font-size:.82rem;font-weight:700;font-family:var(--font-body);transition:all .13s;margin-bottom:6px;}
+.copt:hover{border-color:var(--primary);}
+.copt.ok{border-color:#22c55e;background:rgba(34,197,94,.1);color:#86efac;}
+.copt.no{border-color:#ef4444;background:rgba(239,68,68,.08);color:#fca5a5;}
+.sdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.25);}
+.sdot.dn{background:var(--gold);}
+.sdot.nw{background:var(--primary);}
+.prog-t{height:6px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin:4px 0;}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:4px;transition:width .5s ease;}
+.skill-bar{height:8px;background:rgba(255,255,255,.1);border-radius:5px;overflow:hidden;margin:3px 0;}
+.skill-f{height:100%;border-radius:5px;transition:width .8s ease;}
+.badge-g{background:rgba(251,191,36,.15);border:1px solid rgba(251,191,36,.3);color:var(--gold);font-size:.65rem;font-weight:800;padding:2px 7px;border-radius:7px;}
+.meter-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.meter-lbl{font-size:.68rem;font-weight:800;color:var(--muted);width:80px;flex-shrink:0;}
+.meter-bar{flex:1;height:11px;background:rgba(255,255,255,.1);border-radius:6px;overflow:hidden;}
+.meter-f{height:100%;border-radius:6px;transition:width .6s ease;}
+.meter-val{font-size:.7rem;font-weight:800;color:#fff;width:28px;text-align:right;flex-shrink:0;}
+.studio-card{border-radius:14px;padding:14px;cursor:pointer;transition:transform .18s,box-shadow .2s;border:2px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:6px;margin-bottom:8px;}
+.studio-card:hover{transform:translateX(4px);box-shadow:0 6px 20px rgba(0,0,0,.3);}
+.studio-card.sel{border-color:var(--gold);}
+.pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 10px;margin:2px;font-size:.72rem;color:var(--text);font-weight:700;}
+.yr-card{background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.2);border-radius:11px;padding:11px;margin-bottom:8px;}
+.yr-title{font-size:.68rem;font-weight:800;color:var(--gold);margin-bottom:7px;font-family:'Playfair Display',serif;}
+.yr-opt{width:100%;text-align:left;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:7px 10px;color:var(--text);cursor:pointer;font-size:.78rem;font-weight:700;font-family:var(--font-body);margin-bottom:4px;transition:all .13s;}
+.yr-opt:hover{border-color:var(--primary);}
+.yr-opt.sel{border-color:var(--primary);background:rgba(249,115,22,.1);color:#fed7aa;}
+.yr-opt:disabled{opacity:.5;cursor:default;}
+.drag-item{background:rgba(255,255,255,.06);border:1.5px solid rgba(249,115,22,.3);border-radius:9px;padding:9px 12px;margin-bottom:6px;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--text);transition:all .13s;display:flex;align-items:center;justify-content:space-between;}
+.drag-item:hover{border-color:var(--primary);background:rgba(249,115,22,.08);}
+.drag-item.placed{border-color:#22c55e;background:rgba(34,197,94,.1);color:#86efac;}
+.drag-item.wrong{border-color:#ef4444;background:rgba(239,68,68,.08);}
+.drop-zone{background:rgba(255,255,255,.03);border:1.5px dashed rgba(249,115,22,.3);border-radius:9px;padding:10px 12px;margin-bottom:6px;font-size:.8rem;color:var(--muted);font-weight:700;min-height:44px;transition:all .13s;cursor:pointer;}
+.drop-zone:hover{border-color:var(--primary);background:rgba(249,115,22,.05);}
+.drop-zone.filled{border-color:#22c55e;border-style:solid;background:rgba(34,197,94,.08);color:#86efac;}
+.portfolio-item{border-radius:12px;padding:12px;cursor:pointer;transition:all .14s;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;margin-bottom:7px;}
+.portfolio-item:hover{transform:translateX(4px);}
+.portfolio-item.sel{border-color:var(--secondary);}
+.conf{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:5;}
+.cdot{position:absolute;border-radius:50%;animation:cf 1.8s ease-in forwards;}
+@keyframes cf{0%{transform:translateY(-5px) rotate(0);opacity:1;}100%{transform:translateY(450px) rotate(720deg);opacity:0;}}
+.toast{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(249,115,22,.92);color:#fff;padding:7px 16px;border-radius:10px;font-weight:800;font-size:.78rem;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:60;font-family:var(--font-body);}
+.toast.show{opacity:1;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+@keyframes rb{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-13px) rotate(4deg);}}
+@keyframes cel{0%{transform:scale(1);}40%{transform:scale(1.3) rotate(-5deg);}70%{transform:scale(1.2) rotate(4deg);}100%{transform:scale(1);}}
+.pod-hit{cursor:pointer;transition:all .2s;}
+.pod-hit:hover .pbody{filter:brightness(1.3);}
+.plbl{font-family:'Playfair Display',serif;font-size:8px;font-weight:700;fill:#fff;text-anchor:middle;}
+.psub{font-family:'Nunito',sans-serif;font-size:6px;fill:#9d8fb8;text-anchor:middle;}
+.tx-map-hotspot{cursor:pointer;transition:all .2s;}
+.tx-map-hotspot:hover circle{filter:brightness(1.4);}
+</style>
+
+<div id="GAME">
+<div id="BG"></div>
+<div class="conf" id="CONF"></div>
+
+<div class="ov" id="OV-P">
+  <div class="ovc">
+    <div id="pav-icon" style="font-size:2.5rem;">🎨</div>
+    <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--primary);">Studio Paused</div>
+    <div class="prog-t"><div class="prog-f" id="pp" style="width:0%"></div></div>
+    <div style="font-size:.7rem;color:var(--muted);font-weight:600;" id="pstat">Progress saved!</div>
+    <button class="btn bo" onclick="closePause()">▶ Resume</button>
+    <button class="btn bgh" onclick="pauseHub()">🏙️ Studio Hub</button>
+    <button class="btn br" onclick="confirmExit()">🚪 Exit</button>
+  </div>
+</div>
+<div class="ov" id="OV-E">
+  <div class="ovc">
+    <div style="font-size:2rem;">🚨</div>
+    <div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:800;color:#ef4444;">Leave Studio?</div>
+    <div style="font-size:.78rem;color:var(--muted);font-weight:600;line-height:1.5;">Your creative work is saved. Come back anytime!</div>
+    <button class="btn bgh" onclick="cancelExit()">Keep Creating!</button>
+    <button class="btn br" onclick="exitNow()">Yes, Exit</button>
+  </div>
+</div>
+
+<div id="NAV">
+  <div class="kkb">Creative Horizons</div>
+  <div class="ntitle" id="ntitle">TEXAS STUDIO EMPIRE</div>
+  <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+    <div class="npts">⭐ <span id="npts">0</span></div>
+    <div id="nav-av" style="font-size:1.2rem;">🎨</div>
+    <button class="pbtn" onclick="openPause()">⏸</button>
+  </div>
+</div>
+
+<!-- WELCOME -->
+<div id="S-W" class="scr on" style="justify-content:center;gap:12px;padding-top:12px;">
+  <div style="max-width:340px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:11px;">
+    <div style="font-family:'Playfair Display',serif;font-size:.6rem;font-weight:700;letter-spacing:3px;text-align:center;background:linear-gradient(90deg,#f97316,#a855f7,#ec4899,#fbbf24,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">✦ KALEIDOSCOPE KIDS BOOKS ✦</div>
+    <div style="font-size:3.8rem;text-align:center;animation:rb 3s ease-in-out infinite;">🎨</div>
+    <div style="text-align:center;">
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;line-height:1.2;">Creative Horizons</div>
+      <div style="font-family:'Playfair Display',serif;font-size:.95rem;color:var(--primary);margin-top:2px;">Build Your Texas Studio Empire</div>
+      <div style="font-size:.74rem;color:var(--muted);font-weight:600;margin-top:4px;">Music · Film · Design · Photography · Game Dev · Marketing</div>
+    </div>
+    <div class="glass" style="display:flex;flex-direction:column;gap:8px;">
+      <label style="font-family:'Playfair Display',serif;font-size:.72rem;color:var(--primary);font-weight:700;">YOUR NAME, FUTURE CREATIVE</label>
+      <input id="ninp" class="inp" type="text" maxlength="18" placeholder="Enter your name..."/>
+      <button class="btn bo" onclick="goStudioPick()">Choose Your Studio Type →</button>
+    </div>
+    <div style="font-size:.64rem;color:var(--muted);text-align:center;font-weight:600;">by Doreatha Page, LPC · Texas Career Explorer</div>
+  </div>
+</div>
+
+<!-- STUDIO PICKER -->
+<div id="S-STUDIO" class="scr" style="justify-content:flex-start;gap:0;padding-top:16px;">
+  <div style="max-width:380px;width:100%;margin:0 auto;">
+    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:900;color:#fff;text-align:center;margin-bottom:3px;">Choose Your Studio Type</div>
+    <div style="font-size:.76rem;color:var(--muted);text-align:center;font-weight:600;margin-bottom:12px;">This shapes your whole Texas creative empire!</div>
+    <div id="studio-list"></div>
+    <button class="btn bo" id="studio-go" onclick="goAv()" disabled style="opacity:.4;margin-top:4px;">Pick Your Character →</button>
+    <button class="back" style="margin-top:8px;" onclick="goTo('S-W')">◀ Back</button>
+  </div>
+</div>
+
+<!-- AVATAR -->
+<div id="S-AV" class="scr" style="justify-content:center;gap:10px;padding-top:16px;">
+  <div style="max-width:310px;width:100%;margin:0 auto;">
+    <div class="glass" style="display:flex;flex-direction:column;gap:8px;">
+      <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;color:var(--primary);text-align:center;">Pick Your Creative Persona!</div>
+      <div class="av-grid" id="av-grid"></div>
+      <button class="btn bgold" id="avgo" onclick="startHub()" disabled style="opacity:.4;">🎨 Open My Studio!</button>
+    </div>
+    <button class="back" style="margin-top:8px;" onclick="goTo('S-STUDIO')">◀ Back</button>
+  </div>
+</div>
+
+<!-- HUB -->
+<div id="S-HUB" class="scr gscr" style="gap:0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+    <div style="font-family:'Playfair Display',serif;font-size:.88rem;font-weight:900;color:#fff;" id="hub-studio-name">CREATIVE HUB</div>
+    <div style="font-size:.7rem;color:var(--muted);font-weight:600;" id="hub-gr"></div>
+  </div>
+  <div style="font-size:.66rem;color:var(--primary);font-weight:700;text-align:center;background:rgba(249,115,22,.07);border-radius:7px;padding:4px 8px;margin-bottom:5px;letter-spacing:.5px;">TAP A GAME TO BUILD YOUR EMPIRE</div>
+  <div id="hub-map" style="flex:1;display:flex;align-items:center;justify-content:center;"></div>
+  <div id="hub-badges" style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:4px;"></div>
+  <div style="margin-top:7px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
+    <button class="btn bgold bsm" onclick="showProg()">🏆 Studio Report</button>
+    <button class="btn bg2 bsm" onclick="showTxMap()">🗺️ Texas Creative Map</button>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div id="S-DET" class="scr gscr" style="gap:0;">
+  <button class="back" onclick="goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');">◀ Hub</button>
+  <div id="det-con" style="flex:1;overflow-y:auto;"></div>
+</div>
+
+<!-- GAME -->
+<div id="S-GAME" class="scr gscr" style="gap:0;">
+  <button class="back" id="game-back" onclick="gameBack()">◀ Back</button>
+  <div id="game-con" style="flex:1;overflow-y:auto;"></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="S-PROG" class="scr gscr" style="gap:0;">
+  <button class="back" onclick="goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');">◀ Hub</button>
+  <div id="prog-con" style="flex:1;overflow-y:auto;"></div>
+</div>
+
+<!-- TX MAP -->
+<div id="S-TXMAP" class="scr gscr" style="gap:0;">
+  <button class="back" onclick="goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');">◀ Hub</button>
+  <div id="txmap-con" style="flex:1;overflow-y:auto;"></div>
+</div>
+
+<div class="toast" id="TOAST"></div>
+</div>
+
+<script>
+const AVATARS=['🎵','🎬','🎨','📸','✏️','🎭','💻','🎧','🖊️','📱','🎮','🌟'];
+const STUDIOS=[
+  {id:'music',icon:'🎵',name:'Music Production Studio',city:'Austin',tagline:"Austin's thriving music scene",color:'#1a0f2e',stroke:'#a855f7',
+   perks:['Record & produce tracks','Mix & master albums','Collaborate with artists','Book touring acts','Score films & TV'],
+   studioDesc:"Austin is the Live Music Capital of the World — home to South by Southwest, 6th Street live venues, and a booming independent music scene. Your studio will serve artists from Tejano to country to hip-hop."},
+  {id:'film',icon:'🎬',name:'Film Studio',city:'Dallas',tagline:"Dallas's growing film industry",color:'#1a0a0a',stroke:'#ef4444',
+   perks:['Produce commercials','Direct short films','Edit & color grade','Create streaming content','Documentaries & news'],
+   studioDesc:"Dallas has become a major film hub — production costs are lower than LA, Texas offers film incentives, and the diverse landscapes provide everything from urban grit to wide-open plains. AT&T Discovery District and local studios are booming."},
+  {id:'design',icon:'🎨',name:'Design Agency',city:'Houston',tagline:"Houston's tech & creative hub",color:'#0a0a1a',stroke:'#06b6d4',
+   perks:['Branding & identity','UI/UX design','Marketing campaigns','Packaging design','Environmental graphics'],
+   studioDesc:"Houston is a Fortune 500 headquarters hub — Shell, ExxonMobil, Sysco, and tech startups all need world-class design. The city's cultural diversity fuels creative innovation and global brand reach."},
+  {id:'photo',icon:'📸',name:'Photography Studio',city:'San Antonio',tagline:"San Antonio's cultural canvas",color:'#1a0d0a',stroke:'#f97316',
+   perks:['Portrait & editorial','Commercial shoots','Event coverage','Fine art photography','Stock photography'],
+   studioDesc:"San Antonio blends rich Spanish colonial heritage with military culture, tourism, and a booming food scene. The River Walk, historic missions, and diverse communities provide endless creative subjects for photographers."},
+  {id:'gamedev',icon:'💻',name:'Game Design Studio',city:'Austin',tagline:"Texas indie game capital",color:'#0a1a0a',stroke:'#22c55e',
+   perks:['Indie game development','Mobile app design','UX game testing','Game narrative writing','Sound design for games'],
+   studioDesc:"Austin's gaming scene is exploding — Rooster Teeth, iHeartMedia, and dozens of indie studios call it home. Texas has NO income tax, making it a magnet for creative tech talent fleeing California costs."},
+  {id:'marketing',icon:'📣',name:'Creative Marketing Agency',city:'Houston',tagline:"Where brands meet culture",color:'#1a1a0a',stroke:'#ec4899',
+   perks:['Social media content','Brand strategy','Influencer campaigns','Event marketing','Sports & entertainment PR'],
+   studioDesc:"Houston's 2.3 million people span 145+ languages — the most ethnically diverse major city in America. A creative marketing agency here can connect brands to communities that no other city offers."},
+];
+
+const PODS=[
+  {id:'pitch',   icon:'🎤',name:'Client Pitch',    sub:'Role-Play',    cx:50,cy:50,r:50,color:'#1a1228',stroke:'#f97316'},
+  {id:'budget',  icon:'💰',name:'Budget Boss',     sub:'Finance Game', cx:20,cy:23,r:38,color:'#0a1a0a',stroke:'#22c55e'},
+  {id:'collab',  icon:'🤝',name:'Collab Match',    sub:'Matching',     cx:80,cy:23,r:38,color:'#1a0f2e',stroke:'#a855f7'},
+  {id:'portfolio',icon:'🗂️',name:'Portfolio Build', sub:'Planning',     cx:14,cy:58,r:38,color:'#1a0d0a',stroke:'#f97316'},
+  {id:'careers', icon:'🌟',name:'Career Paths',    sub:'Exploration',  cx:86,cy:58,r:38,color:'#0a1a2a',stroke:'#06b6d4'},
+  {id:'industry',icon:'📊',name:'Industry Intel',  sub:'Quiz',         cx:28,cy:82,r:38,color:'#1a1a0a',stroke:'#fbbf24'},
+  {id:'values',  icon:'💎',name:'Creative Values', sub:'Reflection',   cx:72,cy:82,r:38,color:'#1a0a1a',stroke:'#ec4899'},
+];
+
+// ─── PITCH SCENARIOS ───
+const PITCH=[
+  {client:'A Houston tech startup needs a brand identity — logo, colors, typography system.',
+   budget:'$8,000',type:'Branding',
+   q:"They want 'something techy but also warm and approachable.' Your opening pitch strategy:",
+   opts:["Show 5 logo concepts immediately — more options = more value","Ask discovery questions: team size, competitors, target user, brand personality","Start with pricing to set expectations early","Show them your most expensive past work to establish credibility"],
+   ans:1,exp:"Discovery before design is a cardinal rule. Understanding the client's world, users, and competition produces work that actually solves problems — not just looks pretty."},
+  {client:"Dallas film producer wants a 30-second commercial for a new restaurant chain.",
+   budget:'$15,000',type:'Film Production',
+   q:"They say 'make it go viral.' What do you address first?",
+   opts:["Agree and promise viral results — that's what they want to hear","Promise exactly 1 million views guaranteed","Explain that virality is unpredictable but you'll optimize for shareability, emotion, and story","Focus only on high production value — expensive = viral"],
+   ans:2,exp:"Setting honest expectations builds long-term client relationships. Virality depends on many external factors — what you can control is story quality, emotional resonance, and distribution strategy."},
+  {client:"Austin indie band wants to record a full album at your studio.",
+   budget:'$5,000',type:'Music Production',
+   q:"The band's social media shows 500 followers. How do you approach the project scope?",
+   opts:["Maximize the $5K — book 20 studio days and full mixing/mastering","Suggest a 4-song EP first — prove the concept, build audience, then a full album","Record the full album but cut mixing time to save money","Tell them $5K isn't enough and turn down the project"],
+   ans:1,exp:"Smart project scoping serves the client's actual goals. An EP that builds an audience creates more value than an album no one hears — this is strategic creative direction, not just production."},
+  {client:"San Antonio tourism board wants photos for a city campaign.",
+   budget:'$12,000',type:'Photography',
+   q:"They want photos of 'authentic San Antonio culture.' You should:",
+   opts:["Shoot exclusively at the most famous tourist spots — that's what they mean","Research neighborhoods, hire local cultural consultants, and propose 5 location concepts","Just shoot what looks pretty","Let them direct every single shot — the client always knows best"],
+   ans:1,exp:"'Authentic' requires research and community consultation. Local experts prevent cultural missteps and create photography that resonates with residents AND visitors — the best civic campaigns do both."},
+  {client:"Houston fashion brand wants a full rebrand — new logo, website, and campaign.",
+   budget:'$45,000',type:'Comprehensive Branding',
+   q:"This is your biggest potential client. They want everything done in 3 weeks. You:",
+   opts:["Promise 3 weeks — never say no to a big client","Accept the timeline but cut corners to deliver on time","Explain that quality work requires 8-10 weeks; offer a phased approach starting with logo","Refer them to another agency — it's too risky"],
+   ans:2,exp:"Integrity over impress. A phased delivery (logo first, then web, then campaign) maintains quality, keeps the client informed, and builds the relationship. Rushing a $45K project destroys your reputation far more than a longer timeline."},
+];
+
+// ─── BUDGET GAME ───
+const BUDGET_SCENARIOS=[
+  {q:"Your music studio made $8,400 this month. Rent is $1,200. What's the healthiest allocation?",
+   opts:["Pay rent, keep rest for personal spending","Pay rent ($1,200), pay yourself $2,500, reinvest $2,500 in equipment, save $2,200","Reinvest everything into equipment immediately","Pay rent and put the rest in savings"],
+   ans:1,exp:"The 40/30/20/10 creative business rule: operations, pay yourself, reinvest, emergency fund. Sustainable studios pay their owners AND reinvest consistently."},
+  {q:"A client asks you to reduce your $3,000 design project price to $1,000 because they're a nonprofit.",
+   opts:["Accept $1,000 — nonprofits need help","Decline entirely — discounts are unprofessional","Offer 20% nonprofit discount ($2,400) and explain your rate card clearly","Do it free — the portfolio value justifies it"],
+   ans:2,exp:"Nonprofit discounts are standard (10-25%) but free or deep discounts devalue your work and set unsustainable expectations. Clear rate cards protect both parties."},
+  {q:"You have $5,000 in savings. A $2,500 camera upgrade could double your shoot quality. Do you:",
+   opts:["Buy it immediately — better gear = better work","Wait until savings reach $10,000 before any equipment purchase","Research rental vs. purchase ROI first — if you book 3+ shoots monthly, purchase makes sense","Never buy gear — just rent"],
+   ans:2,exp:"ROI analysis is the business owner's core skill. Rental at $200/day means buying at $2,500 breaks even in 12.5 shoots. If you book that monthly, purchase wins."},
+  {q:"A longtime client is 45 days past due on a $4,000 invoice. You:",
+   opts:["Keep working with them and hope they pay soon","Send a firm but professional payment reminder with a 10-day deadline before pausing work","Write it off as a loss and never work with them again","Call them every day until they pay"],
+   ans:1,exp:"Professional collections: friendly reminder at 30 days, firm notice at 45, work pause at 60. Most clients pay immediately once you pause deliverables — it's a business boundary, not a confrontation."},
+];
+
+// ─── COLLAB MATCHING ───
+const COLLABS=[
+  {need:"A film director needs music that builds tension for a 2-minute chase scene.",
+   roles:['Film Composer','Music Supervisor','Sound Designer','Session Musician','Audio Engineer'],
+   ans:0,exp:"Film Composers create original scored music to picture — they sync music to exact emotional beats of a scene. This is scored composition work, not licensing (Music Supervisor) or sound effects (Sound Designer)."},
+  {need:"A brand needs someone to build a Shopify store with custom animations and product photography.",
+   roles:['Web Developer','Motion Designer','Product Photographer','E-commerce Strategist','All Three Working Together'],
+   ans:4,exp:"Modern digital projects require collaboration across disciplines. A Shopify store needs dev (functionality), motion design (animations), AND photography (product images) — solo creative work rarely covers every need."},
+  {need:"An Austin artist wants to self-release their album and needs digital distribution advice.",
+   roles:['Music Producer','Music Attorney / Music Business Advisor','Recording Engineer','Booking Agent','Publicist'],
+   ans:1,exp:"Digital distribution (DistroKid, TuneCore, CD Baby) involves publishing rights, royalty splits, and contracts — a Music Business Advisor or Entertainment Attorney protects the artist from common self-release mistakes."},
+  {need:"A Houston restaurant opening needs photos, menu design, social media content, AND a launch video.",
+   roles:['Hire a photographer only','Find one multi-hyphenate creative who does everything','Assemble a creative team (photographer + designer + videographer)','Use free stock photos and DIY everything'],
+   ans:2,exp:"Quality across disciplines requires specialists. A creative team coordinator (sometimes called a Creative Director) manages photographers, designers, and videographers — delivering consistent brand quality across all touchpoints."},
+  {need:"A Dallas nonprofit wants a documentary about their youth programs to use for fundraising.",
+   roles:['Commercial Director','Documentary Filmmaker / Impact Storyteller','News Videographer','Wedding Videographer','Motion Graphics Designer'],
+   ans:1,exp:"Documentary filmmaking is a distinct genre — especially impact documentaries for nonprofits. The craft involves long-form storytelling, interview technique, archival research, and emotional narrative structure specifically for mission-driven work."},
+];
+
+// ─── CAREER PATHS (Texas) ───
+const CAREERS_TX=[
+  {id:'producer',icon:'🎵',title:'Music Producer',city:'Austin',salary:'$45K–$120K+',edu:'Music degree OR self-taught + portfolio',color:'#1a0f2e',stroke:'#a855f7',
+   desc:"Austin has 250+ live music venues and one of the most active independent music scenes in the world. Music producers work with artists on composition, arrangement, recording, and sound shaping.",
+   skills:[['Audio Engineering',88],['Music Theory',82],['Artist Communication',90],['Business Acumen',75]],
+   path:['Year 9: Music theory + DAW software basics (GarageBand/Logic)','Year 10: Home studio setup + first productions','Year 11: Produce for local school/community artists','Year 12: Build portfolio + intern at Austin recording studio'],
+   q:"Austin's music scene is unique because:",opts:["It only plays country music","SXSW brings 70,000+ music industry professionals annually","It has no music education programs","Streaming made Austin's scene irrelevant"],ans:1,
+   exp:"SXSW (South by Southwest) is one of the world's most important music discovery conferences — countless major careers launched from Austin showcases."},
+  {id:'director',icon:'🎬',title:'Film Director / Commercial Director',city:'Dallas',salary:'$55K–$200K+',edu:'Film degree OR film school + reel',color:'#1a0a0a',stroke:'#ef4444',
+   desc:"Dallas has a growing commercial and streaming film industry. Texas offers production incentives, low operating costs, and diverse shooting locations — urban, rural, coastal, and desert within hours.",
+   skills:[['Visual Storytelling',95],['Leadership',90],['Technical Camera Skills',85],['Script Analysis',88]],
+   path:['Year 9: Film photography + short video projects','Year 10: Direct school video projects','Year 11: Enter Texas student film festivals','Year 12: Produce a short film + apply to film programs'],
+   q:"Texas film production incentives:",opts:["Don't exist","Offer up to 25% cash rebate on Texas production spending","Only apply to Hollywood studios","Require productions to be about Texas history"],ans:1,
+   exp:"Texas Moving Image Industry Incentive Program (TMIIIP) offers up to 25% rebate — one reason productions like Boyhood, No Country for Old Men, and numerous commercials choose Texas over Hollywood."},
+  {id:'designer',icon:'🎨',title:'Brand / UX Designer',city:'Houston',salary:'$60K–$130K',edu:'Design degree + portfolio',color:'#0a0a1a',stroke:'#06b6d4',
+   desc:"Houston's Fortune 500 companies and growing tech startup scene create massive demand for brand identity, UX design, and digital marketing. The city's diversity makes it a global design testing ground.",
+   skills:[['Typography & Visual Hierarchy',92],['User Research',85],['Adobe & Figma',95],['Client Presentation',88]],
+   path:['Year 9: Graphic design basics + Canva/Adobe Express','Year 10: Logo design projects for school orgs','Year 11: Learn Figma + prototype a mobile app','Year 12: Internship at Houston design agency + portfolio site'],
+   q:"What is the difference between a Brand Designer and a UX Designer?",opts:["No difference — same job","Brand = visual identity/aesthetics; UX = how products function and feel for users","UX designers only work on apps","Brand designers only draw logos"],ans:1,
+   exp:"Brand design creates recognition (logo, colors, typography) while UX design creates usability (how an app or website works). Many modern designers bridge both — called 'Product Designers.'"},
+  {id:'photographer',icon:'📸',title:'Commercial Photographer',city:'San Antonio',salary:'$40K–$95K',edu:'Portfolio-based — school helps but not required',color:'#1a0d0a',stroke:'#f97316',
+   desc:"Commercial photographers shoot for brands, advertising, editorial, real estate, food, and events. San Antonio's tourism industry, military base presence, and cultural events create year-round demand.",
+   skills:[['Lighting Design',90],['Post-Production/Retouching',88],['Client Direction',85],['Business Marketing',78]],
+   path:['Year 9: Learn your phone camera settings fully','Year 10: Save for a used DSLR + shoot everything','Year 11: Shoot for school events + build a free portfolio site','Year 12: Second-shoot with a professional photographer'],
+   q:"The most profitable photography specialization in Texas is typically:",opts:["Wedding & event photography","Sports photography","Landscape photography","Documentary photography"],ans:0,
+   exp:"Wedding photography in Texas can earn $3,000–$10,000+ per event. With 250,000+ Texas weddings annually, it's the most consistently high-earning photographic niche — though commercial advertising pays the highest per-day rates."},
+];
+
+// ─── INDUSTRY QUIZ ───
+const INDUSTRY=[
+  {q:"Texas has no state income tax. How does this most directly benefit a freelance creative?",
+   opts:["It makes food cheaper","A freelancer earning $80K keeps ~$5,000+ more annually vs. California","It doesn't affect creatives","It only benefits corporations"],
+   ans:1,exp:"At $80K income, California's income tax (~9.3%) takes ~$7,440. Texas takes $0. For creatives building studios, that difference compounds dramatically over years — it's why Austin especially has boomed with creative migration."},
+  {q:"What is the 'creative economy' and why does it matter for Texas careers?",
+   opts:["Only refers to art museums","Industries where creativity drives economic value: design, media, music, gaming, fashion, advertising","Only applies to celebrity artists","A Texas state government program"],
+   ans:1,exp:"The creative economy generates $100+ billion annually in Texas. From game development to advertising agencies to music venues, creative industries employ millions and represent one of the fastest-growing economic sectors in the state."},
+  {q:"A client owns the copyright to your design work UNLESS:",
+   opts:["They signed a work-for-hire agreement","You put your name on it","You charge more than $1,000","You're a freelancer, not an employee"],
+   ans:0,exp:"Work-for-hire contracts transfer copyright from creator to client. Without this clause, YOU own the copyright even after the client pays. Always clarify copyright ownership in every contract — this is foundational creative business law."},
+  {q:"South by Southwest (SXSW) in Austin combines which industries?",
+   opts:["Only music","Music, Film, Interactive Technology, and Education","Sports and entertainment","Food and agriculture"],
+   ans:1,exp:"SXSW is uniquely tri-sector: Music (20,000+ performances), Film (premieres and panels), and Interactive Tech (startups, AI, gaming). This convergence makes Austin uniquely positioned at the intersection of all creative industries."},
+  {q:"What does a 'creative director' actually do?",
+   opts:["Draws all the art themselves","Leads the creative vision, manages creative teams, and makes final artistic decisions on projects","Manages the client budget","Writes all the copy"],
+   ans:1,exp:"Creative Directors are the strategic leaders of creative work — they set vision, guide teams of designers/photographers/copywriters, present to clients, and ensure creative quality across all deliverables. It's leadership first, making second."},
+];
+
+// ─── TEXAS MAP DATA ───
+const TX_SPOTS=[
+  {id:'austin',icon:'🎵',city:'Austin',title:'Music & Tech Creative Hub',x:48,y:65,color:'#a855f7',
+   desc:"Live Music Capital of the World. Home to SXSW, 250+ live venues, thriving indie scene, and a booming tech sector that merges with creative industries.",
+   careers:['Music Producer','Sound Designer','Music Supervisor','Audio Engineer','Artist Manager'],
+   q:"Austin's nickname is:",opts:["The Lone Star City","Live Music Capital of the World","The Big City","Creative Texas"],ans:1,exp:"Austin earned this title from its extraordinary density of live music venues, musicians, and the SXSW festival that draws 250,000+ creative professionals annually."},
+  {id:'dallas',icon:'🎬',city:'Dallas / Fort Worth',title:'Film & Media Production Hub',x:65,y:40,color:'#ef4444',
+   desc:"Growing film incentive state + diverse urban/suburban shooting locations. Major news media hub, commercial production capital, and home to AT&T's media operations.",
+   careers:['Commercial Director','News Broadcast Producer','Film Editor','Colorist','Location Scout'],
+   q:"Texas film incentives can offer productions up to:",opts:["5% rebate","15% rebate","25% cash rebate on qualifying expenditures","No incentives exist"],ans:2,exp:"Texas Moving Image Industry Incentive Program offers up to 25% cash rebate, making Dallas-area productions significantly more profitable than shooting in California."},
+  {id:'houston',icon:'🎨',city:'Houston',title:'Design, Branding & Marketing Hub',x:60,y:75,color:'#06b6d4',
+   desc:"Most ethnically diverse major US city. Home to 26 Fortune 500 HQs. NASA's Johnson Space Center. A global design market with reach to Latin America and beyond.",
+   careers:['Brand Designer','UX Designer','Marketing Director','Advertising Creative','Packaging Designer'],
+   q:"Houston is the most ethnically diverse major US city. Why does this matter for creative careers?",opts:["It doesn't affect creative work","It creates demand for multicultural design and global brand reach","Only Spanish-speaking designers benefit","It makes the job market harder"],ans:1,exp:"Houston's diversity creates demand for multilingual campaigns, culturally nuanced branding, and designers who understand global markets — making Houston-trained creatives uniquely valuable for international brands."},
+  {id:'sanantonio',icon:'📸',city:'San Antonio',title:'Photography & Cultural Arts Hub',x:45,y:78,color:'#f97316',
+   desc:"Second-largest Texas city. Rich Spanish colonial heritage, UNESCO World Heritage missions, River Walk tourism, and a military community create diverse creative demand.",
+   careers:['Photojournalist','Commercial Photographer','Cultural Arts Administrator','Event Photographer','Fine Art Photographer'],
+   q:"San Antonio's UNESCO World Heritage Sites are:",opts:["The Alamo and River Walk","The San Antonio Missions","The Rivercenter Mall","The Texas Hill Country"],ans:1,exp:"The San Antonio Missions (Mission Concepción, San Juan, Espada, and San José) joined the Alamo as UNESCO sites in 2015 — creating a cultural tourism photography market unlike any other Texas city."},
+  {id:'elp',icon:'🌵',city:'El Paso',title:'Border Culture & Creative Economy',x:10,y:60,color:'#22c55e',
+   desc:"A unique US-Mexico border creative economy. Tex-Mex music, border documentary filmmaking, bilingual marketing, and a growing arts scene shaped by two nations and three cultures.",
+   careers:['Bilingual Marketing Creative','Border Documentary Filmmaker','Tejano Music Producer','Cultural Arts Educator','Muralist / Public Artist'],
+   q:"El Paso's creative economy is uniquely shaped by:",opts:["Being close to Hollywood","Its US-Mexico border culture and bilingual community","Being the largest Texas city","Having the most music festivals"],ans:1,exp:"El Paso's creative professionals work across two countries and cultures — Tejano music, Spanish-English bilingual campaigns, and border documentary filmmaking are uniquely El Paso creative sectors that no other US city can replicate."},
+];
+
+// ─── VALUES ───
+const CREATIVE_VALUES=[
+  {id:'orig',icon:'✨',name:'Originality',careers:['Filmmaker','Illustrator','Music Producer']},
+  {id:'craft',icon:'🔨',name:'Craft',careers:['Photographer','UX Designer','Sound Engineer']},
+  {id:'story',icon:'📖',name:'Storytelling',careers:['Copywriter','Director','Brand Strategist']},
+  {id:'collab2',icon:'🤝',name:'Collaboration',careers:['Creative Director','Art Director','Producer']},
+  {id:'impact',icon:'💥',name:'Social Impact',careers:['Documentary Filmmaker','Activist Designer','Arts Educator']},
+  {id:'business',icon:'💼',name:'Entrepreneurship',careers:['Agency Owner','Freelance Creative','Studio Founder']},
+  {id:'tech2',icon:'⚡',name:'Technology',careers:['Game Designer','Motion Designer','UX Engineer']},
+  {id:'culture',icon:'🌍',name:'Cultural Pride',careers:['Tejano Producer','Multicultural Marketer','Cultural Curator']},
+  {id:'beauty',icon:'🌸',name:'Aesthetic Beauty',careers:['Fashion Photographer','Brand Designer','Interior Stylist']},
+  {id:'voice',icon:'🎙️',name:'Finding Your Voice',careers:['Songwriter','Podcaster','Documentary Maker']},
+];
+
+// ─── CORE SYSTEM ───
+let pName='Explorer',pAv='🎨',selAv=null,selStudio=null,pts=0;
+let visited={},completed={},gs={};
+const SCREENS=['S-W','S-STUDIO','S-AV','S-HUB','S-DET','S-GAME','S-PROG','S-TXMAP'];
+function goTo(id){SCREENS.forEach(s=>{const e=document.getElementById(s);if(e){e.className='scr';e.scrollTop=0;}});const t=document.getElementById(id);if(t)t.className='scr on';const hide=id==='S-W'||id==='S-STUDIO'||id==='S-AV';document.getElementById('NAV').className=hide?'':'on';}
+function setNav(t){document.getElementById('ntitle').textContent=t;}
+function toast(m){const t=document.getElementById('TOAST');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function pn(f,d=0,dur=.18,type='sine',vol=.09){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+d;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.start(t);o.stop(t+dur+.05);}catch(e){}}
+function sfx(s){({'tap':()=>pn(600,0,.07),'ok':()=>{pn(523,0,.15);pn(659,.09,.15);pn(784,.18,.2);},'no':()=>pn(320,0,.1,'sawtooth',.05),'win':()=>{pn(523,0,.12);pn(659,.09,.12);pn(784,.18,.12);pn(1047,.3,.2);pn(1319,.44,.34,'sine',.1);}}[s]||Function)();}
+function confetti(){const c=document.getElementById('CONF');c.innerHTML='';const cols=['#f97316','#a855f7','#ec4899','#fbbf24','#22c55e','#06b6d4'];for(let i=0;i<42;i++){const d=document.createElement('div');d.className='cdot';const sz=4+Math.random()*9;d.style.cssText=`left:${Math.random()*100}%;top:-6px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-delay:${Math.random()*.8}s;animation-duration:${1.3+Math.random()*.9}s;`;c.appendChild(d);}setTimeout(()=>c.innerHTML='',4000);}
+function buildBG(){const bg=document.getElementById('BG');const cols=['#f97316','#a855f7','#ec4899','#fbbf24','#06b6d4','#22c55e','#fff'];for(let i=0;i<100;i++){const s=document.createElement('div');s.className='star';const sz=.5+Math.random()*2.2;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${cols[Math.floor(Math.random()*cols.length)]};--d:${2+Math.random()*4}s;--dl:${Math.random()*4}s;`;bg.appendChild(s);}[{x:8,y:10,w:180,h:110,c:'rgba(249,115,22,.08)'},{x:62,y:48,w:200,h:150,c:'rgba(168,85,247,.07)'},{x:35,y:68,w:160,h:90,c:'rgba(236,72,153,.06)'}].forEach(n=>{const d=document.createElement('div');d.className='neb';d.style.cssText=`left:${n.x}%;top:${n.y}%;width:${n.w}px;height:${n.h}px;background:${n.c};`;bg.appendChild(d);});}
+function openPause(){pn(500,0,.1);const done=Object.keys(completed).length;const pct=Math.round(done/PODS.length*100);document.getElementById('pav-icon').textContent=pAv;document.getElementById('pp').style.width=pct+'%';document.getElementById('pstat').textContent=`${done}/${PODS.length} games · ${pts} pts`;document.getElementById('OV-P').className='ov on';}
+function closePause(){document.getElementById('OV-P').className='ov';}
+function pauseHub(){closePause();setTimeout(()=>{goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');buildHub();},120);}
+function confirmExit(){document.getElementById('OV-P').className='ov';document.getElementById('OV-E').className='ov on';}
+function cancelExit(){document.getElementById('OV-E').className='ov';openPause();}
+function exitNow(){document.getElementById('OV-E').className='ov';goTo('S-W');setTimeout(()=>toast('Come back soon, '+pName+'! 🎨'),300);}
+
+// ─── STUDIO PICKER ───
+function goStudioPick(){sfx('tap');pName=document.getElementById('ninp').value.trim()||'Creative';document.getElementById('studio-list').innerHTML=STUDIOS.map(s=>`
+  <div class="studio-card" id="sc-${s.id}" style="background:${s.color};border-color:rgba(255,255,255,.1);" onclick="pickStudio('${s.id}')">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="font-size:2rem;">${s.icon}</div>
+      <div style="flex:1;">
+        <div style="font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:#fff;">${s.name}</div>
+        <div style="font-size:.7rem;color:${s.stroke};font-weight:700;">📍 ${s.city} · ${s.tagline}</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;margin-top:4px;">${s.perks.slice(0,3).map(p=>`<span class="pill">✓ ${p}</span>`).join('')}</div>
+  </div>`).join('');goTo('S-STUDIO');}
+function pickStudio(id){sfx('tap');selStudio=STUDIOS.find(s=>s.id===id);document.querySelectorAll('.studio-card').forEach(c=>{c.style.borderColor='rgba(255,255,255,.1)';c.classList.remove('sel');});const el=document.getElementById('sc-'+id);if(el){el.style.borderColor=selStudio.stroke;el.classList.add('sel');}const btn=document.getElementById('studio-go');btn.disabled=false;btn.style.opacity='1';}
+function goAv(){sfx('tap');const g=document.getElementById('av-grid');g.innerHTML=AVATARS.map((a,i)=>`<button class="av-btn" onclick="pickAv(${i},this)">${a}</button>`).join('');goTo('S-AV');}
+function pickAv(i,el){sfx('tap');selAv=AVATARS[i];document.querySelectorAll('.av-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');const b=document.getElementById('avgo');b.disabled=false;b.style.opacity='1';}
+function startHub(){sfx('ok');pAv=selAv||'🎨';document.getElementById('nav-av').textContent=pAv;document.getElementById('pav-icon').textContent=pAv;buildHub();goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');}
+
+// ─── HUB MAP ───
+function buildHub(){
+  const st=selStudio||STUDIOS[0];
+  document.getElementById('hub-studio-name').textContent=st.icon+' '+st.name.toUpperCase();
+  document.getElementById('hub-gr').textContent=pAv+' '+pName+' · '+pts+' pts';
+  const wrap=document.getElementById('hub-map');
+  const vw=wrap.offsetWidth||340;const vh=Math.min(vw*.64,360);
+  const ctr=PODS[0];
+  let paths='';PODS.slice(1).forEach(p=>{const x1=ctr.cx/100*vw,y1=ctr.cy/100*vh,x2=p.cx/100*vw,y2=p.cy/100*vh;const mx=(x1+x2)/2+(y2-y1)*.1,my=(y1+y2)/2-(x2-x1)*.1;paths+=`<path d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" stroke="${p.stroke}" stroke-width="1.2" fill="none" stroke-dasharray="4,3" opacity=".38"/>`;});
+  const deco=`<ellipse cx="${vw/2}" cy="${vh/2}" rx="${vw*.38}" ry="${vh*.3}" fill="rgba(249,115,22,.04)" stroke="rgba(249,115,22,.08)" stroke-width=".8"/>
+    <text x="${vw/2}" y="${vh/2+4}" text-anchor="middle" font-size="8" fill="rgba(249,115,22,.25)" font-family="Playfair Display,serif" font-weight="700">${st.city||'Texas'}</text>`;
+  let pods='';PODS.forEach(p=>{const x=p.cx/100*vw,y=p.cy/100*vh;const done=!!completed[p.id];const vis=!!visited[p.id];
+    const ring=done?`<circle cx="${x}" cy="${y}" r="${p.r+5}" fill="rgba(251,191,36,.07)" stroke="#fbbf24" stroke-width="1.5"/>`:`<circle cx="${x}" cy="${y}" r="${p.r+4}" fill="rgba(255,255,255,.02)" stroke="${p.stroke}" stroke-width=".8" stroke-dasharray="3,2" opacity=".45"/>`;
+    const chk=done?`<circle cx="${x+p.r*.62}" cy="${y-p.r*.62}" r="${p.r*.27}" fill="#fbbf24"/><text x="${x+p.r*.62}" y="${y-p.r*.62+3}" text-anchor="middle" font-size="${p.r*.18}" font-weight="800" fill="#1a0a00">✓</text>`:'';
+    pods+=`<g class="pod-hit" onclick="openPod('${p.id}')">${ring}<circle cx="${x}" cy="${y}" r="${p.r}" fill="${p.color}" class="pbody" opacity=".95" stroke="${vis?p.stroke:'transparent'}" stroke-width="1.2"/><text x="${x}" y="${y+p.r*.36}" text-anchor="middle" font-size="${p.r*.52}">${p.icon}</text><text x="${x}" y="${y+p.r+14}" class="plbl">${p.name}</text><text x="${x}" y="${y+p.r+23}" class="psub">${p.sub}</text>${chk}</g>`;});
+  wrap.innerHTML=`<svg width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}" style="overflow:visible;">${deco}${paths}${pods}<text x="${vw/2}" y="${vh-3}" text-anchor="middle" font-size="7" fill="#2d1e3e" font-family="Nunito,sans-serif">🎨 Texas Creative Studio Empire</text></svg>`;
+  const badges=PODS.filter(p=>completed[p.id]).map(p=>`<div style="font-size:.68rem;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.28);color:#fed7aa;padding:2px 7px;border-radius:7px;font-weight:700;">${p.icon} ${p.name}</div>`).join('');
+  document.getElementById('hub-badges').innerHTML=badges;
+}
+
+// ─── OPEN POD ───
+function openPod(id){
+  sfx('tap');const pod=PODS.find(p=>p.id===id);if(!pod)return;
+  if(!visited[id]){visited[id]=true;pts+=5;document.getElementById('npts').textContent=pts;}
+  setNav(pod.name.toUpperCase());
+  const done=!!completed[id];
+  const gDesc={pitch:'Role-play 5 real client pitch scenarios',budget:'Make 4 financial decisions for your studio',collab:'Match creative collaborators to projects',portfolio:'Build your 4-year creative education plan',careers:'Explore Texas creative career paths',industry:'Test your Texas creative industry knowledge',values:'Draft your 5 core creative values'};
+  document.getElementById('det-con').innerHTML=`
+    <div style="background:${pod.color};border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid ${pod.stroke}44;">
+      <div style="font-size:3rem;display:inline-block;animation:bob 3s ease-in-out infinite;">${pod.icon}</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#fff;margin-top:4px;">${pod.name}</div>
+      <div style="font-size:.72rem;color:${pod.stroke};font-weight:700;margin:2px 0 6px;">${pod.sub}</div>
+      <div style="font-size:.8rem;color:var(--muted);font-weight:600;">${gDesc[id]}</div>
+      ${done?'<div class="badge-g" style="margin-top:5px;">✓ COMPLETED</div>':''}
+    </div>
+    <div class="slbl">CREATIVE SKILLS YOU\'LL BUILD</div>
+    <div class="fact-card"><div class="fi">🎯</div><div class="ft">Think like a real Texas creative professional making actual career decisions.</div></div>
+    <div class="fact-card"><div class="fi">💡</div><div class="ft">Every scenario is based on real situations from Austin, Dallas, Houston, and San Antonio creative industries.</div></div>
+    <div style="height:12px;"></div>
+    <button class="btn" style="background:linear-gradient(135deg,${pod.stroke},${pod.stroke}bb);color:#fff;" onclick="launchGame('${id}')">
+      ${done?'🔄 Play Again':'🎨 Play Game!'}
+    </button>`;
+  goTo('S-DET');
+}
+
+// ─── GAME LAUNCHER ───
+function launchGame(id){sfx('tap');gs={podId:id,step:0,score:0};const pod=PODS.find(p=>p.id===id);setNav(pod.name.toUpperCase());goTo('S-GAME');({'pitch':()=>renderPitch(0),'budget':()=>renderBudget(0),'collab':()=>renderCollab(0),'portfolio':renderPortfolio,'careers':renderCareers,'industry':()=>renderIndustry(0),'values':renderValues}[id]||Function)();}
+function gameBack(){goTo('S-DET');}
+
+// ─── SHARED COMPLETE ───
+function gameComplete(pod,score,bonus=25){
+  const isNew=!completed[pod.id];completed[pod.id]={score,date:new Date().toLocaleDateString()};const tot=score+(isNew?bonus:0);pts+=tot;document.getElementById('npts').textContent=pts;sfx('win');confetti();
+  document.getElementById('game-con').innerHTML=`<div style="text-align:center;padding:14px 0;">
+    <div style="font-size:3.2rem;display:inline-block;animation:cel .5s ease-out;">${pod.icon}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:var(--gold);margin:9px 0 3px;">Game Complete! 🎨</div>
+    <div style="font-size:.85rem;color:var(--muted);font-weight:600;margin-bottom:10px;">You finished "${pod.name}"!</div>
+    <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.28);border-radius:10px;padding:10px;margin-bottom:14px;">
+      <div style="font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:3px;">STUDIO EARNINGS</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--gold);">+${tot} pts${isNew?'<span style="font-size:.72rem;color:var(--muted);"> incl. first-time bonus</span>':''}</div>
+      <div style="font-size:.7rem;color:var(--muted);margin-top:2px;">Total: ${pts} pts</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn bgold bsm" onclick="showProg()">🏆 Studio Report</button>
+      <button class="btn bo bsm" onclick="goTo('S-HUB');setNav('TEXAS STUDIO EMPIRE');buildHub();">More Games</button>
+    </div>
+  </div>`;}
+
+// ─── PITCH GAME ───
+function renderPitch(step){
+  if(step>=PITCH.length){const pod=PODS.find(p=>p.id==='pitch');gameComplete(pod,gs.score,20);return;}
+  const d=PITCH[step];const pct=Math.round(step/PITCH.length*100);
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:var(--primary);margin-bottom:4px;">🎤 CLIENT PITCH — Scenario ${step+1}/${PITCH.length}</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" style="width:${pct}%;"></div></div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.2);border-radius:10px;padding:11px;margin-bottom:10px;">
+      <div style="font-size:.65rem;color:var(--primary);font-weight:800;margin-bottom:4px;font-family:'Playfair Display',serif;">NEW CLIENT · ${d.type} · Budget: ${d.budget}</div>
+      <div style="font-size:.85rem;color:#fff;font-weight:700;line-height:1.5;">"${d.client}"</div>
+    </div>
+    <div class="pbox"><div class="ptxt">${d.q}</div></div>
+    ${d.opts.map((o,i)=>`<button class="copt" id="pt${i}" onclick="ansPitch(${i},${step})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function ansPitch(i,step){const d=PITCH[step];PITCH[step].opts.forEach((_,j)=>{const b=document.getElementById('pt'+j);if(b)b.disabled=true;});const sel=document.getElementById('pt'+i),cor=document.getElementById('pt'+d.ans);if(i===d.ans){sfx('ok');sel.classList.add('ok');gs.score+=20;toast('Best pitch strategy! +20 pts 🌟');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('See the best approach! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#fed7aa;font-weight:700;margin-top:8px;padding:8px;background:rgba(249,115,22,.08);border-radius:8px;border-left:3px solid #f97316;';exp.textContent='✅ '+d.exp;document.getElementById('game-con').lastElementChild.after(exp);const nb=document.createElement('button');nb.className='btn bo';nb.style.marginTop='10px';nb.textContent=step+1<PITCH.length?'Next Client →':'See Results';nb.onclick=()=>renderPitch(step+1);exp.after(nb);}
+
+// ─── BUDGET GAME ───
+function renderBudget(step){
+  if(step>=BUDGET_SCENARIOS.length){const pod=PODS.find(p=>p.id==='budget');gameComplete(pod,gs.score,20);return;}
+  const d=BUDGET_SCENARIOS[step];const pct=Math.round(step/BUDGET_SCENARIOS.length*100);
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:#22c55e;margin-bottom:4px;">💰 BUDGET BOSS — Decision ${step+1}/${BUDGET_SCENARIOS.length}</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" style="width:${pct}%;background:linear-gradient(90deg,#22c55e,#16a34a);"></div></div>
+    <div class="pbox" style="border-color:#22c55e;"><div class="ptxt">${d.q}</div></div>
+    ${d.opts.map((o,i)=>`<button class="copt" id="bg${i}" onclick="ansBudget(${i},${step})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function ansBudget(i,step){const d=BUDGET_SCENARIOS[step];BUDGET_SCENARIOS[step].opts.forEach((_,j)=>{const b=document.getElementById('bg'+j);if(b)b.disabled=true;});const sel=document.getElementById('bg'+i),cor=document.getElementById('bg'+d.ans);if(i===d.ans){sfx('ok');sel.classList.add('ok');gs.score+=20;toast('Smart money move! +20 pts 💰');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('Check the smart choice! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#86efac;font-weight:700;margin-top:8px;padding:8px;background:rgba(34,197,94,.08);border-radius:8px;border-left:3px solid #22c55e;';exp.textContent='✅ '+d.exp;document.getElementById('game-con').lastElementChild.after(exp);const nb=document.createElement('button');nb.className='btn';nb.style.cssText='background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;width:100%;margin-top:10px;';nb.textContent=step+1<BUDGET_SCENARIOS.length?'Next Decision →':'See Results';nb.onclick=()=>renderBudget(step+1);exp.after(nb);}
+
+// ─── COLLAB MATCHING ───
+function renderCollab(step){
+  if(step>=COLLABS.length){const pod=PODS.find(p=>p.id==='collab');gameComplete(pod,gs.score,20);return;}
+  const d=COLLABS[step];const pct=Math.round(step/COLLABS.length*100);
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:#a855f7;margin-bottom:4px;">🤝 COLLAB MATCH — Match ${step+1}/${COLLABS.length}</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" style="width:${pct}%;background:linear-gradient(90deg,#a855f7,#9333ea);"></div></div>
+    <div class="pbox" style="border-color:#a855f7;"><div class="ptxt">🎯 PROJECT NEED:<br>${d.need}</div></div>
+    <div class="slbl" style="color:#a855f7;">WHO'S THE RIGHT COLLABORATOR?</div>
+    ${d.roles.map((r,i)=>`<button class="match-opt" id="co${i}" onclick="ansCollab(${i},${step})" style="border-color:rgba(168,85,247,.3);">${r}</button>`).join('')}`;
+}
+function ansCollab(i,step){const d=COLLABS[step];d.roles.forEach((_,j)=>{const b=document.getElementById('co'+j);if(b)b.disabled=true;});const sel=document.getElementById('co'+i),cor=document.getElementById('co'+d.ans);if(i===d.ans){sfx('ok');sel.classList.add('ok');gs.score+=20;toast('Perfect match! +20 pts 🤝');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('See the right match! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#e9d5ff;font-weight:700;margin-top:8px;padding:8px;background:rgba(168,85,247,.08);border-radius:8px;border-left:3px solid #a855f7;';exp.textContent='✅ '+d.exp;document.getElementById('game-con').lastElementChild.after(exp);const nb=document.createElement('button');nb.className='btn bg2';nb.style.marginTop='10px';nb.textContent=step+1<COLLABS.length?'Next Match →':'See Results';nb.onclick=()=>renderCollab(step+1);exp.after(nb);}
+
+// ─── PORTFOLIO / CAREER PATH PLANNER ───
+function renderPortfolio(){
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:var(--primary);margin-bottom:4px;">🗂️ PORTFOLIO BUILDER — Choose a Texas Career Path</div>
+    <div style="font-size:.76rem;color:var(--muted);margin-bottom:10px;font-weight:600;">Select a creative career and build your 4-year education + activity plan!</div>
+    ${CAREERS_TX.map(c=>`<div style="background:${c.color};border:1.5px solid ${c.stroke};border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px;margin-bottom:8px;transition:all .14s;" onclick="startCareerPath('${c.id}')" onmouseover="this.style.transform='translateX(4px)'" onmouseout="this.style.transform='translateX(0)'">
+      <div style="font-size:1.8rem;">${c.icon}</div>
+      <div style="flex:1;"><div style="font-weight:800;font-size:.88rem;color:#fff;">${c.title}</div><div style="font-size:.7rem;color:${c.stroke};margin-top:1px;">📍 ${c.city} · ${c.salary}</div></div>
+      <span style="color:${c.stroke};font-size:1.3rem;">›</span></div>`).join('')}`;
+}
+function startCareerPath(id){const car=CAREERS_TX.find(c=>c.id===id);gs.careerPath=id;gs.picks=[];renderCareerYear(car,0);}
+function renderCareerYear(car,yr){
+  if(yr>=car.path.length){renderCareerResult(car);return;}
+  const step=car.path[yr];const yNum=step.split(':')[0];const yContent=step.split(':')[1];
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.78rem;font-weight:700;color:${car.stroke};margin-bottom:4px;">🗂️ ${car.title.toUpperCase()} PATH — ${yNum}</div>
+    <div class="prog-t" style="margin-bottom:10px;"><div class="prog-f" style="width:${yr/car.path.length*100}%;background:linear-gradient(90deg,${car.stroke},${car.stroke}88);"></div></div>
+    <div class="pbox" style="border-color:${car.stroke};"><div class="ptxt">${yContent}</div></div>
+    <div class="slbl">WHAT WILL YOU FOCUS ON THIS YEAR?</div>
+    ${['📚 Double down on academics','🎨 Build my creative portfolio','🤝 Network & find mentors','⚡ All three — max effort!'].map((o,i)=>`<button class="yr-opt" id="yp${i}" onclick="pickYearFocus(${i},${yr},'${car.id}')">${o}</button>`).join('')}`;
+}
+function pickYearFocus(i,yr,cid){const car=CAREERS_TX.find(c=>c.id===cid);[0,1,2,3].forEach(j=>{const b=document.getElementById('yp'+j);if(b){b.disabled=true;if(j===i)b.classList.add('sel');}});gs.picks.push({yr:car.path[yr].split(':')[0],focus:['Academics','Portfolio Building','Networking','Max Effort'][i]});gs.score+=15;toast(`${car.path[yr].split(':')[0]} planned! +15 pts ⭐`);setTimeout(()=>renderCareerYear(car,yr+1),700);}
+function renderCareerResult(car){
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:800;color:var(--gold);margin-bottom:8px;">🗂️ YOUR ${car.title.toUpperCase()} ROADMAP</div>
+    ${gs.picks.map(p=>`<div class="yr-card"><div class="yr-title">${p.yr}</div><div style="font-size:.8rem;color:var(--text);font-weight:700;">Focus: ${p.focus}</div></div>`).join('')}
+    <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.28);border-radius:11px;padding:10px;margin:8px 0;">
+      <div class="slbl" style="color:var(--gold);">KEY SKILLS TO BUILD</div>
+      ${car.skills.map(([s,v])=>`<div style="margin-bottom:5px;"><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);font-weight:700;margin-bottom:2px;"><span>${s}</span><span style="color:${car.stroke};">${v}%</span></div><div class="skill-bar"><div class="skill-f" style="width:${v}%;background:linear-gradient(90deg,${car.stroke},${car.stroke}88);"></div></div></div>`).join('')}
+    </div>
+    <button class="btn bo" onclick="gameComplete(PODS.find(p=>p.id==='portfolio'),${gs.score},20)">🏆 Complete!</button>`;}
+
+// ─── CAREERS EXPLORATION ───
+function renderCareers(){
+  gs.careerStep=0;renderCareerCard(0);}
+function renderCareerCard(idx){
+  if(idx>=CAREERS_TX.length){const pod=PODS.find(p=>p.id==='careers');gameComplete(pod,gs.score,20);return;}
+  const car=CAREERS_TX[idx];const pct=Math.round(idx/CAREERS_TX.length*100);
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:#06b6d4;margin-bottom:4px;">🌟 TEXAS CAREER PATHS — ${idx+1}/${CAREERS_TX.length}</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" style="width:${pct}%;background:linear-gradient(90deg,#06b6d4,#0891b2);"></div></div>
+    <div style="background:${car.color};border-radius:13px;padding:13px;margin-bottom:10px;border:1px solid ${car.stroke}44;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <div style="font-size:2.5rem;">${car.icon}</div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:#fff;">${car.title}</div><div style="font-size:.7rem;color:${car.stroke};font-weight:700;">📍 ${car.city} · ${car.salary}</div></div>
+      </div>
+      <div style="font-size:.8rem;color:var(--muted);line-height:1.5;">${car.desc}</div>
+    </div>
+    <div class="pbox" style="border-color:#06b6d4;"><div class="ptxt">${car.q}</div></div>
+    ${car.opts.map((o,i)=>`<button class="copt" id="ca${i}" onclick="ansCareer(${i},${idx})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function ansCareer(i,idx){const car=CAREERS_TX[idx];car.opts.forEach((_,j)=>{const b=document.getElementById('ca'+j);if(b)b.disabled=true;});const sel=document.getElementById('ca'+i),cor=document.getElementById('ca'+car.ans);if(i===car.ans){sfx('ok');sel.classList.add('ok');gs.score+=20;toast('Industry expert! +20 pts 🌟');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('See the fact! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#bae6fd;font-weight:700;margin-top:8px;padding:8px;background:rgba(6,182,212,.08);border-radius:8px;border-left:3px solid #06b6d4;';exp.textContent='✅ '+car.exp;document.getElementById('game-con').lastElementChild.after(exp);const nb=document.createElement('button');nb.className='btn';nb.style.cssText='background:linear-gradient(135deg,#06b6d4,#0891b2);color:#fff;width:100%;margin-top:10px;';nb.textContent=idx+1<CAREERS_TX.length?'Next Career →':'See Results';nb.onclick=()=>renderCareerCard(idx+1);exp.after(nb);}
+
+// ─── INDUSTRY QUIZ ───
+function renderIndustry(step){
+  if(step>=INDUSTRY.length){const pod=PODS.find(p=>p.id==='industry');gameComplete(pod,gs.score,20);return;}
+  const d=INDUSTRY[step];const pct=Math.round(step/INDUSTRY.length*100);
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:var(--gold);margin-bottom:4px;">📊 INDUSTRY INTEL — Question ${step+1}/${INDUSTRY.length}</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" style="width:${pct}%;background:linear-gradient(90deg,var(--gold),var(--secondary));"></div></div>
+    <div class="pbox" style="border-color:var(--gold);"><div class="ptxt">${d.q}</div></div>
+    ${d.opts.map((o,i)=>`<button class="copt" id="iq${i}" onclick="ansIndustry(${i},${step})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}`;
+}
+function ansIndustry(i,step){const d=INDUSTRY[step];INDUSTRY[step].opts.forEach((_,j)=>{const b=document.getElementById('iq'+j);if(b)b.disabled=true;});const sel=document.getElementById('iq'+i),cor=document.getElementById('iq'+d.ans);if(i===d.ans){sfx('ok');sel.classList.add('ok');gs.score+=20;toast('Industry insider! +20 pts 📊');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('Check the intel! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#fde68a;font-weight:700;margin-top:8px;padding:8px;background:rgba(251,191,36,.08);border-radius:8px;border-left:3px solid #fbbf24;';exp.textContent='✅ '+d.exp;document.getElementById('game-con').lastElementChild.after(exp);const nb=document.createElement('button');nb.className='btn bgold';nb.style.marginTop='10px';nb.textContent=step+1<INDUSTRY.length?'Next Question →':'See Results';nb.onclick=()=>renderIndustry(step+1);exp.after(nb);}
+
+// ─── VALUES DRAFT ───
+function renderValues(){
+  gs.selVals=new Set();
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:#ec4899;margin-bottom:4px;">💎 CREATIVE VALUES DRAFT</div>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:8px;font-weight:600;">Draft 5 values that define YOUR creative identity. We'll match you to your ideal Texas creative career!</div>
+    <div style="font-size:.72rem;color:var(--primary);font-weight:700;margin-bottom:8px;" id="vc">Selected: 0/5</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px;" id="vg">
+      ${CREATIVE_VALUES.map(v=>`<div style="background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);border-radius:11px;padding:9px 8px;cursor:pointer;text-align:center;transition:all .14s;font-family:var(--font-body);" id="vv-${v.id}" onclick="toggleVal('${v.id}',this)">
+        <div style="font-size:1.5rem;display:block;margin-bottom:3px;">${v.icon}</div>
+        <div style="font-size:.72rem;font-weight:800;color:var(--text);">${v.name}</div>
+      </div>`).join('')}
+    </div>
+    <button class="btn" style="background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;" id="vbtn" onclick="finishValues()" disabled style="opacity:.4;">See My Creative Match →</button>`;
+}
+function toggleVal(id,el){if(!gs.selVals)gs.selVals=new Set();if(gs.selVals.has(id)){gs.selVals.delete(id);el.style.borderColor='rgba(255,255,255,.1)';el.style.background='rgba(255,255,255,.05)';}else if(gs.selVals.size<5){gs.selVals.add(id);el.style.borderColor='#ec4899';el.style.background='rgba(236,72,153,.15)';}else{toast('Pick exactly 5! Remove one first.');return;}sfx('tap');const cnt=gs.selVals.size;document.getElementById('vc').textContent=`Selected: ${cnt}/5`;const btn=document.getElementById('vbtn');btn.disabled=cnt!==5;btn.style.opacity=cnt===5?'1':'.4';}
+function finishValues(){
+  const sel=[...gs.selVals];const scores={};
+  CREATIVE_VALUES.forEach(v=>{v.careers.forEach(c=>{if(!scores[c])scores[c]=0;if(sel.includes(v.id))scores[c]++;});});
+  const sorted=Object.entries(scores).filter(([,s])=>s>0).sort(([,a],[,b])=>b-a).slice(0,4);
+  const selV=CREATIVE_VALUES.filter(v=>sel.includes(v.id));
+  gs.score+=40;
+  document.getElementById('game-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:800;color:#ec4899;margin-bottom:8px;">💎 YOUR CREATIVE VALUES</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${selV.map(v=>`<div style="background:rgba(236,72,153,.15);border:1px solid rgba(236,72,153,.35);border-radius:9px;padding:5px 10px;font-size:.8rem;font-weight:700;color:#f9a8d4;">${v.icon} ${v.name}</div>`).join('')}</div>
+    <div class="slbl" style="color:#ec4899;">YOUR BEST MATCH — TEXAS CREATIVE CAREERS</div>
+    ${sorted.map(([career,score],i)=>`<div style="background:rgba(255,255,255,.04);border:1.5px solid ${i===0?'rgba(236,72,153,.5)':'rgba(255,255,255,.1)'};border-radius:11px;padding:11px;margin-bottom:7px;display:flex;align-items:center;gap:9px;"><div style="font-size:${i===0?'1.9':'1.5'}rem;">${['🥇','🥈','🥉','🏅'][i]}</div><div><div style="font-weight:800;font-size:${i===0?'.88':'.78'}rem;color:${i===0?'#f9a8d4':'#fff'};">${career}</div><div style="font-size:.7rem;color:var(--muted);">${score} value${score>1?'s':''} aligned</div></div></div>`).join('')}
+    <div class="pbox" style="border-color:#ec4899;margin-top:10px;"><div class="ptxt">How do your creative values connect to the Texas city where you'd thrive?</div></div>
+    <textarea class="inp" style="min-height:70px;margin-bottom:9px;resize:none;" placeholder="I'd thrive in ___ because my values align with..."></textarea>
+    <button class="btn" style="background:linear-gradient(135deg,#ec4899,#db2777);color:#fff;" onclick="gameComplete(PODS.find(p=>p.id==='values'),${gs.score},20)">Complete Draft!</button>`;}
+
+// ─── TEXAS MAP ───
+function showTxMap(){sfx('tap');setNav('TEXAS CREATIVE MAP');gs.txVis={};
+  const vw=Math.min(document.getElementById('txmap-con').offsetWidth||340,380);const vh=vw*.75;
+  const spots=TX_SPOTS.map(h=>{const x=h.x/100*vw,y=h.y/100*vh;return `<g class="tx-map-hotspot" onclick="clickTx('${h.id}')">
+    <circle cx="${x}" cy="${y}" r="16" fill="${h.color}33" stroke="${h.color}" stroke-width="1.5"/>
+    <text x="${x}" y="${y+5}" text-anchor="middle" font-size="12">${h.icon}</text>
+    <text x="${x}" y="${y+25}" text-anchor="middle" font-size="6.5" fill="#e2e8f0" font-family="Nunito,sans-serif">${h.city.split('/')[0].trim()}</text>
+  </g>`;}).join('');
+  document.getElementById('txmap-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:800;color:var(--primary);margin-bottom:4px;">🗺️ TEXAS CREATIVE MAP</div>
+    <div style="font-size:.76rem;color:var(--muted);font-weight:600;margin-bottom:8px;">Tap each city to discover the creative industries inside!</div>
+    <div class="prog-t" style="margin-bottom:8px;"><div class="prog-f" id="tx-prog" style="width:0%"></div></div>
+    <svg width="${vw}" height="${vh}" viewBox="0 0 ${vw} ${vh}" style="background:rgba(18,13,28,.5);border-radius:12px;border:1px solid rgba(249,115,22,.15);">
+      <text x="${vw/2}" y="${vh*.45}" text-anchor="middle" font-size="22" fill="rgba(249,115,22,.08)" font-family="Playfair Display,serif" font-weight="700">TEXAS</text>
+      ${spots}
+    </svg>
+    <div id="tx-info" style="margin-top:10px;"></div>`;
+  goTo('S-TXMAP');
+}
+function clickTx(id){sfx('tap');const h=TX_SPOTS.find(x=>x.id===id);if(!h)return;gs.txVis[id]=true;const pct=Math.round(Object.keys(gs.txVis).length/TX_SPOTS.length*100);const prog=document.getElementById('tx-prog');if(prog)prog.style.width=pct+'%';
+  document.getElementById('tx-info').innerHTML=`
+    <div style="background:rgba(255,255,255,.04);border:1px solid ${h.color}44;border-radius:12px;padding:12px;">
+      <div style="font-family:'Playfair Display',serif;font-size:.8rem;font-weight:700;color:${h.color};margin-bottom:4px;">${h.city} — ${h.title}</div>
+      <div style="font-size:.82rem;color:var(--text);line-height:1.5;margin-bottom:8px;">${h.desc}</div>
+      <div style="display:flex;flex-wrap:wrap;margin-bottom:10px;">${h.careers.map(c=>`<span class="pill" style="border-color:${h.color}44;">${c}</span>`).join('')}</div>
+      <div class="pbox" style="border-color:${h.color};"><div class="ptxt">${h.q}</div></div>
+      ${h.opts.map((o,i)=>`<button class="copt" id="tx${i}" onclick="ansTx(${i},'${id}')">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    </div>`;
+  document.getElementById('tx-info').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function ansTx(i,hid){const h=TX_SPOTS.find(x=>x.id===hid);h.opts.forEach((_,j)=>{const b=document.getElementById('tx'+j);if(b)b.disabled=true;});const sel=document.getElementById('tx'+i),cor=document.getElementById('tx'+h.ans);if(i===h.ans){sfx('ok');sel.classList.add('ok');pts+=15;document.getElementById('npts').textContent=pts;toast('Correct! +15 pts 🌟');}else{sfx('no');sel.classList.add('no');if(cor){cor.classList.add('ok');cor.style.opacity='1';}toast('Check the fact! 💡');}const exp=document.createElement('div');exp.style.cssText='font-size:.76rem;color:#fed7aa;font-weight:700;margin-top:7px;padding:7px;background:rgba(249,115,22,.08);border-radius:8px;border-left:3px solid #f97316;';exp.textContent='✅ '+h.exp;document.getElementById('tx-info').lastElementChild.after(exp);}
+
+// ─── PROGRESS ───
+function showProg(){sfx('tap');setNav('STUDIO REPORT');const done=Object.keys(completed);
+  document.getElementById('prog-con').innerHTML=`
+    <div style="font-family:'Playfair Display',serif;font-size:.9rem;font-weight:800;color:var(--gold);margin-bottom:8px;">🏆 ${pName}'s Studio Report</div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.2);border-radius:12px;padding:12px;margin-bottom:12px;">
+      <div style="font-size:.7rem;color:var(--primary);font-weight:800;margin-bottom:4px;font-family:'Playfair Display',serif;">${selStudio?selStudio.icon+' '+selStudio.name:''}</div>
+      <div style="font-size:.75rem;color:var(--muted);">📍 ${selStudio?selStudio.city:'Texas'}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">${[['GAMES',`${done.length}/${PODS.length}`,'var(--gold)'],['POINTS',pts,'var(--primary)'],['LEVEL',Math.round(done.length/PODS.length*100)+'%','#22c55e']].map(([l,v,c])=>`<div class="glass" style="text-align:center;"><div style="font-size:.55rem;color:var(--muted);font-weight:700;margin-bottom:3px;">${l}</div><div style="font-size:1.3rem;font-weight:800;color:${c};">${v}</div></div>`).join('')}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:.68rem;color:var(--primary);margin-bottom:6px;">COMPLETED GAMES</div>
+    ${done.length===0?'<div style="text-align:center;color:var(--muted);font-weight:600;padding:20px;">Play games to build your studio report!</div>':done.map(id=>{const pod=PODS.find(p=>p.id===id);const c=completed[id];return `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(249,115,22,.15);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;"><div style="font-size:1.5rem;">${pod.icon}</div><div style="flex:1;"><div style="font-weight:800;font-size:.82rem;color:var(--gold);">${pod.name}</div><div style="font-size:.7rem;color:var(--muted);">${c.score} pts · ${c.date}</div></div><div class="badge-g">✓</div></div>`;}).join('')}
+    ${done.length===PODS.length?`<div style="text-align:center;padding:14px;"><div style="font-size:2.5rem;margin-bottom:6px;">🏆</div><div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:var(--gold);">STUDIO EMPIRE BUILT!</div><button class="btn bgold bsm" style="margin-top:10px;" onclick="window.print()">🖨️ Print Certificate</button></div>`:''}`;
+  goTo('S-PROG');}
+
+document.addEventListener('DOMContentLoaded',()=>{buildBG();document.getElementById('ninp').addEventListener('keydown',e=>{if(e.key==='Enter')goStudioPick();});});
+</script>
